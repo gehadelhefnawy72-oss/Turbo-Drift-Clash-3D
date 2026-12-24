@@ -381,6 +381,40 @@ body.portrait-lock #rotate-lock{display:flex}
 @media (max-height:460px){
   #city-badge{top:50px;font-size:9.5px;padding:2px 8px}
 }
+/* bigger thumb controls; skills sit in the corner so they cover less of the road */
+#ui #steer button{width:84px;height:84px}
+#ui #steer button svg{width:36px;height:36px}
+#steer{gap:18px}
+#skills{display:grid!important;grid-template-columns:auto auto;gap:10px!important;justify-items:center;align-items:end}
+#ui #skills button{width:70px;height:70px}
+#ui #skills button[data-s="2"]{grid-column:2;grid-row:1}
+#ui #skills button[data-s="1"]{grid-column:1;grid-row:2}
+#ui #skills button[data-s="0"]{grid-column:2;grid-row:2;width:88px;height:88px}
+#ui #skills button[data-s="0"] svg{width:34px;height:34px}
+@media (max-height:460px){
+  #ui #steer button{width:76px;height:76px}
+  #steer{gap:16px;left:14px;bottom:12px}
+  #skills{right:12px;bottom:12px}
+  #ui #skills button{width:62px;height:62px}
+  #ui #skills button[data-s="0"]{width:80px;height:80px}
+}
+/* 10 worlds of 10 cities */
+#worlds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:min(680px,94vw);align-self:center}
+#ui #worlds button{padding:5px 3px;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:1px}
+#ui #worlds button.locked{opacity:.45}
+@media (max-height:460px){
+  #ui .screen:has(#worlds){gap:5px;padding-top:6px;padding-bottom:6px}
+  #ui .screen:has(#worlds) h2{font-size:18px;margin:0;gap:2px}
+  #ui #worlds button{padding:3px}
+  #ui #city-grid button{padding:5px 3px;gap:1px}
+  #ui .screen:has(#worlds)>[data-a="menu"]{padding:7px}
+}
+#worlds small,#city-grid .st{color:#ffd23f;font-size:10.5px}
+#ui #city-grid{grid-template-columns:repeat(5,minmax(0,1fr));max-height:none;overflow:visible;width:min(680px,94vw)}
+body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
+#cup-alert{position:fixed;top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:60;width:max-content;max-width:90vw;padding:8px 18px;border-radius:999px;border:2px solid #ffd23f;background:rgba(12,14,34,.95);color:#ffd23f;font:900 14px system-ui,sans-serif;box-shadow:0 6px 24px rgba(255,210,63,.45);animation:cupPulse 1s ease-in-out infinite}
+#cup-alert.open{background:linear-gradient(#ffe36b,#ff9d0a);color:#241300;cursor:pointer}
+@keyframes cupPulse{50%{box-shadow:0 0 0 7px rgba(255,210,63,.18)}}
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@2.0.4/dist/html2canvas-pro.min.js" integrity="sha384-o5pmYZiuPzDOMe4kzsNTJgIO+GR+a8k+9HFsHv+7q8aIhwuzT0fp0/T/L32ogwFE" crossorigin="anonymous"></script><style>.aistudio-hover-highlight { box-shadow: inset 0 0 0 0.5px white, inset 0 0 0 1.5px rgba(128,128,128,0.6) !important; }.aistudio-active-highlight { outline: 2px solid #87a9ff !important; outline-offset: -2px !important; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.3), inset 0 0 0 0.5px rgba(0,0,0,0.3) !important; }.aistudio-generating-blur { filter: blur(5px) grayscale(100%) brightness(28%) !important; transition: filter 0.3s ease; }#aistudio-focus-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: #87a9ff; border-radius: 12px; z-index: 10000; padding: 8px; color: #32302c; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }#aistudio-hover-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: rgba(128,128,128,0.6); border-radius: 12px; z-index: 10000; padding: 8px; color: white; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }.aistudio-img-icon { display: none; vertical-align: middle; pointer-events: auto; cursor: pointer; }.aistudio-img-icon.visible { display: inline-flex; }#aistudio-focus-mode-tag .aistudio-img-icon { position: relative; width: 26px; height: 26px; background: #32302c; border-radius: 6px; margin: -4px -4px -4px 0; }#aistudio-focus-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-hover-mode-tag .aistudio-img-icon { position: relative; width: 18px; height: 18px; margin-left: 4px; }#aistudio-hover-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-focus-mode-tag .aistudio-img-icon:hover, #aistudio-hover-mode-tag .aistudio-img-icon:hover { background: #424242 !important; }#aistudio-focus-mode-tag .aistudio-img-icon:active, #aistudio-hover-mode-tag .aistudio-img-icon:active { background: #393f51 !important; }@media (orientation:landscape){#ui .screen.garage{align-items:flex-end;background:linear-gradient(90deg,#090b1a00 45%,#090b1ae6 62%)}#ui .screen.garage>*{max-width:44vw}#ui .screen.garage .sp{display:none}}
 #right-rail{right:auto!important;left:8px!important;top:8px!important;align-items:flex-start!important;direction:ltr}
@@ -593,7 +627,7 @@ const L={
   pt:{out:'CAIU!',play:'▶ JOGAR',smash:['BATEU!','DUPLO!','ARRASANDO!','IMPARÁVEL!','DIVINO!'],th:enNames,up:['Motor','Aderência','Para-choque','Nitro'],king:'👑 REI DOURADO!',boss:'🚛 COLOSSO!',jack:'PRÊMIO!'},
   fr:{out:'ÉJECTÉ !',play:'▶ JOUER',smash:['CHOC !','DOUBLE !','CARNAGE !','INARRÊTABLE !','DIVIN !'],th:enNames,up:['Moteur','Adhérence','Pare-choc','Nitro'],king:'👑 ROI DORÉ !',boss:'🚛 COLOSSE !',jack:'JACKPOT !'}
 };
-const XT={"Turn with ◀ ▶": ["Gira con ◀ ▶", "Vire com ◀ ▶", "Tournez avec ◀ ▶"], "Hold a turn to drift, then let go": ["Mantén el giro para derrapar y suelta", "Segure a curva para derrapar e solte", "Maintenez le virage pour déraper, puis relâchez"], "Now press the Nitro button 🔥": ["Ahora pulsa el botón Nitro 🔥", "Agora aperte o botão Nitro 🔥", "Appuyez sur le bouton Nitro 🔥"], "Skip": ["Saltar", "Pular", "Passer"], "Knock out the beast to pass the city!": ["¡Tira a la bestia para pasar la ciudad!", "Derrube a fera para passar a cidade!", "Éjectez la bête pour passer la ville !"], "The beast is still standing!": ["¡La bestia sigue en pie!", "A fera continua de pé!", "La bête est toujours debout !"], "🏆 New car unlocked! Check the garage": ["🏆 ¡Coche nuevo! Míralo en el garaje", "🏆 Carro novo! Veja na garagem", "🏆 Nouvelle voiture ! Voir le garage"], "Beast prizes": ["Premios de la bestia", "Prêmios da fera", "Trophées de la bête"], "City {n}": ["Ciudad {n}", "Cidade {n}", "Ville {n}"], "{v} is after you!": ["¡{v} va por ti!", "{v} quer te pegar!", "{v} vous prend en chasse !"], "KO {v}!": ["¡Fuera {v}!", "{v} caiu!", "{v} éjecté !"], "BIGGER! 💪": ["¡MÁS GRANDE! 💪", "MAIOR! 💪", "PLUS GRAND ! 💪"], "Rotate Your Phone!": ["¡Gira tu teléfono!", "Vire o celular!", "Tournez votre téléphone !"], "This game plays in landscape mode only for the best 3D camera & controls.": ["Este juego solo se juega en horizontal para ver y controlar mejor.", "Este jogo só funciona na horizontal para ver e controlar melhor.", "Ce jeu se joue uniquement en paysage pour mieux voir et contrôler."], "Alive:": ["Vivos:", "Vivos:", "En jeu :"], "Pause": ["Pausa", "Pausar", "Pause"], "Left": ["Izquierda", "Esquerda", "Gauche"], "Right": ["Derecha", "Direita", "Droite"], "Shield": ["Escudo", "Escudo", "Bouclier"], "Shockwave": ["Onda de choque", "Onda de choque", "Onde de choc"], "Nitro": ["Nitro", "Nitro", "Nitro"], "JOIN THE CUP • one try": ["ENTRA EN LA COPA • un intento", "ENTRE NA COPA • uma tentativa", "REJOINDRE LA COUPE • un essai"], "Next cup in {t}": ["Próxima copa en {t}", "Próxima copa em {t}", "Prochaine coupe dans {t}"], "Last try: #{p} • ": ["Último intento: #{p} • ", "Última tentativa: #{p} • ", "Dernier essai : #{p} • "], "{n} pros • only 1st wins ${m} (game money)": ["{n} profesionales • solo el 1.º gana ${m} (dinero del juego)", "{n} profissionais • só o 1º ganha ${m} (dinheiro do jogo)", "{n} pros • seul le 1er gagne ${m} (argent du jeu)"], "Play with friends": ["Jugar con amigos", "Jogar com amigos", "Jouer entre amis"], "🎉 QUALIFIED! #{p}": ["🎉 ¡CLASIFICADO! #{p}", "🎉 CLASSIFICADO! #{p}", "🎉 QUALIFIÉ ! #{p}"], "TOP 3 QUALIFIED": ["LOS 3 PRIMEROS CLASIFICAN", "OS 3 PRIMEIROS CLASSIFICADOS", "LES 3 PREMIERS QUALIFIÉS"], "🏆 CUP WINNER! +${m}": ["🏆 ¡GANASTE LA COPA! +${m}", "🏆 VENCEU A COPA! +${m}", "🏆 COUPE GAGNÉE ! +${m}"], "#{p} of {n} • no prize": ["#{p} de {n} • sin premio", "#{p} de {n} • sem prêmio", "#{p} sur {n} • pas de prix"], "🔓 Next City {i}/100: {c}": ["🔓 Ciudad siguiente {i}/100: {c}", "🔓 Próxima cidade {i}/100: {c}", "🔓 Ville suivante {i}/100 : {c}"], "Retry": ["Repetir", "Repetir", "Rejouer"], "Leave room": ["Salir de la sala", "Sair da sala", "Quitter le salon"], "🔒 Finish Top 3 to unlock!": ["🔒 ¡Termina en el Top 3 para desbloquear!", "🔒 Fique no Top 3 para desbloquear!", "🔒 Finissez dans le Top 3 pour débloquer !"], "Enter the 6-letter code": ["Escribe el código de 6 letras", "Digite o código de 6 letras", "Entrez le code à 6 caractères"], "No connection": ["Sin conexión", "Sem conexão", "Pas de connexion"], "Connection failed. Check the code and retry": ["Fallo de conexión. Revisa el código", "Falha na conexão. Confira o código", "Échec de connexion. Vérifiez le code"], "The host left": ["El anfitrión salió", "O anfitrião saiu", "L’hôte est parti"], "Lost connection to the host": ["Se perdió la conexión con el anfitrión", "Conexão com o anfitrião perdida", "Connexion à l’hôte perdue"], "Room is full": ["La sala está llena", "A sala está cheia", "Le salon est plein"], "⏳ Connecting… up to 20 seconds": ["⏳ Conectando… hasta 20 segundos", "⏳ Conectando… até 20 segundos", "⏳ Connexion… jusqu’à 20 secondes"], "Your name": ["Tu nombre", "Seu nome", "Votre nom"], "➕ Create room": ["➕ Crear sala", "➕ Criar sala", "➕ Créer un salon"], "Friend code": ["Código de tu amigo", "Código do amigo", "Code d’un ami"], "🔑 Join": ["🔑 Entrar", "🔑 Entrar", "🔑 Rejoindre"], "Waiting for a friend…": ["Esperando a un amigo…", "Esperando um amigo…", "En attente d’un ami…"], "▶ Start round": ["▶ Empezar ronda", "▶ Começar rodada", "▶ Lancer la manche"], "Round in progress, you join the next one": ["Ronda en curso, entras en la siguiente", "Rodada em andamento, você entra na próxima", "Manche en cours, vous jouerez la suivante"], "Waiting for the host to start…": ["Esperando al anfitrión…", "Esperando o anfitrião…", "En attente de l’hôte…"], "Results": ["Resultados", "Resultados", "Résultats"], "Room": ["Sala", "Sala", "Salon"], "keep the game open during rounds": ["mantén el juego abierto durante la ronda", "mantenha o jogo aberto durante a rodada", "gardez le jeu ouvert pendant la manche"], "📤 Send code to friends": ["📤 Enviar código", "📤 Enviar código", "📤 Envoyer le code"], "Play Turbo Drift Clash with me! Room code: {c}": ["¡Juega Turbo Drift Clash conmigo! Código: {c}", "Jogue Turbo Drift Clash comigo! Código: {c}", "Jouez à Turbo Drift Clash avec moi ! Code : {c}"], "✔ Copied": ["✔ Copiado", "✔ Copiado", "✔ Copié"], "🎉 YOU WIN!": ["🎉 ¡GANASTE!", "🎉 VOCÊ VENCEU!", "🎉 GAGNÉ !"], "😢 YOU LOST": ["😢 PERDISTE", "😢 VOCÊ PERDEU", "😢 PERDU"], "YOU": ["TÚ", "VOCÊ", "VOUS"], "Player": ["Jugador", "Jogador", "Joueur"], "Street Racer": ["Corredor callejero", "Corredor de rua", "Bolide de rue"], "Armored Interceptor": ["Interceptor blindado", "Interceptador blindado", "Intercepteur blindé"], "Cyber Juggernaut": ["Coloso cibernético", "Colosso cibernético", "Colosse cybernétique"], "Plasma Hovercraft": ["Aerodeslizador de plasma", "Aerodeslizador de plasma", "Aéroglisseur à plasma"], "WebGL is not available on this device": ["WebGL no está disponible en este dispositivo", "WebGL não está disponível neste aparelho", "WebGL n’est pas disponible sur cet appareil"], "Old": ["Antiguos", "Antigos", "Anciennes"], "Classic": ["Intermedios", "Intermediários", "Intermédiaires"], "Modern": ["Modernos", "Modernos", "Modernes"]};
+const XT={"🌍 Public • starting in {n}s": ["🌍 Pública • empieza en {n}s", "🌍 Pública • começa em {n}s", "🌍 Publique • départ dans {n}s"], "Friends ranking": ["Ranking de amigos", "Ranking dos amigos", "Classement des amis"], "Most knockouts": ["Más derribos", "Mais derrubadas", "Plus d’éjections"], "Survived longest": ["Sobrevivió más", "Sobreviveu mais", "A survécu le plus"], "Bots fill up to {n}": ["Los bots completan hasta {n}", "Os bots completam até {n}", "Des bots complètent jusqu’à {n}"], "🌍 Open to public players": ["🌍 Abrir a otros jugadores", "🌍 Abrir para outros jogadores", "🌍 Ouvrir au public"], "🌍 Public match": ["🌍 Partida pública", "🌍 Partida pública", "🌍 Partie publique"], "Cup opens in {n}s":["La copa abre en {n}s","A copa abre em {n}s","La coupe ouvre dans {n}s"], "The cup is open! Join now":["¡La copa está abierta! Entra ya","A copa abriu! Entre agora","La coupe est ouverte ! Rejoignez-la"], "👈👉 Tap ◀ ▶ or drag your finger to steer": ["👈👉 Toca ◀ ▶ o desliza el dedo para girar", "👈👉 Toque ◀ ▶ ou arraste o dedo para virar", "👈👉 Touchez ◀ ▶ ou glissez le doigt pour tourner"], "🌀 Hold a turn to drift, let go for a boost": ["🌀 Mantén el giro para derrapar y suelta para impulsarte", "🌀 Segure a curva para derrapar e solte para ganhar impulso", "🌀 Maintenez le virage pour déraper, relâchez pour le boost"], "🔥 Big button: Nitro • ⚡ Yellow: Shockwave • 🛡 Blue: Shield": ["🔥 Botón grande: Nitro • ⚡ Amarillo: Onda • 🛡 Azul: Escudo", "🔥 Botão grande: Nitro • ⚡ Amarelo: Onda • 🛡 Azul: Escudo", "🔥 Grand bouton : Nitro • ⚡ Jaune : Onde de choc • 🛡 Bleu : Bouclier"], "📷 The camera button at the top changes the view": ["📷 El botón de cámara de arriba cambia la vista", "📷 O botão de câmera no topo muda a visão", "📷 Le bouton caméra en haut change la vue"], "🔺 Red arrow: a rival is coming from the side or behind": ["🔺 Flecha roja: un rival viene por el lado o por detrás", "🔺 Seta vermelha: um rival vem pelo lado ou por trás", "🔺 Flèche rouge : un rival arrive de côté ou par derrière"], "📦 Grab the gold box to grow": ["📦 Toma la caja dorada para crecer", "📦 Pegue a caixa dourada para crescer", "📦 Prenez la boîte dorée pour grandir"], "World {n}":["Mundo {n}","Mundo {n}","Monde {n}"], "Turn with ◀ ▶": ["Gira con ◀ ▶", "Vire com ◀ ▶", "Tournez avec ◀ ▶"], "Hold a turn to drift, then let go": ["Mantén el giro para derrapar y suelta", "Segure a curva para derrapar e solte", "Maintenez le virage pour déraper, puis relâchez"], "Now press the Nitro button 🔥": ["Ahora pulsa el botón Nitro 🔥", "Agora aperte o botão Nitro 🔥", "Appuyez sur le bouton Nitro 🔥"], "Skip": ["Saltar", "Pular", "Passer"], "Knock out the beast to pass the city!": ["¡Tira a la bestia para pasar la ciudad!", "Derrube a fera para passar a cidade!", "Éjectez la bête pour passer la ville !"], "The beast is still standing!": ["¡La bestia sigue en pie!", "A fera continua de pé!", "La bête est toujours debout !"], "🏆 New car unlocked! Check the garage": ["🏆 ¡Coche nuevo! Míralo en el garaje", "🏆 Carro novo! Veja na garagem", "🏆 Nouvelle voiture ! Voir le garage"], "Beast prizes": ["Premios de la bestia", "Prêmios da fera", "Trophées de la bête"], "City {n}": ["Ciudad {n}", "Cidade {n}", "Ville {n}"], "{v} is after you!": ["¡{v} va por ti!", "{v} quer te pegar!", "{v} vous prend en chasse !"], "KO {v}!": ["¡Fuera {v}!", "{v} caiu!", "{v} éjecté !"], "BIGGER! 💪": ["¡MÁS GRANDE! 💪", "MAIOR! 💪", "PLUS GRAND ! 💪"], "Rotate Your Phone!": ["¡Gira tu teléfono!", "Vire o celular!", "Tournez votre téléphone !"], "This game plays in landscape mode only for the best 3D camera & controls.": ["Este juego solo se juega en horizontal para ver y controlar mejor.", "Este jogo só funciona na horizontal para ver e controlar melhor.", "Ce jeu se joue uniquement en paysage pour mieux voir et contrôler."], "Alive:": ["Vivos:", "Vivos:", "En jeu :"], "Pause": ["Pausa", "Pausar", "Pause"], "Left": ["Izquierda", "Esquerda", "Gauche"], "Right": ["Derecha", "Direita", "Droite"], "Shield": ["Escudo", "Escudo", "Bouclier"], "Shockwave": ["Onda de choque", "Onda de choque", "Onde de choc"], "Nitro": ["Nitro", "Nitro", "Nitro"], "JOIN THE CUP • one try": ["ENTRA EN LA COPA • un intento", "ENTRE NA COPA • uma tentativa", "REJOINDRE LA COUPE • un essai"], "Next cup in {t}": ["Próxima copa en {t}", "Próxima copa em {t}", "Prochaine coupe dans {t}"], "Last try: #{p} • ": ["Último intento: #{p} • ", "Última tentativa: #{p} • ", "Dernier essai : #{p} • "], "{n} pros • only 1st wins ${m} (game money)": ["{n} profesionales • solo el 1.º gana ${m} (dinero del juego)", "{n} profissionais • só o 1º ganha ${m} (dinheiro do jogo)", "{n} pros • seul le 1er gagne ${m} (argent du jeu)"], "Play with friends": ["Jugar con amigos", "Jogar com amigos", "Jouer entre amis"], "🎉 QUALIFIED! #{p}": ["🎉 ¡CLASIFICADO! #{p}", "🎉 CLASSIFICADO! #{p}", "🎉 QUALIFIÉ ! #{p}"], "TOP 3 QUALIFIED": ["LOS 3 PRIMEROS CLASIFICAN", "OS 3 PRIMEIROS CLASSIFICADOS", "LES 3 PREMIERS QUALIFIÉS"], "🏆 CUP WINNER! +${m}": ["🏆 ¡GANASTE LA COPA! +${m}", "🏆 VENCEU A COPA! +${m}", "🏆 COUPE GAGNÉE ! +${m}"], "#{p} of {n} • no prize": ["#{p} de {n} • sin premio", "#{p} de {n} • sem prêmio", "#{p} sur {n} • pas de prix"], "🔓 Next City {i}/100: {c}": ["🔓 Ciudad siguiente {i}/100: {c}", "🔓 Próxima cidade {i}/100: {c}", "🔓 Ville suivante {i}/100 : {c}"], "Retry": ["Repetir", "Repetir", "Rejouer"], "Leave room": ["Salir de la sala", "Sair da sala", "Quitter le salon"], "🔒 Finish Top 3 to unlock!": ["🔒 ¡Termina en el Top 3 para desbloquear!", "🔒 Fique no Top 3 para desbloquear!", "🔒 Finissez dans le Top 3 pour débloquer !"], "Enter the 6-letter code": ["Escribe el código de 6 letras", "Digite o código de 6 letras", "Entrez le code à 6 caractères"], "No connection": ["Sin conexión", "Sem conexão", "Pas de connexion"], "Connection failed. Check the code and retry": ["Fallo de conexión. Revisa el código", "Falha na conexão. Confira o código", "Échec de connexion. Vérifiez le code"], "The host left": ["El anfitrión salió", "O anfitrião saiu", "L’hôte est parti"], "Lost connection to the host": ["Se perdió la conexión con el anfitrión", "Conexão com o anfitrião perdida", "Connexion à l’hôte perdue"], "Room is full": ["La sala está llena", "A sala está cheia", "Le salon est plein"], "⏳ Connecting… up to 20 seconds": ["⏳ Conectando… hasta 20 segundos", "⏳ Conectando… até 20 segundos", "⏳ Connexion… jusqu’à 20 secondes"], "Your name": ["Tu nombre", "Seu nome", "Votre nom"], "➕ Create room": ["➕ Crear sala", "➕ Criar sala", "➕ Créer un salon"], "Friend code": ["Código de tu amigo", "Código do amigo", "Code d’un ami"], "🔑 Join": ["🔑 Entrar", "🔑 Entrar", "🔑 Rejoindre"], "Waiting for a friend…": ["Esperando a un amigo…", "Esperando um amigo…", "En attente d’un ami…"], "▶ Start round": ["▶ Empezar ronda", "▶ Começar rodada", "▶ Lancer la manche"], "Round in progress, you join the next one": ["Ronda en curso, entras en la siguiente", "Rodada em andamento, você entra na próxima", "Manche en cours, vous jouerez la suivante"], "Waiting for the host to start…": ["Esperando al anfitrión…", "Esperando o anfitrião…", "En attente de l’hôte…"], "Results": ["Resultados", "Resultados", "Résultats"], "Room": ["Sala", "Sala", "Salon"], "keep the game open during rounds": ["mantén el juego abierto durante la ronda", "mantenha o jogo aberto durante a rodada", "gardez le jeu ouvert pendant la manche"], "📤 Send code to friends": ["📤 Enviar código", "📤 Enviar código", "📤 Envoyer le code"], "Play Turbo Drift Clash with me! Room code: {c}": ["¡Juega Turbo Drift Clash conmigo! Código: {c}", "Jogue Turbo Drift Clash comigo! Código: {c}", "Jouez à Turbo Drift Clash avec moi ! Code : {c}"], "✔ Copied": ["✔ Copiado", "✔ Copiado", "✔ Copié"], "🎉 YOU WIN!": ["🎉 ¡GANASTE!", "🎉 VOCÊ VENCEU!", "🎉 GAGNÉ !"], "😢 YOU LOST": ["😢 PERDISTE", "😢 VOCÊ PERDEU", "😢 PERDU"], "YOU": ["TÚ", "VOCÊ", "VOUS"], "Player": ["Jugador", "Jogador", "Joueur"], "Street Racer": ["Corredor callejero", "Corredor de rua", "Bolide de rue"], "Armored Interceptor": ["Interceptor blindado", "Interceptador blindado", "Intercepteur blindé"], "Cyber Juggernaut": ["Coloso cibernético", "Colosso cibernético", "Colosse cybernétique"], "Plasma Hovercraft": ["Aerodeslizador de plasma", "Aerodeslizador de plasma", "Aéroglisseur à plasma"], "WebGL is not available on this device": ["WebGL no está disponible en este dispositivo", "WebGL não está disponível neste aparelho", "WebGL n’est pas disponible sur cet appareil"], "Old": ["Antiguos", "Antigos", "Anciennes"], "Classic": ["Intermedios", "Intermediários", "Intermédiaires"], "Modern": ["Modernos", "Modernos", "Modernes"]};
 function P2(ar,en,v){const k=LN.indexOf(lang);let s=k===1?ar:k>1&&XT[en]?XT[en][k-2]:en;if(v)for(const n in v)s=s.split('{'+n+'}').join(v[n]);return s}
 const nm=n=>n==='YOU'?P2('أنت','YOU'):n==='Player'?P2('لاعب','Player'):n;
 const carTier=i=>P2(['متسابق الشوارع','المطارد المدرع','الوحش السيبراني','حوامة البلازما'][i],CARS[i][0]);
@@ -608,7 +642,7 @@ const total=()=>cup?150:mode===1?60:90;
 // Clean Settings state: camMode (0=behind 3D, 1=cockpit, 2=overhead), showSpeedo (1/0)
 let tier=0,state='menu',mode=0,arena=-1,timeLeft=90,cd=[0,0,0],picks=[],pickT=4,xp=0,paint=0,owned=[1,0,0,0,0,0];
 let ctrl=1,vib=1,daily='',prog=[0,0,0],mlv=[0,0,0],run={coins:0,time:0},held={l:0,r:0};
-let camMode=0,showSpeedo=0,carStyle='hyper';
+let camMode=2,showSpeedo=0,carStyle='hyper';
 const PAINT=['#29e7ff','#ff2e88','#7cff6b','#ff8a3d','#ffd23f','#e8ecff'],PCOST=[0,100,150,200,300,500];
 try{
   const o=JSON.parse(localStorage.getItem('tdc_x'));
@@ -618,11 +652,11 @@ try{
     maxCity=Math.min(TH.length-1,Math.max(0,o.maxCity|0));
     city=Math.min(maxCity,Math.max(0,o.city|0));
     if(arena>maxCity)arena=-1;
-    camMode=Math.min(3,Math.max(0,+o.camMode||0));showSpeedo=o.calm?o.showSpeedo:0;
+    camMode=o.hv?Math.min(3,Math.max(0,+o.camMode||0)):2;showSpeedo=o.calm?o.showSpeedo:0;
     if(STYLES.includes(o.carStyle))carStyle=o.carStyle;
   }
 }catch(e){}
-const saveX=()=>{try{localStorage.setItem('tdc_x',JSON.stringify({xp,paint,owned,ctrl,vib,daily,prog,mlv,mode:savedMode??mode,arena,muted,city,maxCity,camMode,showSpeedo,calm:1,carStyle}))}catch(e){}};
+const saveX=()=>{try{localStorage.setItem('tdc_x',JSON.stringify({xp,paint,owned,ctrl,vib,daily,prog,mlv,mode:savedMode??mode,arena,muted,city,maxCity,camMode,hv:1,showSpeedo,calm:1,carStyle}))}catch(e){}};
 const myCol=()=>trophy>=0?TROPHY[trophy][1]:paint?PAINT[paint]:CARS[tier][1];
 const goal=i=>[5,8,60][i]+mlv[i]*[3,4,30][i];
 function mission(i,n){prog[i]=i===2?Math.max(prog[i],n):prog[i]+n;if(prog[i]>=goal(i)){const r=50+mlv[i]*25;coins+=r;mlv[i]++;prog[i]=0;msg='✅ +'+r+' 🪙';msgT=1.6;tone(600,1200,.4,'triangle');save();saveX()}}
@@ -660,7 +694,7 @@ function showToast(str){
 
 
 const gv=document.getElementById('g'),gl=gv.getContext('webgl',{antialias:true});
-function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);gv.width=W*d;gv.height=H*d}
+function size(low){const d=Math.min(devicePixelRatio||1,low===true?1:1.5);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);gv.width=W*d;gv.height=H*d}
 addEventListener('resize',size);size();
 
 function slideOff(c,dt){const d=Math.hypot(c.x,c.y)||1;c.x+=c.x/d*200*dt;c.y+=c.y/d*200*dt} // fly clear of the platform while falling
@@ -686,7 +720,7 @@ function start(){
   if(savedMode!==null){if(!over&&run.coins){coins=Math.max(0,coins-run.coins);save()}mode=savedMode;savedMode=null}
   cup=cupNext;cupNext=false;BOTS=cup?CUP_CARS-1:14;
   if(cup){savedMode=mode;mode=0}
-  cars=[];huntT=0;huntN=0;parts=[];texts=[];skids=[];edge=R;over=false;hint=5;clock=0;
+  cars=[];booms=[];flashV=0;waves=[];slowT=kickV=hurtV=0;huntT=0;huntN=0;parts=[];texts=[];skids=[];edge=R;over=false;hint=5;clock=0;
   theme=themeNow();
   king=null;kingT=Infinity;boss=null;bossT=Infinity;bossBeaten=false;newStars=0;newPrize=false;tut=0;barrels=[];koAlert=null;roundPodium=[];qualified=false;myPlace=BOTS+1;elimSeq=0;shrinkWarnStep=0;
   mines=MINE_POS.map(([x,y])=>({x,y,pulse:Math.random()*6,cd:0}));
@@ -743,7 +777,7 @@ addEventListener('keydown',e=>{
   if(e.repeat)return;
   if(e.code==='KeyM'){muted=!muted;saveX()}
   if(e.code==='KeyV'||e.code==='KeyC'){cycleCam()}
-  if(e.code==='Space'){if(state==='menu')play();else skill(0)}
+  if(e.code==='Space'){if(state==='menu'){if(!party)play()}else skill(0)}
   if(e.code==='ShiftLeft'||e.code==='ShiftRight'||e.code==='KeyQ')skill(1);
   if(e.code==='KeyE')skill(2);
   if(e.code==='Enter'&&state==='menu')play();
@@ -769,7 +803,39 @@ function release(c){
   if(c===me){tone(160,700,.3,'sawtooth',.07);shake=Math.max(shake,5)}
   burst(c.x,c.y,c.col,10);
 }
-function burst(x,y,col,n){for(let i=0;i<n;i++){const a=Math.random()*7,s=60+Math.random()*300;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.3+Math.random()*.5,col})}}
+// ---------- game feel: sparks, shock ring, crash sound, slow-mo, edge flash ----------
+let booms=[],flashV=0,waves=[],slowT=0,kickV=0,hurtV=0,noiseBuf=null,crashAt=0;
+function crashSfx(p){
+  if(!ac||muted||performance.now()-crashAt<90)return;crashAt=performance.now();
+  if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate*.4|0,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
+  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g_=ac.createGain();n.buffer=noiseBuf;f.type='lowpass';f.frequency.value=900+p*2600;g_.gain.value=.18+p*.32;
+  n.connect(f);f.connect(g_);g_.connect(ac.destination);n.start();
+  tone(150+p*40,38,.22,'sine',.1+p*.16);
+}
+// explosion: fireball, smoke, flying debris and a deep boom
+function boom(x,y,col,size,mine){
+  booms.push({x,y,t:0,s:size,col,seed:Math.random()*7});if(booms.length>8)booms.shift();
+  for(let i=0;i<18*size;i++){const a=Math.random()*6.2832,v=90+Math.random()*320;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.5+Math.random()*.6,col:['#ff6a00','#ffd23f','#1b1b22',col][i%4]})}
+  if(mine){ // confetti + flash for your own knockouts and your own crash
+    for(let i=0;i<30;i++){const a=Math.random()*6.2832,v=60+Math.random()*240;parts.push({x:me.x,y:me.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.6+Math.random()*.7,col:CF[i%6]})}
+    flashV=1;shake=Math.max(shake,16);
+  }
+  if(!ac||muted)return;
+  const d=me?Math.hypot(x-me.x,y-me.y):0,vol=mine?1:Math.max(.15,1-d/900);
+  if(!noiseBuf)crashSfx(0);
+  if(noiseBuf){const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g_=ac.createGain(),now=ac.currentTime;n.buffer=noiseBuf;n.playbackRate.value=.45;f.type='lowpass';f.frequency.setValueAtTime(2400,now);f.frequency.exponentialRampToValueAtTime(120,now+.8);g_.gain.value=.55*vol;n.connect(f);f.connect(g_);g_.connect(ac.destination);n.start()}
+  tone(110,28,.6,'sine',.32*vol);if(mine)tone(520,1560,.25,'triangle',.08);
+}
+function impact(x,y,p,col,mine){
+  if(p>.75)boom(x,y,col,.45,false);
+  for(let i=0,n=6+p*18|0;i<n;i++){const a=Math.random()*6.2832,v=180+Math.random()*(260+p*300);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.18+Math.random()*.28,col:i%3?'#ffd23f':'#ffffff',spark:1})}
+  if(p>.2)burst(x,y,col,3+p*6|0);
+  waves.push({x,y,t:0,p,col});if(waves.length>10)waves.shift();
+  if(!mine)return;
+  shake=Math.max(shake,5+p*13);kickV=Math.max(kickV,p);crashSfx(p);buzz(20+p*60|0);
+  if(p>.45){hurtV=Math.max(hurtV,p);if(!party)slowT=.06+p*.08}
+}
+function burst(x,y,col,n){if(parts.length>(lowQ?90:220))parts.splice(0,parts.length-(lowQ?90:220));for(let i=0;i<n;i++){const a=Math.random()*7,s=60+Math.random()*300;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.3+Math.random()*.5,col})}}
 
 // there is always a rival coming for YOU: 1 on the easy cities, 2 elsewhere
 let huntT=0,huntN=0;
@@ -895,7 +961,7 @@ function update(dt){
     c.padCd=Math.max(0,(c.padCd||0)-dt);
     c.mineCd=Math.max(0,(c.mineCd||0)-dt);
     if(tut&&c.bot)continue;
-    if(c.bot)think(c,dt);
+    if(c.bot){think(c,dt);if(party&&party.inRound&&c.cd)botSmart(c,dt)}
     else{
       const k=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
       const s=c.remote?c.input:(k||held.r-held.l||(touch?touch.s:0));
@@ -941,13 +1007,14 @@ function update(dt){
     const pb=b.shield>0?0:imp/mb*(a.dash>0?1.7:1)*(b.dash>0?.3:1)*(easy?(b===me?.45:1.5):1);
     a.vx-=dx*pa;a.vy-=dy*pa;b.vx+=dx*pb;b.vy+=dy*pb;
     a.hitBy=b;b.hitBy=a;a.hitT=b.hitT=3;
-    if(rel>140){burst(a.x+dx*rad(a),a.y+dy*rad(a),'#fff',8);if(a===me||b===me){shake=8;tone(140,50,.15,'square',.1)}}
+    if(rel>140){const p=Math.min(1,(rel-140)/520),mine=a===me||b===me;a.bump=Math.max(a.bump||0,.4+p*.6);b.bump=Math.max(b.bump||0,.4+p*.6);impact(a.x+dx*rad(a),a.y+dy*rad(a),p,(a===me?b:a).col,mine)}
   }
   for(const c of cars){
     if(c.dead||c.out||Math.hypot(c.x,c.y)<=edge*FALL)continue;
     c.dead=2.5;c.fall=0;
     if(mode!==1&&!c.boss){c.out=true;c.elimAt=++elimSeq;c.deathT=run.time}
-    burst(c.x,c.y,c.col,30);
+    burst(c.x,c.y,c.col,30);waves.push({x:c.x,y:c.y,t:0,p:1,col:c.col});boom(c.x,c.y,c.col,1,c===me||(c.hitBy===me&&c.hitT>0));
+    if(!party&&c!==me&&c.hitBy===me&&c.hitT>0){slowT=.22;kickV=1}
     const k=c.hitT>0?c.hitBy:null,wasKing=c===king;
     if(wasKing){king=null;kingT=75}
     if(k&&!k.dead){
@@ -1033,7 +1100,8 @@ const PK=['#ffd23f','#29e7ff','#ff2e88','#4ade80'];
 function extras(dt){
   if(tut){tutTick(dt);for(let i=1;i<3;i++)cd[i]=Math.max(0,cd[i]-dt);return}
   run.time+=dt;for(let i=0;i<3;i++)cd[i]=Math.max(0,cd[i]-dt);
-  if(party)for(const c of cars)if(c.remote)for(let i=0;i<3;i++)c.cd[i]=Math.max(0,c.cd[i]-dt);
+  if(party)for(const c of cars)if(c.remote||c.bot)for(let i=0;i<3;i++)c.cd[i]=Math.max(0,c.cd[i]-dt);
+  if(party&&cars.every(c=>c.isBot||c.out)){finish();return} // no human left: don't make everyone watch bots
   const was=Math.ceil(timeLeft*(timeLeft<=3.5?4:2));
   timeLeft-=dt;
   if(timeLeft<=0){timeLeft=0;if(!party){coins+=200;run.coins+=200}tone(500,1500,.8,'triangle',.15);finish();return}
@@ -1116,31 +1184,32 @@ function camera(dt){
   if(camA===null){camA=me.a;camX=me.x;camY=me.y}
   if(state==='menu'){camA+=dt*.28;camX=0;camY=0}
   else if(!me.dead){
-    const follow=camMode===1?14:camMode===3?9:(camMode===0?5.5:3.2);
-    camA+=Math.atan2(Math.sin(me.a-camA),Math.cos(me.a-camA))*Math.min(1,dt*follow);
-    const k=Math.min(1,dt*(camMode===1?22:camMode===3?18:(camMode===0?10:8)));camX+=(me.x-camX)*k;camY+=(me.y-camY)*k;
+    const follow=camMode===1?11:camMode===3?7:(camMode===0?5.5:3.2);
+    camA+=Math.atan2(Math.sin(me.a-camA),Math.cos(me.a-camA))*(1-Math.exp(-follow*dt));
+    const k=1-Math.exp(-dt*(camMode===1?22:camMode===3?14:(camMode===0?10:8)));camX+=(me.x-camX)*k;camY+=(me.y-camY)*k;
   }
   const garage=state==='menu'&&page==='garage';
   if(garage){camX=me.x-Math.sin(camA)*42;camY=me.y+Math.cos(camA)*42}
   const c=Math.cos(camA),s=Math.sin(camA),big=1+Math.min(me.grow,10)*.04;
-  const j=()=>(Math.random()-.5)*shake*(camMode===1?.25:1);
+  const sk=Math.min(shake,20)*(camMode===1?.16:camMode===3?.3:.6),tm=performance.now()/1000;
+  const jx=Math.sin(tm*47)*sk*.6+Math.sin(tm*29)*sk*.3,jy=Math.sin(tm*61)*sk*.45;
   const show=state==='menu';
   let eye,at,fov;
   if(!show&&camMode===1&&!me.dead){
     // True driver eye-level calibrated to frame rival cars full-size right across the windshield glass!
-    const r=rad(me),ec=Math.cos(me.a),es=Math.sin(me.a),side=-r*.16;
-    const eyeY=Math.max(25,r*1.42);
-    eye=[me.x-ec*r*.55-es*side+j(),eyeY+j(),me.y-es*r*.55+ec*side+j()];
-    at=[me.x+ec*215-es*side*.25,-r*0.48,me.y+es*215+ec*side*.25];
-    fov=FOV_IN;
+    const r=rad(me),ec=c,es=s,side=-r*.16;
+    const eyeY=Math.max(34,r*1.9);
+    eye=[me.x-ec*r*.55-es*side+jx,eyeY+jy,me.y-es*r*.55+ec*side];
+    at=[me.x+ec*230-es*side*.25+jx,-r*.35+jy,me.y+es*230+ec*side*.25];
+    fov=FOV_IN+kickV*.05;
   }else{
     // camMode 0 = Behind the car (3D Chase, default!) | camMode 2 = Classic Screenshot Overhead
-    const D=garage?105:show?520:(camMode===3?100*big:camMode===0?215:400);
-    const Hcam=garage?52:show?350:(camMode===3?54*big:camMode===0?120:330);
-    const look=show?0:(camMode===3?95:camMode===0?120:65);
-    eye=[camX-c*D*big+j(),Hcam*big+j(),camY-s*D*big+j()];
-    at=[camX+c*look,garage?22:show?0:(camMode===3?20:camMode===0?14:0),camY+s*look];
-    const asp=W/H;fov=asp<1?1.15:.92;
+    const D=garage?105:show?520:(camMode===3?135*big:camMode===0?225:400);
+    const Hcam=garage?52:show?350:(camMode===3?88*big:camMode===0?128:330);
+    const look=show?0:(camMode===3?125:camMode===0?120:65);
+    eye=[camX-c*D*big+jx,Hcam*big+jy,camY-s*D*big];
+    at=[camX+c*look+jx,(garage?22:show?0:(camMode===3?10:camMode===0?14:0))+jy,camY+s*look];
+    const asp=W/H;fov=(asp<1?1.15:.92)+(show?0:kickV*.05);
   }
   if(state==='play'&&clock<2.6&&theme===0&&camMode!==1){const e=Math.pow(1-clock/2.6,3);eye=[eye[0]-c*420*e,eye[1]+430*e,eye[2]-s*420*e]}
   const sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
@@ -1202,7 +1271,8 @@ function car(c){
   let h=c===me&&tier===3?r*.35+Math.sin(clock*6)*3:0,roll=0,al=1;
   if(c.dead){h=-c.fall*c.fall*420;roll=c.fall*5;al=Math.max(0,1-c.fall/1.2)}
   if(camMode===3&&state==='play'&&c!==me){const ahead=(c.x-me.x)*Math.cos(camA)+(c.y-me.y)*Math.sin(camA);if(ahead<-22&&Math.hypot(c.x-me.x,c.y-me.y)<150)al=Math.min(al,.18)}
-  const base=mm(mm(mm(TS(c.x,h,c.y,1,1,1),RY(-c.a)),RZ(roll)),TS(0,0,0,r,r,r));
+  const bm=c.bump||0;
+  const base=mm(mm(mm(TS(c.x,h,c.y,1,1,1),RY(-c.a)),RZ(roll)),TS(0,0,0,r*(1-bm*.16),r*(1+bm*.2*Math.cos((1-bm)*14)),r*(1+bm*.14)));
   const part=(x,y,z,sx,sy,sz,cl,glow)=>put(M.box,mm(base,TS(x,y,z,sx,sy,sz)),cl,al,glow);
   const shape=(n,p,w,cl,glow,mat)=>put(solid(st+n,p,w[0],w[1]),mat||base,cl,al,glow);
   const cyl=(x,y,z,rr,w,cl,glow)=>put(M.cyl,mm(base,TS(x,y,z,rr,rr,w)),cl,al,glow);
@@ -1263,7 +1333,7 @@ function car(c){
 }
 
 // ---------- real 3D cockpit (drawn in camera space) ----------
-const FOV_IN=.98;
+const FOV_IN=.98,DROP=.19;
 function cockpit3D(){
   const D=100,hh=D*Math.tan(FOV_IN/2),hw=hh*W/H,n=1,f=600,k=1/Math.tan(FOV_IN/2),col=me.col||'#29e7ff';
   const proj=[k*H/W,0,0,0, 0,k,0,0, 0,0,(f+n)/(n-f),-1, 0,0,2*f*n/(n-f),0];
@@ -1271,7 +1341,7 @@ function cockpit3D(){
   gl.uniformMatrix4fv(loc.vp,false,proj);gl.uniform3f(loc.fog,.03,.05,.1);
   const fog=(mesh,m,cl,glow,al)=>put(mesh,m,cl,al,glow);
   // place: x,y in screen halves (-1..1), d = depth
-  const P3=(x,y,d)=>[x*hw*d/D,y*hh*d/D,-d];
+  const P3=(x,y,d)=>[x*hw*d/D,(y<0?y-DROP:y)*hh*d/D,-d];
   const at=(x,y,d,sx,sy,sz)=>TS(...P3(x,y,d),sx*hw*d/D,sy*hh*d/D,sz);
   const bx=(x,y,d,sx,sy,sz,cl,glow,al)=>fog(M.box,at(x,y,d,sx,sy,sz),cl,glow,al);
   const shake_=me.dash>0?Math.sin(clock*70)*.004:0;
@@ -1296,8 +1366,8 @@ function cockpit3D(){
   }
   // windshield pillars and roof edge
   for(const s of [-1,1]){
-    fog(M.box,mm(mm(TS(...P3(s*.99,.08,100),1,1,1),RZ(s*.36)),TS(0,0,0,hh*.13,hh*1.7,4)),'#10131e',0);
-    fog(M.box,mm(mm(TS(...P3(s*.93,.08,99),1,1,1),RZ(s*.36)),TS(0,0,0,hh*.012,hh*1.65,3)),col,1,.8);
+    fog(M.box,mm(mm(TS(...P3(s*1.05,.08,100),1,1,1),RZ(s*.36)),TS(0,0,0,hh*.08,hh*1.7,4)),'#10131e',0);
+    fog(M.box,mm(mm(TS(...P3(s*1.01,.08,99),1,1,1),RZ(s*.36)),TS(0,0,0,hh*.012,hh*1.65,3)),col,1,.8);
   }
   bx(0,1.03,99,2.3,.1,4,'#10131e');
   // steering wheel with driver's hands; turns with the car
@@ -1315,16 +1385,40 @@ function drawRealisticCockpit(){
   if(!me||me.dead)return;
   const spd=Math.min(399,Math.round(Math.hypot(me.vx,me.vy)*.68));
   g.save();
-  const cx=W/2-.42*W/2,cy=H/2+.4*H/2,fs=Math.max(14,H*.052);
+  const cx=W/2-.42*W/2,cy=H/2+(.4+DROP)*H/2,fs=Math.max(14,H*.052);
   text(String(spd),cx,cy+fs*.25,fs,'#ffffff');
   text('KM/H',cx,cy+fs*.85,fs*.36,'#7dd3fc');
-  text(cityName(theme),W/2+.2*W/2,H/2+.6*H/2,Math.max(9,H*.028),'#e0f2fe');
+  text(cityName(theme),W/2+.2*W/2,H/2+(.6+DROP)*H/2,Math.max(9,H*.028),'#e0f2fe');
   if(Math.hypot(me.x,me.y)>edge*.76){
     const rg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.65);
     rg.addColorStop(0,'rgba(255,30,70,0)');rg.addColorStop(1,`rgba(255,30,70,${.18+.2*Math.abs(Math.sin(clock*9))})`);
     g.fillStyle=rg;g.fillRect(0,0,W,H);
   }
   g.restore();
+}
+// red warning arrows: a rival is closing in from the side or behind
+function threatArrows(){
+  if(me.dead)return;
+  const list=[];
+  for(const c of cars){
+    if(c===me||c.dead)continue;
+    const dx=c.x-me.x,dy=c.y-me.y,d=Math.hypot(dx,dy)||1;if(d>230)continue;
+    const closing=((c.vx-me.vx)*-dx+(c.vy-me.vy)*-dy)/d;
+    if(closing<35&&d>rad(c)+rad(me)+34)continue;
+    const a=Math.atan2(Math.sin(Math.atan2(dy,dx)-camA),Math.cos(Math.atan2(dy,dx)-camA));
+    if(Math.abs(a)<1.05)continue; // already in front of you
+    if(camMode===2||camMode===0){const q=project(c.x,14,c.y);if(q&&q[0]>40&&q[0]<W-40&&q[1]>40&&q[1]<H-20&&camMode===2&&d>120)continue}
+    list.push({a,d});
+  }
+  list.sort((p,q)=>p.d-q.d);
+  for(const t of list.slice(0,3)){
+    let x=W/2+Math.sin(t.a)*(W/2-34),y=H/2-Math.cos(t.a)*(H/2-30);
+    if(Math.abs(x-W/2)>W*.2)y=Math.min(y,H-(H<460?170:200)); // stay clear of the thumbs
+    const near=1-Math.min(1,t.d/230),k=.85+near*.55+Math.sin(clock*14)*.08;
+    g.save();g.translate(x,y);g.rotate(t.a);g.scale(k,k);g.globalAlpha=.65+near*.35;
+    g.beginPath();g.moveTo(0,-17);g.lineTo(17,9);g.lineTo(0,2);g.lineTo(-17,9);g.closePath();
+    g.lineWidth=4;g.strokeStyle='#ffffff';g.stroke();g.fillStyle='#ff1e3c';g.fill();g.restore();
+  }
 }
 // arrow pointing to the grow box
 function boxArrow(){
@@ -1482,7 +1576,7 @@ function scene(rc){
   // Stars
   for(let i=0;i<([0,4,7,8].includes(th.mood)?70:0);i++){const a=i*2.399,d=1600+(i*131%800);box(Math.cos(a)*d,40+(i*71%600),Math.sin(a)*d,6,6,6,'#e0f2fe',1,1)}
 
-  gl.depthMask(false);cityDecor();gl.depthMask(true);
+  gl.depthMask(false);if(!lowQ)cityDecor();gl.depthMask(true);
   // Arena circular platform + dark center core disk
   put(M.disk,TS(0,0,0,edge,1,edge),th.f);
   put(M.disk,TS(0,.2,0,edge*.52,1,edge*.52),th.c);
@@ -1532,7 +1626,7 @@ function scene(rc){
   for(const c of cars){
     if(c.dead||(state==='menu'&&page==='garage'&&c!==me))continue;
     put(M.disk,TS(c.x,1.3,c.y,rad(c)*1.18,1,rad(c)*1.18),'#000000',.38,1);
-    for(let i=1;i<c.trail.length;i++){
+    for(let i=lowQ?c.trail.length:1;i<c.trail.length;i++){
       const p=c.trail[i-1],q=c.trail[i],k=i/c.trail.length,len=Math.hypot(q.x-p.x,q.y-p.y);
       box((p.x+q.x)/2,4,(p.y+q.y)/2,len+1,1,rad(c)*.6*k,c.col,k*(c.dash>0?.85:Math.abs(c.steer)>.45?.55:.16),1,-Math.atan2(q.y-p.y,q.x-p.x));
     }
@@ -1565,9 +1659,23 @@ function scene(rc){
   // Cars
   for(const c of cars)if(!c.dead||c.fall<1.2){if((rc&&c===me)||(state==='menu'&&page==='garage'&&c!==me))continue;car(c)}
   // Particles
-  for(const p of parts){if((camMode===1||camMode===3)&&state==='play'&&Math.hypot(p.x-me.x,p.y-me.y)<130)continue;const s=Math.max(1.8,p.t*7);box(p.x,14+p.t*50,p.y,s,s,s,p.col,Math.min(1,p.t*2),1,p.t*9)}
+  for(const p of parts){
+    const fp=camMode===1&&state==='play';
+    if(fp&&Math.hypot(p.x-me.x,p.y-me.y)<95)continue;
+    if(fp){const q=p.spark?2.2:Math.max(1.2,p.t*3);box(p.x,6+p.t*18,p.y,p.spark?7:q,q,q,p.col,Math.min(.85,p.t*3),1,-Math.atan2(p.vy,p.vx));continue}
+    if(p.spark){const l=Math.hypot(p.vx,p.vy)*.045;box(p.x,16+p.t*60,p.y,l,2.2,2.2,p.col,Math.min(1,p.t*5),1,-Math.atan2(p.vy,p.vx));continue}
+    const s=Math.max(1.8,p.t*7);box(p.x,14+p.t*50,p.y,s,s,s,p.col,Math.min(1,p.t*2),1,p.t*9);
+  }
+  for(const w of waves){const r=14+w.t*(260+w.p*260);put(M.ring,TS(w.x,4,w.y,r,1,r),w.t<.08?'#ffffff':w.col,Math.max(0,1-w.t/.34)*.9,1)}
   // Shields (subtle translucent aura)
   gl.depthMask(false);
+  if(party&&state==='play')for(const c of cars)if(!c.dead&&isFriend(c))put(M.ring,TS(c.x,2.8,c.y,rad(c)*2,1,rad(c)*2),'#39ff88',.9,1);
+  for(const b of booms){
+    if(camMode===1&&state==='play'&&Math.hypot(b.x-me.x,b.y-me.y)<130)continue;
+    const k=b.t/.9,R_=b.s*(18+Math.sqrt(k)*62);
+    for(let i=0;i<7;i++){const a=b.seed+i*.9,o=R_*(i?.75:0),r=R_*(i?.55:.8),smoke=k>.35&&i%2;
+      put(M.ball,TS(b.x+Math.cos(a)*o,16+k*(smoke?90:34)+(i%3)*9,b.y+Math.sin(a)*o,r,r,r),smoke?'#2a2a34':k<.12?'#ffffff':i%2?'#ff7a00':'#ffd23f',Math.max(0,1-k)*(smoke?.55:.85),smoke?0:1)}
+  }
   for(const c of cars)if(state!=='menu'&&!c.dead&&c.shield>0&&!(c===me&&(camMode===1||camMode===3)))put(M.ring,TS(c.x,2.4,c.y,rad(c)*1.55,1,rad(c)*1.55),'#29e7ff',.75,1); // ground ring, no glass bubble
   gl.depthMask(true);
 }
@@ -1585,8 +1693,8 @@ function radar(){
   for(const p of picks){g.fillStyle=PK[p.k];g.fillRect(p.x*k-4,p.y*k-4,8,8);g.strokeStyle='#fff';g.lineWidth=1.5;g.strokeRect(p.x*k-6,p.y*k-6,12,12)}
   for(const c of cars){
     if(c.dead)continue;
-    g.fillStyle=c===me?'#ffffff':c.hunter?'#ff1e4d':c===king?'#ffd23f':c.col;
-    g.beginPath();g.arc(c.x*k,c.y*k,c===me?4.2:c.boss?5:2.8,0,7);g.fill();
+    g.fillStyle=c===me?'#ffffff':isFriend(c)?'#39ff88':c.hunter?'#ff1e4d':c===king?'#ffd23f':c.col;
+    g.beginPath();g.arc(c.x*k,c.y*k,c===me?4.2:c.boss?5:isFriend(c)?4:2.8,0,7);g.fill();
     if(c===me){g.lineWidth=1.5;g.strokeStyle='#29e7ff';g.stroke()}
   }
   g.restore();
@@ -1596,15 +1704,21 @@ function draw(){
   const now=performance.now(),dt=Math.min(.05,(now-drawT)/1000||0);drawT=now;
   g.clearRect(0,0,W,H);
   if(!gl){text(P2('الجهاز ده مش بيدعم الرسوميات 3D','WebGL is not available on this device'),W/2,H/2,16);return}
+  booms=booms.filter(b=>(b.t+=dt)<.9);flashV=Math.max(0,flashV-dt*5);
+  waves=waves.filter(w=>(w.t+=dt)<.34);kickV=Math.max(0,kickV-dt*4);hurtV=Math.max(0,hurtV-dt*2.6);
+  for(const c of cars)if(c.bump)c.bump=Math.max(0,c.bump-dt*3.5);
   paintSky();camera(dt);scene();
   const inCockpit=camMode===1&&state==='play'&&!over&&!me.dead;
   document.body.classList.toggle('in-cockpit',inCockpit);
   if(inCockpit){cockpit3D();drawRealisticCockpit()}
-  if(state==='play'&&!over)boxArrow();
+  if(state==='play'&&flashV>.02){g.fillStyle='rgba(255,236,190,'+flashV*.28+')';g.fillRect(0,0,W,H)}
+  if(state==='play'&&hurtV>.02){const r_=g.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,Math.max(W,H)*.62);r_.addColorStop(0,'rgba(255,60,60,0)');r_.addColorStop(1,'rgba(255,60,60,'+hurtV*.42+')');g.fillStyle=r_;g.fillRect(0,0,W,H)}
+  if(state==='play'&&!over){boxArrow();threatArrows()}
   for(const c of cars){
     if(c.dead)continue;
     if(c.boss)label('🚛',c.x,rad(c)*2,c.y,30);
     if(c.hunter&&state==='play'&&!over)label('⚔️',c.x,rad(c)*2.4,c.y,24);
+    if(isFriend(c)&&state==='play'&&!over)label('🤝 '+c.name,c.x,rad(c)*2.6,c.y,15,'#39ff88');
     if(c===king)label('👑',c.x,rad(c)*2,c.y,26);
   }
   for(const t of texts)label(t.s,t.x,60+(1.2-t.t)*60,t.y,20,'#ffd23f');
@@ -1677,6 +1791,21 @@ function cupButton(){
   const c=cupState();
   return `<button data-a="cup" id="cup-btn" class="${c.open?'big':''}" ${c.open?'':'disabled'} style="${c.open?'background:linear-gradient(#ffe36b,#f59e0b);color:#2a1600':'opacity:.85'}"><span id="cup-label">${c.label}</span><small style="${c.open?'color:#4a2c00':''}">${c.info}</small></button>`;
 }
+let cupPrev=Math.max(0,cupUntil-Date.now()),cupSec=0,cupHide=0;
+function cupAlert(){
+  const left=Math.max(0,cupUntil-Date.now());
+  let e=document.getElementById('cup-alert');
+  const show=(txt,open)=>{if(!e){e=document.createElement('button');e.id='cup-alert';e.onclick=()=>{if(e.classList.contains('open')&&state!=='play'&&!party){audio();e.remove();act('cup')}};document.body.appendChild(e)}e.textContent=txt;e.classList.toggle('open',open);e.dir=lang==='ar'?'rtl':'ltr'};
+  if(left>0&&left<=10000){
+    const sec=Math.ceil(left/1000);show('⏰ '+P2('البطولة هتفتح بعد {n} ثواني','Cup opens in {n}s',{n:sec}),false);
+    if(sec!==cupSec){cupSec=sec;tone(sec<=3?1180:880,sec<=3?1180:880,.09,'sine',.09)}
+  }else if(left<=0&&cupPrev>0){
+    show('🏆 '+P2('البطولة فتحت! ادخل دلوقتي','The cup is open! Join now'),true);cupHide=Date.now()+8000;
+    [660,880,1320].forEach((f,i)=>setTimeout(()=>tone(f,f,.22,'triangle',.12),i*170));buzz(120);
+  }else if(e&&(left>0||Date.now()>cupHide||cup))e.remove();
+  cupPrev=left;
+}
+setInterval(cupAlert,250);
 setInterval(()=>{
   const b=document.getElementById('cup-btn');if(!b)return;
   const c=cupState();
@@ -1689,6 +1818,7 @@ function joinCup(){
   cupNext=true;play();
 }
 function play(){
+  if(party)leaveRoom();
   audio();enterLandscape();start();state='play';hint=0;tut=!tutDone&&!cup?1:0;tutT=0;msg=t('go');msgT=1.5;
   for(let i=0;i<6;i++)burst(me.x+Math.cos(me.a)*150,me.y+Math.sin(me.a)*150,'#29e7ff',10);
   tone(400,1200,.4,'square',.09);if(theme===0)for(let k=0;k<6;k++){burst(me.x+Math.cos(k)*140,me.y+Math.sin(k)*140,CF[k],22);setTimeout(()=>tone(523*Math.pow(1.122,k*2),523*Math.pow(1.122,k*2),.14,'triangle',.08),k*110)}go('hud');
@@ -1703,7 +1833,7 @@ const SVG_CAM='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" strok
 const camName=()=>t('cam'+camMode);
 // ---------- city stars, beast rounds + prize cars, first-time tutorial ----------
 const TROPHY=[['hyper','#ffcc33','#fff2b0'],['muscle','#111827','#ff2848'],['concept','#e5e7eb','#29e7ff'],['roadster','#7f1d1d','#ffd23f'],['wedge','#0f172a','#7cff6b'],['ev','#f8fafc','#ff2e88'],['vintage','#064e3b','#fbbf24'],['formula','#581c87','#67e8f9'],['suv','#1e3a8a','#e2e8f0'],['brass','#b45309','#fde68a']];
-let stars={},beasts=[],trophy=-1,tut=0,tutT=0,bossBeaten=false,newStars=0,newPrize=false;
+let worldSel=-1,stars={},beasts=[],trophy=-1,tut=0,tutT=0,bossBeaten=false,newStars=0,newPrize=false;
 try{const o=JSON.parse(localStorage.getItem('tdc_prog'));if(o){stars=o.stars||{};beasts=Array.isArray(o.beasts)?o.beasts:[];trophy=Number.isInteger(o.trophy)&&o.trophy<beasts.length&&o.trophy<10?o.trophy:-1}}catch(e){}
 const saveProg=()=>{try{localStorage.setItem('tdc_prog',JSON.stringify({stars,beasts,trophy}))}catch(e){}};
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
@@ -1735,6 +1865,17 @@ const ICON={
   settings:svg('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M16 4v4M10 10v4M18 16v4"/>'),
   help:svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/>')
 };
+function helpText(){
+  if(!matchMedia('(pointer:coarse)').matches)return t('h');
+  const L_=[
+   P2('👈👉 دوس ◀ ▶ أو اسحب صباعك عشان تلف','👈👉 Tap ◀ ▶ or drag your finger to steer'),
+   P2('🌀 فضّل لافف عشان تعمل دريفت، وسيب عشان تاخد دفعة','🌀 Hold a turn to drift, let go for a boost'),
+   P2('🔥 الزرار الكبير: نيترو • ⚡ الأصفر: موجة صدمة • 🛡 الأزرق: درع','🔥 Big button: Nitro • ⚡ Yellow: Shockwave • 🛡 Blue: Shield'),
+   P2('📷 زرار الكاميرا فوق بيغير زاوية الرؤية','📷 The camera button at the top changes the view'),
+   P2('🔺 السهم الأحمر: حد جاي عليك من الجنب أو من ورا','🔺 Red arrow: a rival is coming from the side or behind'),
+   P2('📦 خد الصندوق الدهبي عشان تكبر','📦 Grab the gold box to grow')];
+  return L_.join('<br>');
+}
 function render(){
   ui.dir=lang==='ar'?'rtl':'ltr';
   const rl=document.getElementById('rotate-lock'),rlT=document.getElementById('rl-title'),rlS=document.getElementById('rl-sub'),rlB=document.getElementById('rl-btn');
@@ -1820,7 +1961,7 @@ function render(){
     
     ${back}`;
   if(page==='party'||page==='lobby'||page==='pres')h=partyPage();
-  if(page==='help')h=`<h2>${t('help')}</h2><div class="card">${t('h')}</div>${back}`;
+  if(page==='help')h=`<h2>${t('help')}</h2><div class="card">${helpText()}</div>${back}`;
   if(page==='pause')h=`<div class="sp"></div><h2>${t('pause')}</h2>
     ${btn('resume','▶ '+t('resume'),'big')}
     ${btn('cam','📷 '+t('cam')+': '+camName())}
@@ -1831,13 +1972,15 @@ function render(){
     ${btn('mute',(muted?'🔇 ':'🔊 ')+t('sound'))}
     ${btn('menu','🏠 '+t('home'))}<div class="sp"></div>`;
   if(page==='cities'){
-    const cur=arena<0?city:arena;
-    const cTitle={en:'100 CITIES',ar:'خريطة الـ 100 مدينة',es:'100 CIUDADES',pt:'100 CIDADES',fr:'100 VILLES'}[lang]||'100 CITIES';
-    h=`<h2>🏆 ${cTitle} (${maxCity+1}/100 ${t('unlocked')})</h2>
-      <small style="text-align:center;color:#ffd23f;margin-bottom:4px">${t('citiesHint')}</small>
-      <div id="city-grid">${TH.map((c,i)=>{
-        const lk=i>maxCity;
-        return `<button data-a="pickCity${i}" class="${cur===i?'sel':''} ${lk?'locked':''}" ${lk?'disabled':''}><span class="cs" style="background:${lk?'#334155':`linear-gradient(90deg,${c.e},${c.top2})`}"></span><b>${lk?'🔒 ':''}${i%10===9?'👹 ':''}${i+1}/100</b>${stars[i]?`<span style="color:#ffd23f;font-size:13px">${starStr(stars[i])}</span>`:''}<small>${lk?t('locked'):cityName(i)}</small></button>`;
+    const cur=arena<0?city:arena,w=worldSel<0?Math.floor(cur/10):worldSel,openW=Math.floor(maxCity/10);
+    const sum=k=>{let n=0;for(let i=k*10;i<k*10+10;i++)n+=stars[i]||0;return n};
+    const done=Math.min(10,Math.max(0,maxCity-w*10));
+    h=`<h2>🌍 ${P2('العالم {n}','World {n}',{n:w+1})} • ${done}/10</h2>
+      <div id="worlds">${Array.from({length:10},(_,k)=>`<button data-a="world${k}" class="${k===w?'sel':''} ${k>openW?'locked':''}"><b>${k>openW?'🔒':'🌍'} ${k+1}</b><small>★ ${sum(k)}/30</small></button>`).join('')}</div>
+      <small style="text-align:center;color:#ffd23f">${t('citiesHint')}</small>
+      <div id="city-grid">${TH.slice(w*10,w*10+10).map((c,j)=>{
+        const i=w*10+j,lk=i>maxCity;
+        return `<button data-a="pickCity${i}" class="${cur===i?'sel':''} ${lk?'locked':''}" ${lk?'disabled':''}><span class="cs" style="background:${lk?'#334155':`linear-gradient(90deg,${c.e},${c.top2})`}"></span><b>${lk?'🔒 ':''}${i%10===9?'👹 ':''}${i+1}</b><span class="st">${lk?'':starStr(stars[i]||0)}</span><small>${lk?t('locked'):cityName(i)}</small></button>`;
       }).join('')}</div>
       ${back}`;
   }
@@ -1912,7 +2055,8 @@ function act(a){
   if(a==='camHud')return cycleCam();
   if(a==='cam'){camMode={2:0,0:3,3:1,1:2}[camMode];saveX();return render()}
   if(a==='speedo'){showSpeedo=showSpeedo?0:1;saveX();return render()}
-  if(a==='cities')return go('cities');
+  if(a==='cities'){worldSel=-1;return go('cities')}
+  if(a.startsWith('world')){worldSel=+a.slice(5);return render()}
   if(a.startsWith('pickCity')){const idx=+a.slice(8);if(idx>maxCity)return showToast(P2('🔒 اطلع من أول 3 عشان تفتح المدينة دي!','🔒 Finish Top 3 to unlock!'));city=idx;arena=idx;theme=idx;saveX();return go('menu')}
   if(a==='nextCity'){const ni=Math.min(maxCity,(theme+1)%TH.length);city=ni;arena=-1;saveX();return play()}
   if(a==='cup')return joinCup();
@@ -1977,11 +2121,12 @@ for(const ev of ['pointerup','pointercancel'])ui.addEventListener(ev,e=>{if(drag
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'&&!over)act('pause')});
 
 let last=0;
-function loop(now){
+function frame(now){
   const dt=Math.min(.033,(now-last)/1000||0);last=now;
   if(party)netPump(dt);
+  const sdt=slowT>0&&!party?dt*.3:dt;slowT=Math.max(0,slowT-dt);
   if(state==='play'&&(party||!isPortraitLock())){
-    if(party&&!party.host)guestTick(dt);else{update(dt);if(!over)extras(dt)}
+    if(party&&!party.host)guestTick(dt);else{update(sdt);if(!over)extras(sdt)}
     if(party){if(over&&overT>3.8&&(page==='hud'||page==='pause')){state='menu';go('pres')}else if(page==='hud')hud()}
     else if(over&&cup&&page==='hud'){if(overT>3.8)act('menu');else hud()}
     else if(over&&overT>3.8&&page==='hud')go('over');
@@ -1989,7 +2134,17 @@ function loop(now){
   }
   draw();
   carSfx();
+}
+// low-power mode: switches itself on when the phone can't keep up
+let lowQ=false,slowFor=0,prevNow=0;
+function loop(now){
   requestAnimationFrame(loop);
+  const gap=now-prevNow;prevNow=now;
+  if(state==='play'&&!over&&!document.hidden&&gap<500){
+    slowFor=Math.max(0,slowFor+(gap>30?gap:-gap/2));
+    if(!lowQ&&slowFor>1500){lowQ=true;size(true);addEventListener('resize',()=>size(true))}
+  }
+  try{frame(now)}catch(e){console.error(e)}
 }
 // ---------- play with friends: room code, host runs the game, up to 10 friends ----------
 const PEER_SRC='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',MAX_P=11,PRE='tdc-clash-';
@@ -2000,11 +2155,11 @@ function loadScript(src){return new Promise((ok,no)=>{const s=document.createEle
 function loadPeer(){return window.Peer?Promise.resolve():loadScript(PEER_SRC).catch(()=>loadScript('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'))}
 function leaveRoom(err){
   const p=party;party=null;pBusy=false;pErr=err||'';roomTheme=null;
-  if(p){try{p.peer.destroy()}catch(e){}}
+  if(p){try{if(p.beacon)p.beacon.destroy();p.peer.destroy()}catch(e){}}
   over=true;run.coins=0;start();state='menu';
 }
 function failRoom(err){leaveRoom(err);go('party')}
-const roster=()=>party.players.map(p=>({id:p.id,name:p.name,col:p.col,style:p.style,wins:p.wins}));
+const roster=()=>party.players.map(p=>({id:p.id,name:p.name,col:p.col,style:p.style,wins:p.wins,pub:!!p.pub}));
 const sendTo=(c,m)=>{try{if(c.open&&!(m.t==='s'&&c.dataChannel&&c.dataChannel.bufferedAmount>65536))c.send(m)}catch(e){}};
 const cast=m=>{if(party&&party.host)for(const c of party.conns.values())sendTo(c,m)};
 function lobbyChanged(){cast({t:'lobby',players:roster(),busy:party.inRound});if(page==='lobby'||page==='pres')render()}
@@ -2031,46 +2186,130 @@ async function openRoom(asHost){
     c.on('close',()=>{if(party===me_)failRoom(P2('صاحب الغرفة قفلها','The host left'))});
     c.on('error',bad);
   });
-  peer.on('connection',c=>{
-    if(!asHost)return c.close();
-    let pl=null;
-    c.on('data',m=>{
-      if(party!==me_||!m)return;
-      if(m.t==='hi'&&!pl){
-        if(party.players.length>=MAX_P){sendTo(c,{t:'full'});return}
-        pl={id:c.peer,name:clean(m.name),col:freeCol(),style:STYLES.includes(m.style)?m.style:'hyper',wins:0};
-        party.players.push(pl);party.conns.set(pl.id,c);sendTo(c,{t:'you',id:pl.id,code});return lobbyChanged();
-      }
-      if(!pl)return;
-      const car_=party.inRound&&cars.find(o=>o.pid===pl.id);
-      if(!car_)return;
-      car_.seen=Date.now();
-      if(m.t==='in')car_.input=Math.max(-1,Math.min(1,+m.s||0));
-      if(m.t==='k'&&[0,1,2].includes(m.i))castSkill(car_,m.i);
-    });
-    c.on('close',()=>{
-      if(party!==me_||!pl)return;
-      party.players=party.players.filter(p=>p!==pl);party.conns.delete(pl.id);
-      const o=cars.find(o=>o.pid===pl.id);if(party.inRound&&o)dropCar(o);
-      lobbyChanged();
+  peer.on('connection',c=>{if(!asHost)return c.close();hostConn(c,me_,false)});
+}
+function hostConn(c,me_,pub){
+  let pl=null;
+  c.on('data',m=>{
+    if(party!==me_||!m)return;
+    if(m.t==='hi'&&!pl){
+      if(pub&&party.inRound){sendTo(c,{t:'busy'});return}
+      if(party.players.length>=MAX_P){sendTo(c,{t:'full'});return}
+      pl={id:c.peer,name:clean(m.name),col:freeCol(),style:STYLES.includes(m.style)?m.style:'hyper',wins:0,pub};
+      party.players.push(pl);party.conns.set(pl.id,c);sendTo(c,{t:'you',id:pl.id,code:party.code,pub:!!party.public});return lobbyChanged();
+    }
+    if(!pl)return;
+    const car_=party.inRound&&cars.find(o=>o.pid===pl.id);
+    if(!car_)return;
+    car_.seen=Date.now();
+    if(m.t==='in')car_.input=Math.max(-1,Math.min(1,+m.s||0));
+    if(m.t==='k'&&[0,1,2].includes(m.i))castSkill(car_,m.i);
+  });
+  c.on('close',()=>{
+    if(party!==me_||!pl)return;
+    party.players=party.players.filter(p=>p!==pl);party.conns.delete(pl.id);
+    const o=cars.find(o=>o.pid===pl.id);if(party.inRound&&o)dropCar(o);
+    lobbyChanged();
+  });
+}
+const PUB_SLOTS=5,PUB_WAIT=10;
+// public rooms listen on a few well-known ids so strangers can find them
+function openBeacon(slot){
+  const me_=party;if(!me_||!me_.host||me_.beacon||slot>PUB_SLOTS)return;
+  const b=new window.Peer(PRE+'pub-'+slot);let up=false;
+  b.on('open',()=>{if(party!==me_)return b.destroy();up=true;me_.beacon=b;b.on('connection',c=>hostConn(c,me_,true))});
+  b.on('error',()=>{if(!up){try{b.destroy()}catch(e){}openBeacon(slot+1)}});
+}
+function goPublic(){
+  if(!party||!party.host||party.public)return;
+  party.public=true;party.count=PUB_WAIT;openBeacon(1);cast({t:'cd',n:party.count});render();
+}
+function tryJoin(slot){
+  return new Promise(res=>{
+    const peer=new window.Peer();let done=false,me_=null;
+    const fail=()=>{if(done)return;done=true;clearTimeout(tm);try{peer.destroy()}catch(e){}res(false)};
+    const tm=setTimeout(fail,4500);
+    peer.on('error',()=>{if(!done)fail()});
+    peer.on('open',()=>{
+      const c=peer.connect(PRE+'pub-'+slot,{serialization:'json'});
+      c.on('open',()=>c.send({t:'hi',name:pName,style:carStyle}));
+      c.on('data',m=>{
+        if(me_){if(party===me_){me_.seen=Date.now();fromHost(m)}return}
+        if(done||!m)return;
+        if(m.t!=='you')return fail();
+        done=true;clearTimeout(tm);
+        if(party||page!=='party'){peer.destroy();return res(true)} // the player left the screen meanwhile
+        party=me_={host:false,code:clean(m.code),peer,conns:new Map(),players:[],myId:'',inRound:false,results:null,seen:Date.now(),public:true,host_:c};
+        fromHost(m);res(true);
+      });
+      c.on('close',()=>{if(me_&&party===me_)failRoom(P2('صاحب الغرفة قفلها','The host left'));else fail()});
+      c.on('error',fail);
     });
   });
 }
+async function quickMatch(){
+  if(pBusy||party)return;
+  pName=clean(pName);try{localStorage.setItem('tdc_name',pName)}catch(e){}
+  pBusy=true;pErr='';render();
+  try{await loadPeer()}catch(e){pBusy=false;pErr=P2('مفيش اتصال بالنت','No connection');return render()}
+  for(let i=1;i<=PUB_SLOTS;i++){
+    if(page!=='party'){pBusy=false;return}
+    if(await tryJoin(i)){pBusy=false;return}
+  }
+  pBusy=false;if(page!=='party')return;
+  await openRoom(true); // nobody waiting: open a public room and let bots fill it after the countdown
+  const me_=party,t_=setInterval(()=>{if(party!==me_)return clearInterval(t_);if(!pBusy){clearInterval(t_);goPublic()}},200);
+}
+const countText=()=>party&&party.public?P2('🌍 عامة • الدور هيبدأ بعد {n} ثواني','🌍 Public • starting in {n}s',{n:Math.max(0,party.count|0)}):'';
+const showCount=()=>{const e=document.getElementById('pt-count');if(e)e.textContent=countText()};
+setInterval(()=>{
+  if(!party||!party.host||!party.public||party.inRound||(page!=='lobby'&&page!=='pres'))return;
+  if(--party.count<=0){party.count=PUB_WAIT;return hostStart()}
+  cast({t:'cd',n:party.count});showCount();
+},1000);
 function dropCar(o){if(o.out)return;o.out=true;o.dead=2.5;o.fall=2;o.deathT=run.time;o.elimAt=++elimSeq;if(cars.filter(c=>!c.out).length<=1)finish()}
 function setupRound(m){
   over=true;run.coins=0;roomTheme=null;start(); // reset world
   savedMode=mode;mode=0;roomTheme=m.theme;theme=m.theme;
   cars=m.players.map((p,i)=>{
-    const c={id:i,pid:p.id,name:p.name,bot:false,remote:p.id!==party.myId,col:p.col,style:p.style,twoTone:'#f8fafc',skill:1,aggr:1,input:0,cd:[0,0,0],out:false,elimAt:0,deathT:0,seen:Date.now()};
+    const bl=p.bot?BOT_LV[p.lv]||BOT_LV[1]:null;
+    const c={id:i,pid:p.id,name:p.name,bot:!!p.bot&&party.host,lv:p.lv|0,pub:!!p.pub,isBot:!!p.bot,remote:!p.bot&&p.id!==party.myId,col:p.col,style:p.style,twoTone:'#f8fafc',skill:bl?bl.skill:1,aggr:bl?bl.aggr:1,input:0,cd:[0,0,0],out:false,elimAt:0,deathT:0,seen:Date.now()};
     spawn(c);const a=i/m.players.length*6.2832;Object.assign(c,{x:Math.cos(a)*400,y:Math.sin(a)*400,a:a+Math.PI,shield:3});return c;
   });
   me=cars.find(c=>c.pid===party.myId)||cars[0];camA=null;mines.forEach((q,i)=>q.pulse=i);
   party.inRound=true;party.results=null;party.snap=null;party.koN=0;
   state='play';hint=0;msg=t('go');msgT=1.5;audio();go('hud');
 }
+const BOT_LV=[{skill:.3,aggr:.25},{skill:.62,aggr:.55},{skill:.93,aggr:.85}]; // easy, medium, pro
+function botRoster(n){
+  const names=NAMES.slice(1).sort(()=>Math.random()-.5),taken=party.players.map(p=>p.col),cols=COL.filter(c=>!taken.includes(c));
+  return Array.from({length:Math.max(0,n)},(_,i)=>({id:'bot'+i,name:names[i%names.length],col:cols[i%cols.length]||COL[i%COL.length],style:STYLES[(i*5+3)%STYLES.length],wins:0,bot:1,lv:i%3}));
+}
+// party bots: run from bigger cars, go for the gold box, use shield / shockwave / nitro at the right moment
+function botSmart(c,dt){
+  const lv=c.lv,near=[];let big=null,bd=1e9,threat=null;
+  for(const o of cars){
+    if(o===c||o.dead)continue;
+    const d=Math.hypot(o.x-c.x,o.y-c.y)||1;
+    if(d<190)near.push(o);
+    if(o.grow>=c.grow+2&&d<150+lv*45&&d<bd){bd=d;big=o}
+    if(d<150&&((o.vx-c.vx)*(c.x-o.x)+(o.vy-c.vy)*(c.y-o.y))/d>230)threat=o;
+  }
+  const out=Math.hypot(c.x,c.y)/edge,react=dt*[.8,2.4,7][lv];
+  if(threat&&c.cd[2]<=0&&Math.random()<react)castSkill(c,2);
+  if(c.cd[1]<=0&&(near.length>=3||(near.length&&out>.6))&&Math.random()<react*.7)castSkill(c,1);
+  let want=null;
+  if(out>.78)want=Math.atan2(-c.y,-c.x);
+  else if(big&&lv>0)want=Math.atan2(c.y-big.y-c.y*.4,c.x-big.x-c.x*.4); // away, leaning to the middle
+  else if(picks[0]&&lv>0&&Math.hypot(picks[0].x-c.x,picks[0].y-c.y)<(lv===2?900:330))want=Math.atan2(picks[0].y-c.y,picks[0].x-c.x);
+  if(want===null)return;
+  const d=Math.atan2(Math.sin(want-c.a),Math.cos(want-c.a));c.steer=Math.max(-1,Math.min(1,d*2.7));
+  const clear=Math.hypot(c.x+Math.cos(c.a)*260,c.y+Math.sin(c.a)*260)<edge*.8;
+  if(Math.abs(d)<.2&&clear&&c.cd[0]<=0&&Math.random()<react*.5)castSkill(c,0);
+}
 function hostStart(){
-  if(!party||!party.host||party.players.length<2)return;
-  const m={t:'start',theme:Math.random()*20|0,players:roster()};
+  if(!party||!party.host||party.inRound)return;
+  const m={t:'start',theme:Math.random()*20|0,players:roster().concat(botRoster(MAX_P-party.players.length))};
   cast(m);setupRound(m);
 }
 function castSkill(c,i){
@@ -2081,12 +2320,14 @@ function castSkill(c,i){
 }
 function partyEnd(list){const i=list.findIndex(x=>x.id===party.myId);endRound(i===0||(i>0&&i<3&&list.length>3),list.slice(0,3).map(x=>x.name))}
 function partyResults(){
-  const list=rankedCars().map(c=>({id:c.pid,name:c.name,time:Math.round(c.out?c.deathT:run.time),kills:c.kills}));
+  const list=rankedCars().map(c=>({id:c.pid,name:c.name,time:Math.round(c.out?c.deathT:run.time),kills:c.kills,bot:c.isBot?1:0,pub:c.pub?1:0}));
+  if(party.public)party.count=15;
   const w=party.players.find(p=>p.id===list[0].id);if(w)w.wins++;
   for(const r of list){const p=party.players.find(p=>p.id===r.id);r.wins=p?p.wins:0}
   party.results=list;party.inRound=false;partyEnd(list);cast({t:'res',list,players:roster()});
 }
 const K=['x','y','vx','vy','a','steer','grow','kills','score','dead','fall','shield','dash','charge','out','elimAt'];
+setInterval(()=>cast({t:'hb'}),2000);
 function netPump(dt){
   const now=Date.now();
   if(party.host){
@@ -2095,7 +2336,7 @@ function netPump(dt){
     netSn+=dt;if(netSn<.05)return;netSn=0;
     cast({t:'s',tl:timeLeft,rt:run.time,edge,c:cars.map(c=>({id:c.pid,v:K.map(k=>+(+c[k]||0).toFixed(2)),cd:c.cd&&c!==me?c.cd:cd})),p:picks,b:barrels,m:mines.map(q=>[q.x,q.y]),ko:koAlert,kn:elimSeq});
   }else{
-    if(now-party.seen>10000)return failRoom(P2('الاتصال بصاحب الغرفة اتقطع','Lost connection to the host'));
+    if(now-party.seen>20000)return failRoom(P2('الاتصال بصاحب الغرفة اتقطع','Lost connection to the host'));
     netIn+=dt;if(netIn<.04||!party.inRound)return;netIn=0;
     const k=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
     sendTo(party.host_,{t:'in',s:k||held.r-held.l||(touch?touch.s:0)});
@@ -2103,7 +2344,9 @@ function netPump(dt){
 }
 function fromHost(m){
   if(!m)return;
-  if(m.t==='you'){party.myId=m.id;pBusy=false;return go('lobby')}
+  if(m.t==='you'){party.myId=m.id;pBusy=false;if(m.pub)party.public=true;return go('lobby')}
+  if(m.t==='cd'){const was=party.public;party.public=true;party.count=m.n|0;if(!was&&(page==='lobby'||page==='pres'))render();return showCount()}
+  if(m.t==='busy')return failRoom(P2('الغرفة كاملة','Room is full'));
   if(m.t==='full')return failRoom(P2('الغرفة كاملة','Room is full'));
   if(m.t==='lobby'){party.players=m.players.map(p=>({...p,name:clean(p.name)}));party.busy=m.busy;if(page==='lobby'||page==='pres')render();return}
   if(m.t==='start')return setupRound({...m,players:m.players.map(p=>({...p,name:clean(p.name)}))});
@@ -2123,7 +2366,7 @@ function guestTick(dt){
       for(const e of s.c){
         const c=cars.find(o=>o.pid===e.id);if(!c)continue;
         const n={};K.forEach((k,i)=>n[k]=e.v[i]);
-        if(n.dead&&!c.dead){burst(c.x,c.y,c.col,30);if(c===me){shake=20;buzz(200)}}
+        if(n.dead&&!c.dead){burst(c.x,c.y,c.col,30);boom(c.x,c.y,c.col,1,c===me);if(c===me){shake=20;buzz(200)}}
         const first=!c.net;c.net=n;
         for(const k of K)if(!['x','y','a'].includes(k)||first)c[k]=n[k];
         if(c===me)cd=e.cd.slice();
@@ -2142,6 +2385,16 @@ function guestTick(dt){
   for(const p of parts){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
   parts=parts.filter(p=>p.t>0);
 }
+function isFriend(c){
+  if(!party||c===me||c.isBot||!me)return false;
+  return !me.pub&&!c.pub;
+}
+function friendBoard(){
+  const mine=party.results.find(r=>r.id===party.myId);if(!mine||mine.pub)return'';
+  const f=party.results.filter(r=>!r.bot&&!r.pub);if(f.length<2)return'';
+  const topK=Math.max(...f.map(r=>r.kills)),topT=Math.max(...f.map(r=>r.time));
+  return `<div class="card" style="text-align:center"><b style="color:#39ff88">🤝 ${P2('ترتيب الأصحاب','Friends ranking')}</b>${f.slice().sort((a,b)=>b.kills-a.kills||b.time-a.time).map((r,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 8px"><span>${i+1}. ${nm(r.name)}${r.kills===topK&&topK>0?' 👑':''}${r.time===topT?' 🛡':''}</span><span style="color:#ffd23f">💥 ${r.kills} · ⏱ ${r.time}s</span></div>`).join('')}<small>👑 ${P2('أكتر توقيع','Most knockouts')} • 🛡 ${P2('صمد أطول وقت','Survived longest')}</small></div>`;
+}
 function partyPage(){
   const inp='width:100%;padding:12px;border-radius:12px;border:1.5px solid rgba(255,215,100,.4);background:#0b1026;color:#fff;font:800 17px system-ui;text-align:center;user-select:text;-webkit-user-select:text;touch-action:auto';
   const err=pBusy?`<div class="card" style="text-align:center;color:#ffd23f">${P2('⏳ بيتصل… استنى لحد 20 ثانية','⏳ Connecting… up to 20 seconds')}</div>`:pErr?`<div class="card" style="text-align:center;color:#fda4af">${pErr}</div>`:'';
@@ -2149,13 +2402,16 @@ function partyPage(){
     <input data-f="name" maxlength="12" placeholder="${P2('اسمك','Your name')}" value="${pName?clean(pName):''}" style="${inp}">
     ${err}
     ${btn('pt_host',pBusy?'…':P2('➕ اعمل غرفة','➕ Create room'),'big',pBusy)}
+    ${btn('pt_quick',P2('🌍 العب مع ناس من برة','🌍 Public match'),'',pBusy)}
     <input data-f="code" maxlength="6" placeholder="${P2('كود صاحبك','Friend code')}" value="${joinCode.replace(/[^A-Za-z0-9]/g,'')}" style="${inp};text-transform:uppercase;letter-spacing:4px" dir="ltr">
     ${btn('pt_join',P2('🔑 ادخل بالكود','🔑 Join'),'',pBusy)}${btn('pt_leave',t('back'))}`;
   const rows=a=>a.map((x,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:8px;background:${x.id===party.myId?'rgba(41,231,255,.2)':'rgba(255,255,255,.05)'}">${x.h(i)}</div>`).join('');
-  const startBtn=party.host?btn('pt_start',party.players.length<2?P2('مستني صاحبك…','Waiting for a friend…'):P2('▶ ابدأ الدور','▶ Start round'),'big',party.players.length<2):`<div class="card" style="text-align:center">${party.busy?P2('فيه دور شغال، هتدخل اللي بعده','Round in progress, you join the next one'):P2('مستني صاحب الغرفة يبدأ…','Waiting for the host to start…')}</div>`;
-  if(page==='pres'&&party.results)return `<h2>🏁 ${P2('النتيجة','Results')}</h2><div class="card">${rows(party.results.map(r=>({id:r.id,h:i=>`<span>${['🥇','🥈','🥉'][i]||i+1} ${nm(r.name)}</span><span style="color:#ffd23f">⏱ ${r.time}s · 💥 ${r.kills} · 🏆 ${r.wins}</span>`})))}</div>${startBtn}${btn('pt_leave',P2('خروج من الغرفة','Leave room'))}`;
+  const startBtn=party.host?btn('pt_start',P2('▶ ابدأ الدور','▶ Start round')+'<small>🤖 '+P2('البوتات هتكمل لـ {n}','Bots fill up to {n}',{n:MAX_P})+'</small>','big'):`<div class="card" style="text-align:center">${party.busy?P2('فيه دور شغال، هتدخل اللي بعده','Round in progress, you join the next one'):P2('مستني صاحب الغرفة يبدأ…','Waiting for the host to start…')}</div>`;
+  if(page==='pres'&&party.results)return `<h2>🏁 ${P2('النتيجة','Results')}</h2><div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>${friendBoard()}<div class="card">${rows(party.results.map(r=>({id:r.id,h:i=>`<span>${['🥇','🥈','🥉'][i]||i+1} ${r.bot?'🤖 ':''}${nm(r.name)}</span><span style="color:#ffd23f">⏱ ${r.time}s · 💥 ${r.kills} · 🏆 ${r.wins}</span>`})))}</div>${startBtn}${btn('pt_leave',P2('خروج من الغرفة','Leave room'))}`;
   return `<h2>👥 ${P2('الغرفة','Room')}</h2><div class="card" style="text-align:center"><div dir="ltr" style="font:900 30px system-ui;letter-spacing:6px;color:#ffd23f;user-select:text;-webkit-user-select:text">${party.code}</div><small>${party.players.length}/${MAX_P}${party.host?' · '+P2('سيب اللعبة مفتوحة طول الدور','keep the game open during rounds'):''}</small></div>
+    <div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>
     ${btn('pt_share',P2('📤 ابعت الكود لصحابك','📤 Send code to friends'))}
+    ${party.host&&!party.public?btn('pt_public',P2('🌍 افتحها للاعبين من برة','🌍 Open to public players')):''}
     <div class="card">${rows(party.players.map(p=>({id:p.id,h:()=>`<span style="color:${COL.includes(p.col)?p.col:'#fff'}">● ${nm(p.name)}</span><span>🏆 ${+p.wins||0}</span>`})))}</div>${startBtn}${btn('pt_leave',P2('خروج من الغرفة','Leave room'))}`;
 }
 function share(){
@@ -2169,6 +2425,8 @@ function partyAct(a){
   if(a==='pt_host')return openRoom(true);
   if(a==='pt_join')return openRoom(false);
   if(a==='pt_start')return hostStart();
+  if(a==='pt_quick')return quickMatch();
+  if(a==='pt_public')return goPublic();
   if(a==='pt_share')return share();
   if(a==='pt_leave'){const was=!!party;leaveRoom();return go(was?'party':'menu')}
 }
@@ -2261,7 +2519,7 @@ if(qs.get('city')!==null){const ci=Math.max(0,Math.min(TH.length-1,+qs.get('city
 syncOrientation();
 start();render();
 if(qs.get('autostart')==='1'){state='play';go('hud')}
-if(qs.get('room')){joinCode=qs.get('room').slice(0,6);go('party')}
+if(qs.get('room')){joinCode=qs.get('room').slice(0,6);go('party');openRoom(false)} // invite link: straight into the room
 requestAnimationFrame(loop);
 })();
 </script></body></html>

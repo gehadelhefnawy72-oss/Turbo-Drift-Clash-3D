@@ -671,8 +671,30 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     // Mix of modern luxury colors & vintage retro tones so every race looks rich and colorful!
     const COL = ['#ff2e63', '#ffd23f', '#34d399', '#a855f7', '#ff7a2f', '#38bdf8', '#f5ebd1', '#14b8a6', '#f9a8d4', '#a3e635', '#3b82f6', '#fbbf24', '#e879f9', '#ef4444', '#10b981', '#fb7185'];
     // old, classic and modern are interleaved so every race has all three
-    const ERAS = { old: ['sedan', 'beetle', 'vintage', 'brass', 'roadster'], mid: ['nile', 'runner', 'hatch', 'wagon', 'pickup', 'van', 'muscle', 'wedge'], new: ['suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper'], lux: ['grand', 'royal', 'gold'], turbo: ['azure', 'viper'], world: ['ronin', 'silver', 'italia'], junk: ['rusty', 'clunker', 'scrap'] };
-    const STYLES = ['sedan', 'beetle', 'hatch', 'wagon', 'pickup', 'van', 'vintage', 'brass', 'roadster', 'muscle', 'wedge', 'suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper', 'grand', 'royal', 'gold', 'azure', 'viper', 'italia', 'silver', 'ronin', 'nile', 'runner', 'rusty', 'clunker', 'scrap'];
+    const ERAS = { old: ['sedan', 'beetle', 'vintage', 'brass', 'roadster'], mid: ['nile', 'runner', 'hatch', 'wagon', 'pickup', 'van', 'muscle', 'wedge'], new: ['suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper'], lux: ['grand', 'royal', 'gold'], turbo: ['azure', 'viper'], world: ['ronin', 'silver', 'italia'], junk: ['rusty', 'clunker', 'scrap'], pro: ['p01','p02','p03','p04','p05','p06','p07','p08','p09','p10','p11','p12','p13','p14','p15','p16','p17','p18','p19','p20'] };
+    // 20 pro sports cars: [base model, paint, accent, kit, price, hp, kg, icon, english, arabic]
+    const PRO = {
+        p01: ['lambo', '#ff5a00', '#111111', 0, 3500, 610, 1420, '🟠', 'Lava Fang', 'ناب الحمم'],
+        p02: ['bugatti', '#0047ff', '#ffffff', 1, 4000, 700, 1500, '🔵', 'Blue Falcon', 'الصقر الأزرق'],
+        p03: ['hyper', '#00c853', '#111111', 2, 4500, 720, 1380, '🟢', 'Green Viper X', 'الكوبرا الخضرا'],
+        p04: ['muscle', '#b00020', '#ffffff', 1, 4800, 650, 1650, '🐂', 'Red Bull Rage', 'الثور الهايج'],
+        p05: ['concept', '#e8e8ee', '#00e5ff', 2, 5200, 750, 1350, '👻', 'White Ghost', 'الشبح الأبيض'],
+        p06: ['lambo', '#ffe600', '#111111', 2, 5500, 770, 1430, '🐝', 'Yellow Hornet', 'الدبور'],
+        p07: ['formula', '#e10600', '#ffffff', 0, 6000, 900, 800, '🏁', 'Speed King F', 'ملك الحلبة'],
+        p08: ['wedge', '#7b2cff', '#39ff14', 0, 6200, 640, 1300, '🟣', 'Purple Storm', 'العاصفة'],
+        p09: ['hyper', '#101014', '#ff1744', 1, 6800, 820, 1400, '🌑', 'Night Hunter', 'صياد الليل'],
+        p10: ['muscle', '#ff9100', '#1a237e', 0, 7000, 700, 1600, '🐯', 'Tiger GT', 'النمر'],
+        p11: ['concept', '#ff2e88', '#ffffff', 0, 7500, 780, 1360, '🌸', 'Pink Rocket', 'الصاروخ الوردي'],
+        p12: ['bugatti', '#111111', '#ffd23f', 1, 8000, 950, 1550, '🖤', 'Black Pharaoh', 'الفرعون الأسود'],
+        p13: ['lambo', '#00bfa5', '#ffffff', 1, 8500, 830, 1420, '🐬', 'Aqua Shark', 'القرش'],
+        p14: ['gclass', '#4e5b31', '#ffab00', 0, 8800, 620, 2400, '🪖', 'Desert General', 'جنرال الصحرا'],
+        p15: ['suv', '#0d47a1', '#e0e0e0', 2, 9000, 600, 2200, '🛡️', 'Royal Guard', 'الحارس الملكي'],
+        p16: ['hyper', '#c0c6ce', '#d50000', 2, 9500, 880, 1340, '⚔️', 'Silver Blade', 'السيف الفضي'],
+        p17: ['bugatti', '#6d001a', '#ffd23f', 2, 11000, 1000, 1500, '🦅', 'Eagle Crown', 'نسر العرب'],
+        p18: ['concept', '#111827', '#39ff14', 1, 12000, 1050, 1300, '☢️', 'Toxic Phantom', 'الطيف السام'],
+        p19: ['formula', '#00e5ff', '#111111', 0, 13000, 1100, 780, '⚡', 'Lightning One', 'البرق'],
+        p20: ['hyper', '#f8fafc', '#ffb300', 1, 16000, 1200, 1320, '🐐', 'Legend 20', 'الأسطورة']};
+    const STYLES = ['sedan', 'beetle', 'hatch', 'wagon', 'pickup', 'van', 'vintage', 'brass', 'roadster', 'muscle', 'wedge', 'suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper', 'grand', 'royal', 'gold', 'azure', 'viper', 'italia', 'silver', 'ronin', 'nile', 'runner', 'rusty', 'clunker', 'scrap', ...Object.keys(PRO)];
     const BASE = { italia: 'lambo', silver: 'tesla', ronin: 'muscle', nile: 'sedan', runner: 'hatch', rusty: 'sedan', clunker: 'beetle', scrap: 'pickup' };
     const CAR_PRICE = {
         sedan: 0, beetle: 500, hatch: 700, wagon: 900, pickup: 1100, van: 1300, vintage: 1500,
@@ -680,6 +702,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         ev: 4000, tesla: 5000, gclass: 6000, cyber: 7000, concept: 7800, formula: 8500,
         lambo: 9200, bugatti: 9600, hyper: 10000, grand: 15000, royal: 25000, gold: 40000, azure: 0, viper: 3000, italia: 9800, silver: 8200, ronin: 6500, nile: 600, runner: 800, rusty: 100, clunker: 150, scrap: 200
     };
+    for (const [k, p] of Object.entries(PRO)) { BASE[k] = p[0]; CAR_PRICE[k] = p[4]; }
     const STYLE_META = {
         italia: { icon: '🔴', en: 'Rosso Fulmine', ar: 'البرق الأحمر', es: 'Rosso Fulmine', pt: 'Rosso Fulmine', fr: 'Rosso Fulmine' },
         silver: { icon: '🥈', en: 'Silver Arrow', ar: 'السهم الفضي', es: 'Silver Arrow', pt: 'Silver Arrow', fr: 'Silver Arrow' },
@@ -1034,7 +1057,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         "FIRST CUP • your chance to win!": ["TU PRIMERA COPA • ¡gánala!", "SUA PRIMEIRA COPA • vença!", "TA PREMIÈRE COUPE • à toi !"],
         "PRO CUP • one try": ["COPA PRO • un intento", "COPA PRO • uma tentativa", "COUPE PRO • un essai"],
         "You beat the fire! +{m}": ["¡Superaste el fuego! +{m}", "Você venceu o fogo! +{m}", "Tu as vaincu le feu ! +{m}"], "📦 BOX RAIN! Grab & grow": ["📦 ¡LLUVIA DE CAJAS! Cógelas y crece", "📦 CHUVA DE CAIXAS! Pegue e cresça", "📦 PLUIE DE CAISSES ! Attrape et grandis"], "💥 Smash them off!": ["💥 ¡Sácalos de la arena!", "💥 Jogue-os para fora!", "💥 Éjecte-les !"], "⏱ Survive for {m}": ["⏱ Sobrevive y gana {m}", "⏱ Sobreviva e ganhe {m}", "⏱ Survis et gagne {m}"], "FIRE START": ["INICIO DE FUEGO", "INÍCIO EM CHAMAS", "DÉPART EN FEU"], "Cars": ["Coches", "Carros", "Voitures"], "Tune & Mods": ["Mejoras", "Ajustes", "Réglages"], "Speed": ["Velocidad", "Velocidade", "Vitesse"], "Accel": ["Aceleración", "Aceleração", "Accélération"], "Grip": ["Agarre", "Aderência", "Adhérence"], "Armor": ["Blindaje", "Blindagem", "Blindage"], "Speed, Turbo & Power": ["Velocidad, turbo y potencia", "Velocidade, turbo e potência", "Vitesse, turbo et puissance"], "Turbo Speed": ["Velocidad turbo", "Velocidade turbo", "Vitesse turbo"], "Launch Accel": ["Salida rápida", "Arrancada", "Départ canon"], "Window Tint": ["Vidrios polarizados", "Película dos vidros", "Vitres teintées"], "Paint & Finish": ["Pintura y acabado", "Pintura e acabamento", "Peinture et finition"], "Rear Spoiler": ["Alerón trasero", "Aerofólio traseiro", "Aileron arrière"], "Front Bumper": ["Parachoques delantero", "Para-choque dianteiro", "Pare-chocs avant"], "Hood & Blower": ["Capó y turbo", "Capô e turbo", "Capot et compresseur"], "Exhaust": ["Escape", "Escapamento", "Échappement"], "Roof Kit": ["Kit de techo", "Kit de teto", "Kit de toit"], "Underglow Neon": ["Neón inferior", "Neon inferior", "Néon sous caisse"], "Rims & Stance": ["Llantas y altura", "Rodas e altura", "Jantes et assiette"], "Drag car to rotate 360°": ["Arrastra el coche para girarlo 360°", "Arraste o carro para girar 360°", "Fais glisser la voiture pour tourner à 360°"], "Type your name": ["Escribe tu nombre", "Digite seu nome", "Tape ton nom"], "Save": ["Guardar", "Salvar", "Enregistrer"], "✔ Name saved": ["✔ Nombre guardado", "✔ Nome salvo", "✔ Nom enregistré"], "✔ Equipped {x}": ["✔ Instalado: {x}", "✔ Instalado: {x}", "✔ Équipé : {x}"], "Need {m}": ["Necesitas {m}", "Precisa de {m}", "Il faut {m}"], "Need {m} to buy {c}": ["Necesitas {m} para comprar {c}", "Precisa de {m} para comprar {c}", "Il faut {m} pour acheter {c}"], "✔ Bought {c}!": ["✔ ¡Compraste {c}!", "✔ Você comprou {c}!", "✔ {c} acheté !"], "Alive:": ["Vivos:", "Vivos:", "En vie :"], "Old": ["Antiguos", "Antigos", "Anciennes"], "Classic": ["Clásicos", "Clássicos", "Classiques"], "Modern & EV": ["Modernos y eléctricos", "Modernos e elétricos", "Modernes et électriques"], "Clear": ["Transparente", "Transparente", "Transparent"], "Black": ["Negro", "Preto", "Noir"], "White": ["Blanco", "Branco", "Blanc"], "Red": ["Rojo", "Vermelho", "Rouge"], "Pink": ["Rosa", "Rosa", "Rose"], "Cyan": ["Cian", "Ciano", "Cyan"], "Lime": ["Lima", "Lima", "Citron vert"], "Violet": ["Violeta", "Violeta", "Violet"], "Gold": ["Oro", "Dourado", "Or"], "Silver": ["Plata", "Prata", "Argent"], "Chrome": ["Cromado", "Cromado", "Chrome"], "Gloss": ["Brillante", "Brilhante", "Brillant"], "Matte": ["Mate", "Fosco", "Mat"], "Pearl": ["Perlado", "Perolado", "Nacré"], "Off": ["Apagado", "Desligado", "Éteint"], "Stock": ["De serie", "Original", "D’origine"], "Clean": ["Limpio", "Limpo", "Épuré"], "Single": ["Simple", "Simples", "Simple"], "Dual": ["Doble", "Duplo", "Double"], "Wide": ["Ancho", "Largo", "Large"], "Lip": ["Labio", "Lábio", "Lèvre"], "Splitter": ["Splitter", "Splitter", "Lame avant"], "Bullbar": ["Defensa", "Quebra-mato", "Pare-buffle"], "Canards": ["Canards", "Canards", "Canards"], "Smoke 35%": ["Humo 35%", "Fumê 35%", "Fumé 35%"], "Dark 70%": ["Oscuro 70%", "Escuro 70%", "Foncé 70%"], "Limo 95%": ["Limusina 95%", "Limusine 95%", "Limousine 95%"], "Blue Mirror": ["Espejo azul", "Espelhado azul", "Miroir bleu"], "Gold Mirror": ["Espejo dorado", "Espelhado dourado", "Miroir doré"], "Gold Mesh": ["Malla dorada", "Tela dourada", "Maille dorée"], "GT Wing": ["Alerón GT", "Asa GT", "Aileron GT"], "Drag Wing": ["Alerón drag", "Asa de arrancada", "Aileron drag"], "Twin Blade": ["Doble hoja", "Lâmina dupla", "Double lame"], "Twin Scoop": ["Doble toma", "Entrada dupla", "Double prise d’air"], "Carbon Vent": ["Carbono", "Carbono", "Carbone ventilé"], "Blower V8": ["Compresor V8", "Compressor V8", "Compresseur V8"], "Quad Ti": ["Cuádruple Ti", "Quádruplo Ti", "Quadruple Ti"], "Side Pipes": ["Escapes laterales", "Saídas laterais", "Sorties latérales"], "Cargo Box": ["Cofre de techo", "Bagageiro", "Coffre de toit"], "LED Bar": ["Barra LED", "Barra de LED", "Rampe LED"], "Roof Scoop": ["Toma de techo", "Entrada no teto", "Prise de toit"], "Neon Ring": ["Aro de neón", "Aro neon", "Anneau néon"], "5-Spoke": ["5 radios", "5 raios", "5 branches"], "6-Spoke": ["6 radios", "6 raios", "6 branches"], "Turbo Disc": ["Disco turbo", "Disco turbo", "Disque turbo"], "Track Low": ["Bajo de pista", "Rebaixado", "Surbaissé"],
-        "🌍 Public • starting in {n}s": ["🌍 Pública • empieza en {n}s", "🌍 Pública • começa em {n}s", "🌍 Publique • départ dans {n}s"], "Friends ranking": ["Ranking de amigos", "Ranking dos amigos", "Classement des amis"], "Most knockouts": ["Más derribos", "Mais derrubadas", "Plus d’éjections"], "Survived longest": ["Sobrevivió más", "Sobreviveu mais", "A survécu le plus"], "Bots fill up to {n}": ["Los bots completan hasta {n}", "Os bots completam até {n}", "Des bots complètent jusqu’à {n}"], "🌍 Open to public players": ["🌍 Abrir a otros jugadores", "🌍 Abrir para outros jogadores", "🌍 Ouvrir au public"], "🌍 Public match": ["🌍 Partida pública", "🌍 Partida pública", "🌍 Partie publique"], "Cup opens in {n}s": ["La copa abre en {n}s", "A copa abre em {n}s", "La coupe ouvre dans {n}s"], "The cup is open! Join now": ["¡La copa está abierta! Entra ya", "A copa abriu! Entre agora", "La coupe est ouverte ! Rejoignez-la"], "👈👉 Tap ◀ ▶ or drag your finger to steer": ["👈👉 Toca ◀ ▶ o desliza el dedo para girar", "👈👉 Toque ◀ ▶ ou arraste o dedo para virar", "👈👉 Touchez ◀ ▶ ou glissez le doigt pour tourner"], "🌀 Hold a turn to drift, let go for a boost": ["🌀 Mantén el giro para derrapar y suelta para impulsarte", "🌀 Segure a curva para derrapar e solte para ganhar impulso", "🌀 Maintenez le virage pour déraper, relâchez pour le boost"], "🔥 Big button: Nitro • ⚡ Yellow: Shockwave • 🛡 Blue: Shield": ["🔥 Botón grande: Nitro • ⚡ Amarillo: Onda • 🛡 Azul: Escudo", "🔥 Botão grande: Nitro • ⚡ Amarelo: Onda • 🛡 Azul: Escudo", "🔥 Grand bouton : Nitro • ⚡ Jaune : Onde de choc • 🛡 Bleu : Bouclier"], "📷 The camera button at the top changes the view": ["📷 El botón de cámara de arriba cambia la vista", "📷 O botão de câmera no topo muda a visão", "📷 Le bouton caméra en haut change la vue"], "🔺 Red arrow: a rival is coming from the side or behind": ["🔺 Flecha roja: un rival viene por el lado o por detrás", "🔺 Seta vermelha: um rival vem pelo lado ou por trás", "🔺 Flèche rouge : un rival arrive de côté ou par derrière"], "📦 Grab the gold box to grow": ["📦 Toma la caja dorada para crecer", "📦 Pegue a caixa dourada para crescer", "📦 Prenez la boîte dorée pour grandir"], "World {n}": ["Mundo {n}", "Mundo {n}", "Monde {n}"], "Turn with ◀ ▶": ["Gira con ◀ ▶", "Vire com ◀ ▶", "Tournez avec ◀ ▶"], "Hold a turn to drift, then let go": ["Mantén el giro para derrapar y suelta", "Segure a curva para derrapar e solte", "Maintenez le virage pour déraper, puis relâchez"], "Now press the Nitro button 🔥": ["Ahora pulsa el botón Nitro 🔥", "Agora aperte o botão Nitro 🔥", "Appuyez sur le bouton Nitro 🔥"], "Skip": ["Saltar", "Pular", "Passer"], "Knock out the beast to pass the city!": ["¡Tira a la bestia para pasar la ciudad!", "Derrube a fera para passar a cidade!", "Éjectez la bête pour passer la ville !"], "The beast is still standing!": ["¡La bestia sigue en pie!", "A fera continua de pé!", "La bête est toujours debout !"], "🏆 New car unlocked! Check the garage": ["🏆 ¡Coche nuevo! Míralo en el garaje", "🏆 Carro novo! Veja na garagem", "🏆 Nouvelle voiture ! Voir le garage"], "Beast prizes": ["Premios de la bestia", "Prêmios da fera", "Trophées de la bête"], "City {n}": ["Ciudad {n}", "Cidade {n}", "Ville {n}"], "{v} is after you!": ["¡{v} va por ti!", "{v} quer te pegar!", "{v} vous prend en chasse !"], "KO {v}!": ["¡Fuera {v}!", "{v} caiu!", "{v} éjecté !"], "BIGGER! 💪": ["¡MÁS GRANDE! 💪", "MAIOR! 💪", "PLUS GRAND ! 💪"], "Rotate Your Phone!": ["¡Gira tu teléfono!", "Vire o celular!", "Tournez votre téléphone !"], "This game plays in landscape mode only for the best 3D camera & controls.": ["Este juego solo se juega en horizontal para ver y controlar mejor.", "Este jogo só funciona na horizontal para ver e controlar melhor.", "Ce jeu se joue uniquement en paysage pour mieux voir et contrôler."], "Alive:": ["Vivos:", "Vivos:", "En jeu :"], "Pause": ["Pausa", "Pausar", "Pause"], "Left": ["Izquierda", "Esquerda", "Gauche"], "Right": ["Derecha", "Direita", "Droite"], "Shield": ["Escudo", "Escudo", "Bouclier"], "Shockwave": ["Onda de choque", "Onda de choque", "Onde de choc"], "Nitro": ["Nitro", "Nitro", "Nitro"], "JOIN THE CUP • one try": ["ENTRA EN LA COPA • un intento", "ENTRE NA COPA • uma tentativa", "REJOINDRE LA COUPE • un essai"], "Next cup in {t}": ["Próxima copa en {t}", "Próxima copa em {t}", "Prochaine coupe dans {t}"], "Last try: #{p} • ": ["Último intento: #{p} • ", "Última tentativa: #{p} • ", "Dernier essai : #{p} • "], "{n} pros • only 1st wins {m} (game money)": ["{n} profesionales • solo el 1.º gana {m} (dinero del juego)", "{n} profissionais • só o 1º ganha {m} (dinheiro do jogo)", "{n} pros • seul le 1er gagne {m} (argent du jeu)"], "Play with friends": ["Jugar con amigos", "Jogar com amigos", "Jouer entre amis"], "🎉 QUALIFIED! #{p}": ["🎉 ¡CLASIFICADO! #{p}", "🎉 CLASSIFICADO! #{p}", "🎉 QUALIFIÉ ! #{p}"], "TOP 3 QUALIFIED": ["LOS 3 PRIMEROS CLASIFICAN", "OS 3 PRIMEIROS CLASSIFICADOS", "LES 3 PREMIERS QUALIFIÉS"], "🏆 CUP WINNER! +{m}": ["🏆 ¡GANASTE LA COPA! +{m}", "🏆 VENCEU A COPA! +{m}", "🏆 COUPE GAGNÉE ! +{m}"], "#{p} of {n} • no prize": ["#{p} de {n} • sin premio", "#{p} de {n} • sem prêmio", "#{p} sur {n} • pas de prix"], "🔓 Next City {i}/100: {c}": ["🔓 Ciudad siguiente {i}/100: {c}", "🔓 Próxima cidade {i}/100: {c}", "🔓 Ville suivante {i}/100 : {c}"], "Retry": ["Repetir", "Repetir", "Rejouer"], "Leave room": ["Salir de la sala", "Sair da sala", "Quitter le salon"], "🔒 Finish Top 3 to unlock!": ["🔒 ¡Termina en el Top 3 para desbloquear!", "🔒 Fique no Top 3 para desbloquear!", "🔒 Finissez dans le Top 3 pour débloquer !"], "Enter the 6-letter code": ["Escribe el código de 6 letras", "Digite o código de 6 letras", "Entrez le code à 6 caractères"], "No connection": ["Sin conexión", "Sem conexão", "Pas de connexion"], "Connection failed. Check the code and retry": ["Fallo de conexión. Revisa el código", "Falha na conexão. Confira o código", "Échec de connexion. Vérifiez le code"], "The host left": ["El anfitrión salió", "O anfitrião saiu", "L’hôte est parti"], "Lost connection to the host": ["Se perdió la conexión con el anfitrión", "Conexão com o anfitrião perdida", "Connexion à l’hôte perdue"], "Room is full": ["La sala está llena", "A sala está cheia", "Le salon est plein"], "⏳ Connecting… up to 20 seconds": ["⏳ Conectando… hasta 20 segundos", "⏳ Conectando… até 20 segundos", "⏳ Connexion… jusqu’à 20 secondes"], "Your name": ["Tu nombre", "Seu nome", "Votre nom"], "➕ Create room": ["➕ Crear sala", "➕ Criar sala", "➕ Créer un salon"], "Friend code": ["Código de tu amigo", "Código do amigo", "Code d’un ami"], "🔑 Join": ["🔑 Entrar", "🔑 Entrar", "🔑 Rejoindre"], "Waiting for a friend…": ["Esperando a un amigo…", "Esperando um amigo…", "En attente d’un ami…"], "▶ Start round": ["▶ Empezar ronda", "▶ Começar rodada", "▶ Lancer la manche"], "Round in progress, you join the next one": ["Ronda en curso, entras en la siguiente", "Rodada em andamento, você entra na próxima", "Manche en cours, vous jouerez la suivante"], "Waiting for the host to start…": ["Esperando al anfitrión…", "Esperando o anfitrião…", "En attente de l’hôte…"], "Results": ["Resultados", "Resultados", "Résultats"], "Room": ["Sala", "Sala", "Salon"], "keep the game open during rounds": ["mantén el juego abierto durante la ronda", "mantenha o jogo aberto durante a rodada", "gardez le jeu ouvert pendant la manche"], "📤 Send code to friends": ["📤 Enviar código", "📤 Enviar código", "📤 Envoyer le code"], "Play Turbo Drift Clash with me! Room code: {c}": ["¡Juega Turbo Drift Clash conmigo! Código: {c}", "Jogue Turbo Drift Clash comigo! Código: {c}", "Jouez à Turbo Drift Clash avec moi ! Code : {c}"], "✔ Copied": ["✔ Copiado", "✔ Copiado", "✔ Copié"], "🎉 YOU WIN!": ["🎉 ¡GANASTE!", "🎉 VOCÊ VENCEU!", "🎉 GAGNÉ !"], "😢 YOU LOST": ["😢 PERDISTE", "😢 VOCÊ PERDEU", "😢 PERDU"], "YOU": ["TÚ", "VOCÊ", "VOUS"], "Player": ["Jugador", "Jogador", "Joueur"], "Street Racer": ["Corredor callejero", "Corredor de rua", "Bolide de rue"], "Armored Interceptor": ["Interceptor blindado", "Interceptador blindado", "Intercepteur blindé"], "Cyber Juggernaut": ["Coloso cibernético", "Colosso cibernético", "Colosse cybernétique"], "Plasma Hovercraft": ["Aerodeslizador de plasma", "Aerodeslizador de plasma", "Aéroglisseur à plasma"], "WebGL is not available on this device": ["WebGL no está disponible en este dispositivo", "WebGL não está disponível neste aparelho", "WebGL n’est pas disponible sur cet appareil"], "Old": ["Antiguos", "Antigos", "Anciennes"], "Classic": ["Intermedios", "Intermediários", "Intermédiaires"], "Modern": ["Modernos", "Modernos", "Modernes"],
+        "Invite a friend": ["Invitar a un amigo", "Convidar um amigo", "Inviter un ami"], "Weekly prize": ["Premio semanal", "Prêmio semanal", "Prix de la semaine"], "Bronze league": ["Liga bronce", "Liga bronze", "Ligue bronze"], "Silver league": ["Liga plata", "Liga prata", "Ligue argent"], "Gold league": ["Liga oro", "Liga ouro", "Ligue or"], "Legend league": ["Liga leyenda", "Liga lenda", "Ligue légende"], "Send to your friend on": ["Enviar a tu amigo por", "Enviar ao amigo por", "Envoyer à ton ami via"], "Copy link": ["Copiar enlace", "Copiar link", "Copier le lien"], "Quick race": ["Carrera rápida", "Corrida rápida", "Course rapide"], "▶ Start solo now": ["▶ Empezar solo ya", "▶ Começar sozinho já", "▶ Démarrer en solo"], "🟢 online player · others are computer racers": ["🟢 jugador en línea · los demás son del ordenador", "🟢 jogador online · os outros são do computador", "🟢 joueur en ligne · les autres sont l'ordinateur"], "🌍 Public • starting in {n}s": ["🌍 Pública • empieza en {n}s", "🌍 Pública • começa em {n}s", "🌍 Publique • départ dans {n}s"], "Friends ranking": ["Ranking de amigos", "Ranking dos amigos", "Classement des amis"], "Most knockouts": ["Más derribos", "Mais derrubadas", "Plus d’éjections"], "Survived longest": ["Sobrevivió más", "Sobreviveu mais", "A survécu le plus"], "Bots fill up to {n}": ["Los bots completan hasta {n}", "Os bots completam até {n}", "Des bots complètent jusqu’à {n}"], "🌍 Open to public players": ["🌍 Abrir a otros jugadores", "🌍 Abrir para outros jogadores", "🌍 Ouvrir au public"], "🌍 Public match": ["🌍 Partida pública", "🌍 Partida pública", "🌍 Partie publique"], "Cup opens in {n}s": ["La copa abre en {n}s", "A copa abre em {n}s", "La coupe ouvre dans {n}s"], "The cup is open! Join now": ["¡La copa está abierta! Entra ya", "A copa abriu! Entre agora", "La coupe est ouverte ! Rejoignez-la"], "👈👉 Tap ◀ ▶ or drag your finger to steer": ["👈👉 Toca ◀ ▶ o desliza el dedo para girar", "👈👉 Toque ◀ ▶ ou arraste o dedo para virar", "👈👉 Touchez ◀ ▶ ou glissez le doigt pour tourner"], "🌀 Hold a turn to drift, let go for a boost": ["🌀 Mantén el giro para derrapar y suelta para impulsarte", "🌀 Segure a curva para derrapar e solte para ganhar impulso", "🌀 Maintenez le virage pour déraper, relâchez pour le boost"], "🔥 Big button: Nitro • ⚡ Yellow: Shockwave • 🛡 Blue: Shield": ["🔥 Botón grande: Nitro • ⚡ Amarillo: Onda • 🛡 Azul: Escudo", "🔥 Botão grande: Nitro • ⚡ Amarelo: Onda • 🛡 Azul: Escudo", "🔥 Grand bouton : Nitro • ⚡ Jaune : Onde de choc • 🛡 Bleu : Bouclier"], "📷 The camera button at the top changes the view": ["📷 El botón de cámara de arriba cambia la vista", "📷 O botão de câmera no topo muda a visão", "📷 Le bouton caméra en haut change la vue"], "🔺 Red arrow: a rival is coming from the side or behind": ["🔺 Flecha roja: un rival viene por el lado o por detrás", "🔺 Seta vermelha: um rival vem pelo lado ou por trás", "🔺 Flèche rouge : un rival arrive de côté ou par derrière"], "📦 Grab the gold box to grow": ["📦 Toma la caja dorada para crecer", "📦 Pegue a caixa dourada para crescer", "📦 Prenez la boîte dorée pour grandir"], "World {n}": ["Mundo {n}", "Mundo {n}", "Monde {n}"], "Turn with ◀ ▶": ["Gira con ◀ ▶", "Vire com ◀ ▶", "Tournez avec ◀ ▶"], "Hold a turn to drift, then let go": ["Mantén el giro para derrapar y suelta", "Segure a curva para derrapar e solte", "Maintenez le virage pour déraper, puis relâchez"], "Now press the Nitro button 🔥": ["Ahora pulsa el botón Nitro 🔥", "Agora aperte o botão Nitro 🔥", "Appuyez sur le bouton Nitro 🔥"], "Skip": ["Saltar", "Pular", "Passer"], "Knock out the beast to pass the city!": ["¡Tira a la bestia para pasar la ciudad!", "Derrube a fera para passar a cidade!", "Éjectez la bête pour passer la ville !"], "The beast is still standing!": ["¡La bestia sigue en pie!", "A fera continua de pé!", "La bête est toujours debout !"], "🏆 New car unlocked! Check the garage": ["🏆 ¡Coche nuevo! Míralo en el garaje", "🏆 Carro novo! Veja na garagem", "🏆 Nouvelle voiture ! Voir le garage"], "Beast prizes": ["Premios de la bestia", "Prêmios da fera", "Trophées de la bête"], "City {n}": ["Ciudad {n}", "Cidade {n}", "Ville {n}"], "{v} is after you!": ["¡{v} va por ti!", "{v} quer te pegar!", "{v} vous prend en chasse !"], "KO {v}!": ["¡Fuera {v}!", "{v} caiu!", "{v} éjecté !"], "BIGGER! 💪": ["¡MÁS GRANDE! 💪", "MAIOR! 💪", "PLUS GRAND ! 💪"], "Rotate Your Phone!": ["¡Gira tu teléfono!", "Vire o celular!", "Tournez votre téléphone !"], "This game plays in landscape mode only for the best 3D camera & controls.": ["Este juego solo se juega en horizontal para ver y controlar mejor.", "Este jogo só funciona na horizontal para ver e controlar melhor.", "Ce jeu se joue uniquement en paysage pour mieux voir et contrôler."], "Alive:": ["Vivos:", "Vivos:", "En jeu :"], "Pause": ["Pausa", "Pausar", "Pause"], "Left": ["Izquierda", "Esquerda", "Gauche"], "Right": ["Derecha", "Direita", "Droite"], "Shield": ["Escudo", "Escudo", "Bouclier"], "Shockwave": ["Onda de choque", "Onda de choque", "Onde de choc"], "Nitro": ["Nitro", "Nitro", "Nitro"], "JOIN THE CUP • one try": ["ENTRA EN LA COPA • un intento", "ENTRE NA COPA • uma tentativa", "REJOINDRE LA COUPE • un essai"], "Next cup in {t}": ["Próxima copa en {t}", "Próxima copa em {t}", "Prochaine coupe dans {t}"], "Last try: #{p} • ": ["Último intento: #{p} • ", "Última tentativa: #{p} • ", "Dernier essai : #{p} • "], "{n} pros • only 1st wins {m} (game money)": ["{n} profesionales • solo el 1.º gana {m} (dinero del juego)", "{n} profissionais • só o 1º ganha {m} (dinheiro do jogo)", "{n} pros • seul le 1er gagne {m} (argent du jeu)"], "Play with friends": ["Jugar con amigos", "Jogar com amigos", "Jouer entre amis"], "🎉 QUALIFIED! #{p}": ["🎉 ¡CLASIFICADO! #{p}", "🎉 CLASSIFICADO! #{p}", "🎉 QUALIFIÉ ! #{p}"], "TOP 3 QUALIFIED": ["LOS 3 PRIMEROS CLASIFICAN", "OS 3 PRIMEIROS CLASSIFICADOS", "LES 3 PREMIERS QUALIFIÉS"], "🏆 CUP WINNER! +{m}": ["🏆 ¡GANASTE LA COPA! +{m}", "🏆 VENCEU A COPA! +{m}", "🏆 COUPE GAGNÉE ! +{m}"], "#{p} of {n} • no prize": ["#{p} de {n} • sin premio", "#{p} de {n} • sem prêmio", "#{p} sur {n} • pas de prix"], "🔓 Next City {i}/100: {c}": ["🔓 Ciudad siguiente {i}/100: {c}", "🔓 Próxima cidade {i}/100: {c}", "🔓 Ville suivante {i}/100 : {c}"], "Retry": ["Repetir", "Repetir", "Rejouer"], "Leave room": ["Salir de la sala", "Sair da sala", "Quitter le salon"], "🔒 Finish Top 3 to unlock!": ["🔒 ¡Termina en el Top 3 para desbloquear!", "🔒 Fique no Top 3 para desbloquear!", "🔒 Finissez dans le Top 3 pour débloquer !"], "Enter the 6-letter code": ["Escribe el código de 6 letras", "Digite o código de 6 letras", "Entrez le code à 6 caractères"], "No connection": ["Sin conexión", "Sem conexão", "Pas de connexion"], "Connection failed. Check the code and retry": ["Fallo de conexión. Revisa el código", "Falha na conexão. Confira o código", "Échec de connexion. Vérifiez le code"], "The host left": ["El anfitrión salió", "O anfitrião saiu", "L’hôte est parti"], "Lost connection to the host": ["Se perdió la conexión con el anfitrión", "Conexão com o anfitrião perdida", "Connexion à l’hôte perdue"], "Room is full": ["La sala está llena", "A sala está cheia", "Le salon est plein"], "⏳ Connecting… up to 20 seconds": ["⏳ Conectando… hasta 20 segundos", "⏳ Conectando… até 20 segundos", "⏳ Connexion… jusqu’à 20 secondes"], "Your name": ["Tu nombre", "Seu nome", "Votre nom"], "➕ Create room": ["➕ Crear sala", "➕ Criar sala", "➕ Créer un salon"], "Friend code": ["Código de tu amigo", "Código do amigo", "Code d’un ami"], "🔑 Join": ["🔑 Entrar", "🔑 Entrar", "🔑 Rejoindre"], "Waiting for a friend…": ["Esperando a un amigo…", "Esperando um amigo…", "En attente d’un ami…"], "▶ Start round": ["▶ Empezar ronda", "▶ Começar rodada", "▶ Lancer la manche"], "Round in progress, you join the next one": ["Ronda en curso, entras en la siguiente", "Rodada em andamento, você entra na próxima", "Manche en cours, vous jouerez la suivante"], "Waiting for the host to start…": ["Esperando al anfitrión…", "Esperando o anfitrião…", "En attente de l’hôte…"], "Results": ["Resultados", "Resultados", "Résultats"], "Room": ["Sala", "Sala", "Salon"], "keep the game open during rounds": ["mantén el juego abierto durante la ronda", "mantenha o jogo aberto durante a rodada", "gardez le jeu ouvert pendant la manche"], "📤 Send code to friends": ["📤 Enviar código", "📤 Enviar código", "📤 Envoyer le code"], "Play Turbo Drift Clash with me! Room code: {c}": ["¡Juega Turbo Drift Clash conmigo! Código: {c}", "Jogue Turbo Drift Clash comigo! Código: {c}", "Jouez à Turbo Drift Clash avec moi ! Code : {c}"], "✔ Copied": ["✔ Copiado", "✔ Copiado", "✔ Copié"], "🎉 YOU WIN!": ["🎉 ¡GANASTE!", "🎉 VOCÊ VENCEU!", "🎉 GAGNÉ !"], "😢 YOU LOST": ["😢 PERDISTE", "😢 VOCÊ PERDEU", "😢 PERDU"], "YOU": ["TÚ", "VOCÊ", "VOUS"], "Player": ["Jugador", "Jogador", "Joueur"], "Street Racer": ["Corredor callejero", "Corredor de rua", "Bolide de rue"], "Armored Interceptor": ["Interceptor blindado", "Interceptador blindado", "Intercepteur blindé"], "Cyber Juggernaut": ["Coloso cibernético", "Colosso cibernético", "Colosse cybernétique"], "Plasma Hovercraft": ["Aerodeslizador de plasma", "Aerodeslizador de plasma", "Aéroglisseur à plasma"], "WebGL is not available on this device": ["WebGL no está disponible en este dispositivo", "WebGL não está disponível neste aparelho", "WebGL n’est pas disponible sur cet appareil"], "Old": ["Antiguos", "Antigos", "Anciennes"], "Classic": ["Intermedios", "Intermediários", "Intermédiaires"], "Modern": ["Modernos", "Modernos", "Modernes"],
         "Download index.html": ["Descargar index.html", "Baixar index.html", "Télécharger index.html"],
         "✔ index.html downloaded": ["✔ index.html descargado", "✔ index.html baixado", "✔ index.html téléchargé"],
         "Return to room": ["Volver a la sala", "Voltar para a sala", "Retour au salon"],
@@ -1155,6 +1178,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     const MOD_CATS = { tint: TINT_OPTS, spoil: SPOIL_OPTS, bumper: BUMP_OPTS, hood: HOOD_OPTS, exhaust: EXH_OPTS, roof: ROOF_OPTS, neon: NEON_OPTS, rim: RIM_OPTS, rimCol: RIM_COL_OPTS, stance: STANCE_OPTS, finish: FINISH_OPTS };
     const tuneCost = k => 250 + (carMod[k] | 0) * 450;
     const isModOwned = (cat, i) => i === 0 || (Array.isArray(ownedMods[cat]) && ownedMods[cat].includes(i));
+    for (const [k, p] of Object.entries(PRO)) STYLE_META[k] = { icon: p[7], en: p[8], ar: p[9], es: p[8], pt: p[8], fr: p[8] };
     const isCarOwned = s => s === 'sedan' || ownedCars.includes(s) || CAR_PRICE[s] === 0;
     function computeCarStats(u, m, tr) {
         const spd = Math.min(100, Math.round(32 + u[0] * 6 + (m.spd | 0) * 10 + tr * 5 + (m.spoil >= 2 ? 3 : 0)));
@@ -1217,7 +1241,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     }
     catch (e) { }
     const saveX = () => { try {
-        localStorage.setItem('tdc_x', JSON.stringify({ xp, paint, owned, ownedCars, carMod, ownedMods, ctrl, vib, daily, prog, mlv, mode: savedMode !== null && savedMode !== void 0 ? savedMode : mode, arena, muted, city, maxCity, camMode, hv: 1, showSpeedo, calm: 1, carStyle }));
+        localStorage.setItem('tdc_x', JSON.stringify({ xp, paint, owned, ownedCars, carMod, ownedMods, ctrl, vib, daily, prog, mlv, mode: savedMode !== null && savedMode !== void 0 ? savedMode : mode, arena, muted, city, maxCity, camMode, hv: 1, showSpeedo, calm: 1, carStyle: testDrive ? testDrive.car : carStyle }));
     }
     catch (e) { } };
     const myCol = () => trophy >= 0 ? TROPHY[trophy][1] : paint ? PAINT[paint] : CARS[tier][1];
@@ -1422,16 +1446,18 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         }
         cup = cupNext;
         cupNext = false;
+        daily8 = daily8Next;
+        daily8Next = false;
         gym = cup ? 0 : gymNext;
         gymNext = 0;
-        BOTS = cup ? CUP_CARS - 1 : gym || 14;
+        BOTS = cup ? (daily8 ? DAY_CARS : CUP_CARS) - 1 : gym || 14;
         if (cup || gym) {
             savedMode = mode;
             mode = 0;
         }
-        cupEasy = cup && cupTries === 0;
+        cupEasy = cup && !daily8 && cupTries === 0;
         cupStep = 0;
-        if (cup) {
+        if (cup && !daily8) {
             cupTries++;
             try {
                 localStorage.setItem('tdc_cup_tries', cupTries);
@@ -1532,6 +1558,11 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             c.trail = [];
             c.shield = i === 0 ? (easy ? 5.0 : 2.2) : 1.2;
         }
+        revived = false;
+        boosted = boostNext && !party;
+        if (boosted) { boostNext = false; me.shield = 10; }
+        if (vipOn('titan')) me.shield = Math.max(me.shield, 8);
+        if (vipOn('golden')) me.name = '👑 ' + me.name;
         camA = null;
         startCD = 0;
         startCDPrev = 0;
@@ -1626,7 +1657,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         if (e.code === 'Space') {
             if (state === 'menu') {
                 if (!party && page === 'menu')
-                    play();
+                    playOnline();
             }
             else
                 skill(0);
@@ -1637,7 +1668,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             skill(2);
         if (e.code === 'Enter' && state === 'menu' && !party && page === 'menu') {
             e.preventDefault();
-            play();
+            playOnline();
         }
         if (e.code === 'KeyP' || e.code === 'Escape') {
             if (state === 'play' && !over)
@@ -1651,6 +1682,50 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         if (e.code === 'Space' && state === 'play')
             e.preventDefault(); // a focused HUD button must not also be clicked
     });
+    // ===== Gamepad: stick / d-pad steer, A nitro, X shockwave, Y or B shield, Start pause; in menus d-pad picks, A presses =====
+    let padWas = [], padDir = 0;
+    function padTick() {
+        requestAnimationFrame(padTick);
+        let p; try { p = navigator.getGamepads && [...navigator.getGamepads()].find(g => g); } catch (e) { return; } // blocked inside some previews
+        const b = p ? p.buttons.map(x => x.pressed) : [];
+        const tap = i => b[i] && !padWas[i];
+        const x = p ? p.axes[0] || 0 : 0, y = p ? p.axes[1] || 0 : 0;
+        const dir = b[14] || x < -.4 ? -1 : b[15] || x > .4 ? 1 : 0;
+        const playing = state === 'play' && !over;
+        if (dir !== padDir) { // only on change, so the keyboard is never overridden
+            keys.ArrowLeft = playing && dir < 0;
+            keys.ArrowRight = playing && dir > 0;
+        }
+        if (p && p.buttons.some(q => q.pressed)) audio();
+        if (playing) {
+            if (tap(0)) skill(0);
+            if (tap(2)) skill(1);
+            if (tap(1) || tap(3)) skill(2);
+            if (tap(9)) act('pause');
+        }
+        else if (p) {
+            if (tap(9) && state === 'pause') act('resume');
+            const list = [...document.querySelectorAll('#ui button:not([disabled])')].filter(e => e.offsetParent);
+            const stickY = y > .6 ? 1 : y < -.6 ? -1 : 0;
+            const next = tap(13) || tap(15) || (stickY > 0 && !padWas.sy) || (dir > 0 && padDir <= 0);
+            const prev = tap(12) || tap(14) || (stickY < 0 && !padWas.sy) || (dir < 0 && padDir >= 0);
+            const i = list.indexOf(document.activeElement);
+            if (list.length && (next || prev)) {
+                const el = list[i < 0 ? 0 : (i + (next ? 1 : -1) + list.length) % list.length];
+                el.focus({ focusVisible: true });
+                el.scrollIntoView({ block: 'nearest' });
+            }
+            if (tap(0) && i >= 0) list[i].click();
+            else if (tap(0) && list.length) list[0].focus({ focusVisible: true });
+            b.sy = stickY;
+        }
+        padWas = b;
+        padDir = dir;
+    }
+    requestAnimationFrame(padTick);
+    const padStyle = document.createElement('style');
+    padStyle.textContent = '#ui button:focus-visible{outline:3px solid #29e7ff!important;outline-offset:2px}';
+    document.head.appendChild(padStyle);
     addEventListener('blur', () => { for (const k in keys)
         keys[k] = false; touch = null; held.l = held.r = 0; });
     let garDrag = null, garPauseT = 0;
@@ -2188,8 +2263,8 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
                     continue;
                 const imp = 1.8 * rel / (1 / ma + 1 / mb);
                 const easy = isEasyCity();
-                const pa = a.shield > 0 ? 0 : imp / ma * (b.dash > 0 ? 1.7 : 1) * (a.dash > 0 ? .3 : 1) * (gym ? (a === me ? 1 : 1.05) : cupEasy ? (a === me ? .2 : 2) : easy ? (a === me ? .45 : 1.5) : 1);
-                const pb = b.shield > 0 ? 0 : imp / mb * (a.dash > 0 ? 1.7 : 1) * (b.dash > 0 ? .3 : 1) * (gym ? (b === me ? 1 : 1.05) : cupEasy ? (b === me ? .2 : 2) : easy ? (b === me ? .45 : 1.5) : 1);
+                const pa = a.shield > 0 ? 0 : imp / ma * (b === me && vipOn('titan') ? 1.6 : 1) * (b.dash > 0 ? 1.7 : 1) * (a.dash > 0 ? .3 : 1) * (gym ? (a === me ? 1 : 1.05) : cupEasy ? (a === me ? .2 : 2) : easy ? (a === me ? .45 : 1.5) : 1);
+                const pb = b.shield > 0 ? 0 : imp / mb * (a === me && vipOn('titan') ? 1.6 : 1) * (a.dash > 0 ? 1.7 : 1) * (b.dash > 0 ? .3 : 1) * (gym ? (b === me ? 1 : 1.05) : cupEasy ? (b === me ? .2 : 2) : easy ? (b === me ? .45 : 1.5) : 1);
                 const soft = mates(a, b) ? .25 : 1;
                 a.vx -= dx * pa * soft;
                 a.vy -= dy * pa * soft;
@@ -2226,6 +2301,15 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
                 continue;
             c.dead = 2.5;
             c.fall = 0;
+            if (c === me && cup && !daily8 && !revived && !party && !over && mode !== 1 && ADS_ON && cgReady) {
+                revived = true;
+                c.dead = 9;
+                held.l = held.r = 0;
+                touch = null;
+                state = 'pause';
+                go('revive');
+                continue;
+            }
             if ((mode !== 1 || (party && party.duel)) && !c.boss) {
                 c.out = true;
                 c.elimAt = ++elimSeq;
@@ -2368,8 +2452,16 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             const prize = myPlace === 1 ? CUP_PRIZE : 0;
             coins = Math.max(0, coins - run.coins) + prize;
             run.coins = prize;
-            lastCup = myPlace;
-            lockCup(); // the 5 minutes start when the round ends
+            if (daily8) { if (myPlace === 1) winChamp(); }
+            else {
+                lastCup = myPlace;
+                lockCup(); // the 5 minutes start when the round ends
+            }
+        }
+        if (vipOn('golden')) {
+            const extraCash = Math.round(run.coins * .5);
+            coins += extraCash;
+            run.coins += extraCash;
         }
         if (qualified) {
             const bonusCoins = myPlace === 1 ? 150 : myPlace === 2 ? 100 : 75;
@@ -2406,17 +2498,17 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             return;
         }
         if (i === 0) {
-            const p = 560 + up[3] * 15;
+            const p = (560 + up[3] * 15) * (vipOn('phantom') ? 1.15 : vipOn('cyber') ? 1.1 : 1);
             me.vx += Math.cos(me.a) * p;
             me.vy += Math.sin(me.a) * p;
             me.dash = .6;
-            cd[0] = Math.max(2, 5 - up[3] * .15);
+            cd[0] = Math.max(2, 5 - up[3] * .15) * (boosted ? .6 : 1);
             sfxWhoosh(480, 1900, .34, .13);
             tone(190, 520, .26, 'triangle', .08, 1);
             burst(me.x, me.y, '#ff2e88', 22);
         }
         if (i === 1) {
-            cd[1] = 9;
+            cd[1] = vipOn('cyber') ? 6.75 : 9;
             shake = 18;
             sfxWhoosh(900, 150, .36, .15);
             tone(135, 34, .42, 'sine', .2);
@@ -2864,6 +2956,9 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         }
         return y || .55;
     }
+    const RGB = ['#ff2e88', '#ff7a00', '#ffd23f', '#4ade80', '#29e7ff', '#7c6cff', '#d946ef'];
+    const vipKind = c => c === me ? ['phantom', 'titan', 'golden', 'cyber'].find(vipOn) : undefined;
+    const vipColor = k => k === 'phantom' ? '#2f8bff' : k === 'golden' ? '#ffd23f' : k === 'titan' ? '#ff2a2a' : RGB[Math.floor(clock * 6) % RGB.length];
     function car(c) {
         const r = rad(c), sid = c.style || 'hyper', st = BASE[sid] || sid, d = MODELS[st] || MODELS.hyper, md = (c === me ? carMod : (c.mod || DEFAULT_MOD));
         const fin = FINISH_OPTS[md.finish | 0] || FINISH_OPTS[0];
@@ -2872,11 +2967,12 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         const basePaint = COVER[st] && c === me && paint === 0 && trophy < 0 ? COVER[st] : LUX_COL[st] && !(c === me && (paint !== 0 || trophy >= 0)) ? LUX_COL[st] : (st === 'cyber' && c === me && paint === 0 && trophy < 0) ? '#cbd5e1' : c.col;
         const OWN = { italia: '#e10f1f', silver: '#cfd8e3', ronin: '#f4f4f5', nile: '#2563eb', runner: '#f59e0b', rusty: '#b0774a', clunker: '#9db39a', scrap: '#9aa0a6' };
         const junk = sid === 'rusty' || sid === 'clunker' || sid === 'scrap';
-        const ownPaint = OWN[sid] && (junk || c === me) && !(c === me && (paint !== 0 || trophy >= 0)) ? OWN[sid] : basePaint;
-        const col = shade(ownPaint, COVER[st] ? Math.max(1, fin.k) : fin.k), bSpec = junk ? .08 : fin.s, tt = c.twoTone || '#f8fafc';
+        const ownPaint = PRO[sid] && !(c === me && (paint !== 0 || trophy >= 0)) ? PRO[sid][1] : OWN[sid] && (junk || c === me) && !(c === me && (paint !== 0 || trophy >= 0)) ? OWN[sid] : basePaint;
+        const vk = vipKind(c);
+        const col = vk ? { phantom: '#16171d', titan: '#3a4452', golden: '#ffc61a', cyber: '#1d2740' }[vk] : shade(ownPaint, COVER[st] ? Math.max(1, fin.k) : fin.k), bSpec = vk === 'phantom' ? .1 : vk === 'golden' ? 1.4 : junk ? .08 : fin.s, tt = c.twoTone || '#f8fafc';
         const tintO = TINT_OPTS[md.tint | 0] || TINT_OPTS[0];
         const stO = STANCE_OPTS[md.stance | 0] || STANCE_OPTS[0];
-        const neonC = (NEON_OPTS[md.neon | 0] || NEON_OPTS[0]).c;
+        const neonC = vk ? vipColor(vk) : (NEON_OPTS[md.neon | 0] || NEON_OPTS[0]).c;
         if (c === me && camMode === 1 && state === 'play' && !over && !c.dead)
             return;
         const isGar = state === 'menu' && page === 'garage' && c === me;
@@ -2910,7 +3006,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         const cyl = (x, y, z, rr, w, cl, glow, spec) => put(M.cyl, mm(bMat, TS(x, y, z, rr, rr, w)), cl, al, glow, spec);
         const ball = (x, y, z, sx, sy, sz, cl, glow, spec) => put(M.ball, mm(bMat, TS(x, y, z, sx, sy, sz)), cl, al, glow, spec);
         // wheels: always grounded flush at y = wr on base (never dropped below floor!), with brake discs & calipers
-        const [wx, wr, wwRaw] = d.wheel, ww = wwRaw * (c === me ? stO.w : (c.tireW || 1)), rs = (c === me ? md.rim : (c.rimStyle | 0)), rc = c === me ? (RIM_COL_OPTS[md.rimCol | 0] || RIM_COL_OPTS[0]).c : (c.rimCol || '#dfe6f2');
+        const [wx, wr, wwRaw] = d.wheel, ww = wwRaw * (c === me ? stO.w : (c.tireW || 1)), rs = (c === me ? md.rim : (c.rimStyle | 0)), rc = vk === 'golden' ? '#f8fafc' : c === me ? (RIM_COL_OPTS[md.rimCol | 0] || RIM_COL_OPTS[0]).c : (c.rimCol || '#dfe6f2');
         const retro = st === 'sedan' || st === 'beetle' || st === 'pickup' || st === 'vintage' || st === 'van' || st === 'brass' || st === 'roadster';
         const calCol = rs === 4 ? '#ffd23f' : (neonC || '#ef4444');
         for (const sx of [-1, 1])
@@ -3004,6 +3100,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         }
         // Exhaust system (Single / Dual Chrome / Quad Titanium / Side Pipes)
         const exM = md.exhaust | 0;
+        const tip2 = (tx, ty, tz, rr) => { const t2 = (rad_, len, cl) => put(M.cyl, mm(bMat, TS(tx, ty, tz, rad_, rad_, len)), cl, al, 0, .6); t2(rr, .24, '#0b0d12'); t2(rr * .5, .26, '#cbd5e1'); };
         const tip = (tx, ty, tz, rr, len, cl) => { put(M.cyl, mm(mm(bMat, TS(tx, ty, tz, 1, 1, 1)), mm(RY(1.5708), TS(0, 0, 0, rr, rr, len))), cl, al, .22, 1.1); put(M.cyl, mm(mm(bMat, TS(tx - .025, ty, tz, 1, 1, 1)), mm(RY(1.5708), TS(0, 0, 0, rr * .62, rr * .62, len + .02))), '#05070c', al, 0, .1); };
         if (exM === 0)
             tip(B - .05, .24, -.28, .048, .14, '#cbd5e1');
@@ -3019,6 +3116,65 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             for (const sz of [-1, 1]) {
                 part(-.1, .24, sz * (d.bw[0] * 1.07), .98, .058, .058, '#cbd5e1', .18, 1.1);
                 tip(-.58, .24, sz * (d.bw[0] * 1.1), .052, .14, '#f59e0b');
+            }
+        }
+        // pro sports kit: splitter, skirts, stripes and one of three rear wings
+        if (PRO[sid] && !vk) {
+            const acc = PRO[sid][2], kit = PRO[sid][3], hw = d.bw[0];
+            part(1.28, .22, 0, .2, .06, hw * 2.05, '#0b0d14');
+            for (const sz of [-1, 1]) {
+                part(0, .28, sz * (hw + .03), 1.3, .1, .09, '#0b0d14', 0, .6);
+                part(-.05, .47, sz * (hw + .014), kit === 2 ? 1.5 : .9, kit === 1 ? .16 : .08, .02, acc, .6);
+                if (kit !== 1)
+                    part(-1.14, .95, sz * .5, .08, .34, .06, '#0b0d14');
+                else
+                    part(-1.22, .86, sz * .72, .34, .3, .06, acc, .2);
+            }
+            if (kit === 0)
+                part(-1.2, 1.14, 0, .34, .06, hw * 2.1, acc, .2, 1);
+            else if (kit === 1)
+                part(-1.18, .9, 0, .4, .07, 1.44, '#0b0d14', 0, .8);
+            else {
+                part(-1.2, 1.1, 0, .3, .05, hw * 2.1, '#0b0d14', 0, .8);
+                part(-1.24, 1.24, 0, .24, .04, hw * 1.8, acc, .3, 1);
+            }
+        }
+        // VIP cars: unique body parts
+        if (vk) {
+            const hw = d.bw[0], wx0 = d.wheel[0], wr0 = d.wheel[1], top = d.roof[0][1];
+            if (vk === 'phantom') { // gold stripes + double wing
+                for (const sz of [-1, 1]) {
+                    part(0, .5, sz * (hw + .02), 2.1, .06, .02, '#f4c95d', .5, 1.2);
+                    part(-1.14, .95, sz * .46, .08, .42, .06, '#0b0d14');
+                }
+                part(-1.2, 1.02, 0, .26, .05, 1.6, '#16171d', 0, .4);
+                part(-1.24, 1.2, 0, .3, .05, 1.7, '#f4c95d', .35, 1);
+            }
+            else if (vk === 'titan') { // third axle, armour, bullbar, roof lights
+                for (const sz of [-1, 1]) {
+                    tip2(-wx0 + wr0 * 1.75, wr0, sz * hw * .98, wr0 * .95);
+                    part(0, .46, sz * (hw + .04), 1.5, .2, .06, '#232a35', 0, .5);
+                    part(1.36, .42, sz * .4, .08, .46, .08, '#cbd5e1', 0, 1.2);
+                }
+                part(1.37, .5, 0, .09, .08, 1.1, '#cbd5e1', 0, 1.2);
+                part(1.37, .3, 0, .09, .08, 1.1, '#cbd5e1', 0, 1.2);
+                for (let k = -2; k <= 2; k++)
+                    part(.1, top + .1, k * .2, .1, .08, .12, '#fff6c8', 1);
+            }
+            else if (vk === 'golden') { // flag + chrome trim
+                part(-1.05, 1.15, -hw * .7, .035, .9, .035, '#e2e8f0', 0, 1.2);
+                part(-1.2 + Math.sin(clock * 9) * .02, 1.48, -hw * .7, .32, .2, .025, '#ffd23f', .6);
+                for (const sz of [-1, 1])
+                    part(0, .34, sz * (hw + .04), 2.2, .05, .03, '#f8fafc', .15, 1.4);
+            }
+            else { // cyber: RGB strips + winged fins
+                for (const sz of [-1, 1]) {
+                    part(0, .36, sz * (hw + .04), 2.3, .05, .03, neonC, 1);
+                    part(-.15, .88, sz * (hw + .2), .7, .05, .28, '#1d2740', 0, 1);
+                    part(-.15, .93, sz * (hw + .34), .72, .04, .04, neonC, 1);
+                    part(-1.2, .9, sz * .6, .35, .3, .05, neonC, .8);
+                }
+                part(1.3, .44, 0, .04, .05, hw * 1.8, neonC, 1);
             }
         }
         // Model-specific iconic trim
@@ -4814,7 +4970,17 @@ function arenaWorld(A){
             put(M.disk, TS(c.x, 1.3, c.y, rad(c) * 1.18, 1, rad(c) * 1.18), '#000000', .38, 1);
             for (let i = lowQ ? c.trail.length : 1; i < c.trail.length; i++) {
                 const p = c.trail[i - 1], q = c.trail[i], k = i / c.trail.length, len = Math.hypot(q.x - p.x, q.y - p.y);
-                box((p.x + q.x) / 2, 4, (p.y + q.y) / 2, len + 1, 1, rad(c) * .6 * k, c.col, k * (c.dash > 0 ? .85 : Math.abs(c.steer) > .45 ? .55 : .16), 1, -Math.atan2(q.y - p.y, q.x - p.x));
+                box((p.x + q.x) / 2, 4, (p.y + q.y) / 2, len + 1, 1, rad(c) * .6 * k, vipKind(c) ? vipColor(vipKind(c)) : c.col, k * (c.dash > 0 ? .85 : Math.abs(c.steer) > .45 ? .55 : .16), 1, -Math.atan2(q.y - p.y, q.x - p.x));
+            }
+            const vs = vipKind(c);
+            if (!lowQ && state !== 'menu' && Math.abs(c.steer) > .45 && camMode !== 1) { // tyre smoke / VIP flame
+                const n = c.trail.length;
+                for (let i = Math.max(0, n - 9); i < n - 1; i += 2) {
+                    const p = c.trail[i], age = (n - i) / 9, side = i % 4 < 2 ? 1 : -1;
+                    const sx = p.x - Math.sin(c.a) * rad(c) * .55 * side, sy = p.y + Math.cos(c.a) * rad(c) * .55 * side;
+                    const rr = rad(c) * (vs === 'phantom' ? .34 * (1.1 - age) + .06 : .18 + age * .34);
+                    put(M.ball, TS(sx, 8 + (vs === 'phantom' ? 0 : age * 26), sy, rr, rr, rr), vs ? vipColor(vs) : '#dbe4f0', (vs ? .75 : .3) * (1.1 - age), vs ? 1 : .2);
+                }
             }
             if (c === me && camMode !== 1 && camMode !== 3)
                 put(M.ring, TS(c.x, 2.2, c.y, rad(c) * 2.25, 1, rad(c) * 2.25), '#ffffff', .92, 1);
@@ -4987,6 +5153,7 @@ function arenaWorld(A){
         const k = Math.min(1, (d - .74) / .2), f = .5 + .5 * Math.sin(clock * 11);
         g.save(); g.strokeStyle = 'rgba(255,30,60,' + (.25 + .55 * k * f) + ')'; g.lineWidth = 10 + 22 * k; g.strokeRect(0, 0, W, H); g.restore();
         text('⚠ ' + P2('الحافة!', 'EDGE!'), W / 2, H * .66, Math.max(15, H * .055), '#ff4d6d');
+        shake = Math.max(shake, 2 + 4 * k);
         edgeBeep -= dt || .016; if (edgeBeep <= 0) { edgeBeep = .5 - .3 * k; tone(880, 660, .07, 'square', .05); }
     }
     function fireStart(dt) {
@@ -5166,8 +5333,18 @@ function arenaWorld(A){
                 label('⚔️', c.x, rad(c) * 2.4, c.y, 24);
             if (party && c.nem === party.myId && !c.dead && state === 'play' && !over)
                 label('⚔️', c.x, rad(c) * 2.4, c.y, 24);
-            if (isFriend(c) && state === 'play' && !over)
+            if (party && party.rt) {
+                if (state === 'play' && !over && c !== me && !c.isBot)
+                    realLabel(c, '#eef2ff');
+                else if (state === 'play' && !over && c !== me)
+                    label(c.name, c.x, rad(c) * 2.6, c.y, 14);
+            }
+            else if (isFriend(c) && state === 'play' && !over)
                 label('🤝 ' + c.name, c.x, rad(c) * 2.6, c.y, 15, '#39ff88');
+            // Green dot means this competitor is present in the current online match.
+            // It does not claim that a bot is a human player.
+            if (party && !party.rt && state === 'play' && !over && c !== me)
+                label((c.isBot ? '' : '🟢 ') + c.name, c.x, rad(c) * 2.6, c.y, 14, '#39ff88');
             if (c === king)
                 label('👑', c.x, rad(c) * 2, c.y, 26);
         }
@@ -5283,6 +5460,8 @@ function arenaWorld(A){
         if (p !== 'hud')
             syncStartCD('', '');
         const wasHud = page === 'hud';
+        if (p === 'over' || p === 'menu' || p === 'garage' || p === 'party' || p === 'lobby')
+            endTestDrive();
         page = p;
         document.body.dataset.state = p === 'hud' ? 'playing' : p === 'over' ? 'gameover' : p === 'pause' ? 'paused' : 'title';
         if (p === 'hud' && !wasHud)
@@ -5290,8 +5469,43 @@ function arenaWorld(A){
         else if (wasHud && p !== 'hud')
             cgCall(g => g.gameplayStop && g.gameplayStop());
         render();
+        if (p === 'over') cgMaybeMidgameAd();
     }
     const clockText = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    // ===== Daily championship: 8 PM to 10 PM (each player's local time), you vs 7 top pros, one try a day =====
+    // Put your Firebase Realtime Database URL here so EVERY player sees the champions. Empty = this phone only.
+    const CHAMP_DB = '';
+    const DAY_OPEN = 20, DAY_CLOSE = 22, DAY_CARS = 8;
+    let daily8 = false, daily8Next = false, champs = [];
+    try { champs = JSON.parse(localStorage.getItem('tdc_champs') || '[]'); } catch (e) { }
+    const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+    const champOpen = () => { const h = new Date().getHours(); let used = ''; try { used = localStorage.getItem('tdc_day_try'); } catch (e) { } return h >= DAY_OPEN && h < DAY_CLOSE && used !== dayKey(); };
+    function champCard() {
+        const open = champOpen(), list = champs.slice(0, 5).map((c, i) => `${['👑', '🥈', '🥉', '4', '5'][i]} ${clean(c.n)}`).join(' &nbsp; ');
+        return `<button data-a="daily8" class="${open ? 'big' : ''}" ${open ? '' : 'disabled'}>🏆 ${open ? P2('البطولة اليومية مفتوحة!', 'Daily Championship is open!') : P2('البطولة اليومية: من 8 لـ 10 بالليل', 'Daily Championship: 8–10 PM')}</button>${list ? `<div class="card" style="text-align:center;color:#ffd23f;font-weight:900">${P2('أبطال اللعبة', 'Champions')}: ${list}</div>` : ''}`;
+    }
+    function addChamps(rows) {
+        const seen = new Set();
+        champs = rows.filter(r => r && r.n && !seen.has(clean(r.n)) && seen.add(clean(r.n))).slice(0, 5);
+        try { localStorage.setItem('tdc_champs', JSON.stringify(champs)); } catch (e) { }
+    }
+    function loadChamps() {
+        if (!CHAMP_DB) return;
+        fetch(CHAMP_DB + '/champs.json?orderBy="$key"&limitToLast=20').then(r => r.json()).then(o => { if (o && !o.error) { addChamps(Object.values(o).reverse()); if (state === 'menu' && page === 'menu') render(); } }).catch(() => { });
+    }
+    function winChamp() {
+        const row = { n: clean(pName || 'Player'), d: dayKey() };
+        addChamps([row, ...champs]);
+        if (CHAMP_DB) fetch(CHAMP_DB + '/champs.json', { method: 'POST', body: JSON.stringify(row) }).then(loadChamps).catch(() => { });
+    }
+    setTimeout(loadChamps, 800);
+    function joinDaily() {
+        if (!champOpen()) return render();
+        try { localStorage.setItem('tdc_day_try', dayKey()); } catch (e) { }
+        daily8Next = true;
+        cupNext = true;
+        play();
+    }
     function cupState() {
         const left = Math.min(CUP_EVERY, Math.max(0, cupUntil - Date.now())), open = left <= 0;
         return { open, label: open ? '🏆 ' + (cupTries ? P2('بطولة المحترفين • محاولة واحدة', 'PRO CUP • one try') : P2('بطولتك الأولى • فرصتك تكسب!', 'FIRST CUP • your chance to win!')) : '⏳ ' + P2('البطولة بعد {t}', 'Next cup in {t}', { t: clockText(left) }),
@@ -5357,6 +5571,9 @@ function arenaWorld(A){
         play();
     }
     function play() {
+        if (!testStarting)
+            endTestDrive();
+        cgRewardClaimed = false;
         if (party)
             leaveRoom();
         audio();
@@ -5538,15 +5755,18 @@ function arenaWorld(A){
         const curLangMeta = LANG_META.find(l => l.code === lang) || LANG_META[0];
         if (page === 'menu') {
             cls += ' clear home';
+            const lg = league(), weekBtn = weekClaimed() ? '' : btn('week_reward', lg[1] + ' ' + P2('جايزة الأسبوع', 'Weekly prize') + ' +' + money(lg[4]));
             const item = (a, k) => btn(a, ICON[a] + '<span>' + t(k) + '</span>');
-            h = `<div class="col"><h1 dir="ltr">TURBO DRIFT<br>CLASH 3D</h1><small style="text-align:center">${t('sub')}</small>${wallet}
+            h = `<div class="col"><h1 dir="ltr">TURBO DRIFT<br>CLASH 3D</h1><small style="text-align:center">${lg[1]} ${P2(lg[2], lg[3])}${lg[5] ? ' • ' + lg[5] : ''}</small>${wallet}
+    ${champCard()}
+    ${ADS_ON && cgReady && !party ? btn('ad_boost', boostNext ? '🛡️ ✔' : '🎬 ' + P2('درع + نيترو للجولة الجاية', 'Shield + nitro next round'), '', boostNext) : ''}
     ${cupButton()}
     <button data-a="gym" class="big" style="background:linear-gradient(180deg,#ff6ad5,#c4147e);color:#fff;border-color:#ffc2ee">🏋️ ${P2('الجيم', 'THE GYM')}<small>${P2('تحدي ٣ دقايق • لحد {m}', '3 minute challenge • up to {m}', { m: money(7000) })}</small></button>
-    <div class="row">${btn('langsMenu', '🌐 ' + curLangMeta.name)}${btn('daily', '🎁 ' + t('daily') + ' +' + money(100), '', daily === today())}</div></div>
-    <div class="col"><div class="row">${[0, 1, 2].map(i => btn('mode' + i, t('m' + i), mode === i ? 'sel' : '')).join('')}</div>
+    <div class="row">${btn('langsMenu', '🌐 ' + curLangMeta.name)}${btn('daily', '🎁 ' + t('daily') + ' +' + money(100), '', daily === today())}${weekBtn}</div>${ADS_ON && cgReady ? `<div class="row">${btn('ad_box', '🎬 ' + P2('صندوق فلوس', 'Cash box') + ' +' + money(500))}${btn('ad_daily', '🎬 ' + P2('الهدية ×3', 'Gift ×3'), '', daily === today())}</div>` : ''}</div>
+    <div class="col">${btn('mode' + (mode + 1) % 3, '🎮 ' + t('m' + mode) + ' ▾')}
     ${btn('cities', `${WORLDS[Math.floor((arena < 0 ? city : arena) / 10)].i} ${t('cityWord')} ${(arena < 0 ? city : arena) + 1}/100 • ${cityName(arena < 0 ? city : arena)}<small>${worldLabel(Math.floor((arena < 0 ? city : arena) / 10))} • ${t('unlocked')} ${maxCity + 1}/100</small>`)}
-    ${btn('play', L[lang].play, 'big')}
-    ${btn('pt_open', '👥 ' + P2('العب مع صحابك', 'Play with friends'))}
+    <button data-a="play" class="big" style="font-size:min(30px,13vh)!important;padding:min(20px,5.5vh) 8px!important">${L[lang].play}</button>
+    ${inviteBtn()}
     <div class="menu-grid">${item('garage', 'garage')}${item('missions', 'missions')}${item('settings', 'settings')}${item('help', 'help')}</div>
 </div>`;
         }
@@ -5571,16 +5791,22 @@ function arenaWorld(A){
                 const ow = isModOwned(cat, i), on = (carMod[cat] | 0) === i, can = !ow && coins >= o.p;
                 return `<button data-a="mod_${cat}_${i}" class="gchip ${on ? 'sel' : ''}" style="opacity:${ow ? 1 : can ? .96 : .62};border-color:${on ? '#29e7ff' : can ? '#ffd23f' : 'rgba(148,163,184,.25)'}">${sw || ''}<span>${mName(o)}</span><small style="color:${ow ? (on ? '#34d399' : '#94a3b8') : can ? '#ffd23f' : '#94a3b8'}">${ow ? (on ? '★ ✔' : '✔') : money(o.p)}</small></button>`;
             };
-            const tabs = `<div class="gtabs"><button data-a="gtab_cars" class="${garageTab === 'cars' ? 'sel' : ''}">🚗 ${P2('العربيات', 'Cars')}</button><button data-a="gtab_tune" class="${garageTab === 'tune' ? 'sel' : ''}">🔧 ${P2('تعديل وتطوير', 'Tune & Mods')}</button></div>`;
+            const tabs = `<div class="gtabs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button data-a="gtab_cars" class="${garageTab === 'cars' ? 'sel' : ''}">🚗 ${P2('العربيات', 'Cars')}</button><button data-a="gtab_tune" class="${garageTab === 'tune' ? 'sel' : ''}">🔧 ${P2('التطوير', 'Tune')}</button><button data-a="gtab_vip" class="${garageTab === 'vip' ? 'sel' : ''}">👑 VIP</button></div>`;
             const SPEC = { italia: [650, 1400], silver: [520, 1450], ronin: [440, 1500], nile: [130, 1250], runner: [100, 950], rusty: [55, 1100], clunker: [40, 800], scrap: [70, 1600], azure: [420, 1400], viper: [480, 1450], grand: [635, 2150], royal: [600, 2700], gold: [1100, 1500], sedan: [90, 1050], beetle: [60, 840], hatch: [105, 920], wagon: [120, 1350], pickup: [140, 1600], van: [95, 1500], vintage: [45, 900], brass: [24, 750], roadster: [85, 1000], muscle: [425, 1700], wedge: [320, 1250], suv: [380, 2300], police: [370, 1950], ev: [350, 1850], tesla: [670, 2160], gclass: [585, 2500], cyber: [845, 3100], concept: [900, 1600], formula: [1000, 800], lambo: [770, 1575], bugatti: [1500, 1995], hyper: [1600, 1400] };
-            const [bhp, kg] = SPEC[carStyle] || SPEC.sedan, hp = Math.round(bhp * (1 + (carMod.spd | 0) * .06 + (carMod.acc | 0) * .04)), vmax = Math.round(Math.min(480, 62 * Math.pow(hp, .29))), zero = Math.max(1.9, 9.5 * Math.pow(kg / hp / 8, .6)).toFixed(1);
+            const [bhp, kg] = (PRO[carStyle] ? [PRO[carStyle][5], PRO[carStyle][6]] : SPEC[carStyle] || SPEC.sedan), hp = Math.round(bhp * (1 + (carMod.spd | 0) * .06 + (carMod.acc | 0) * .04)), vmax = Math.round(Math.min(480, 62 * Math.pow(hp, .29))), zero = Math.max(1.9, 9.5 * Math.pow(kg / hp / 8, .6)).toFixed(1);
             const spec = `<div class="card" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:10px;gap:4px">${[['🐎', hp, P2('حصان', 'HP')], ['🏁', vmax, P2('كم/س', 'km/h')], ['⏱', zero, P2('ث (0-100)', 's (0-100)')], ['⚖️', kg, P2('كجم', 'kg')]].map(x => `<div>${x[0]}<br><b style="font-size:15px;color:#ffd23f">${x[1]}</b><br>${x[2]}</div>`).join('')}</div>`;
             const stats = spec + `<div class="card gstats">${statBar(P2('السرعة', 'Speed'), cs.spd)}${statBar(P2('التسارع', 'Accel'), cs.acc)}${statBar(P2('الثبات', 'Grip'), cs.grp)}${statBar(P2('القوة', 'Armor'), cs.arm)}</div>`;
-            const carsHtml = `${[['turbo', 'عربيات الغلاف 🏁', 'Cover cars 🏁'], ['world', 'عربيات عالمية 🌍', 'World stars 🌍'], ['old', 'قديمة', 'Old'], ['mid', 'متوسطة', 'Classic'], ['new', 'حديثة وكهرباء', 'Modern & EV'], ['lux', 'فخمة للأغنيا 👑', 'Luxury VIP 👑'], ['junk', 'خربانة خالص 🛠️', 'Total junk 🛠️']].map(([e, ar, en]) => `<small style="text-align:center;color:#ffd23f">${P2(ar, en)}</small><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px">${ERAS[e].map(s => { const ow = isCarOwned(s), pr = CAR_PRICE[s] || 0, can = !ow && coins >= pr; return `<button data-a="style_${s}" class="${carStyle === s ? 'sel' : ''}" style="padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:${ow ? 1 : can ? .95 : .62};border-color:${carStyle === s ? '#38bdf8' : can ? '#ffd23f' : ow ? 'rgba(56,189,248,.35)' : 'rgba(148,163,184,.28)'}"><span style="font-size:17px">${STYLE_META[s].icon}</span><small style="font-size:9.5px;line-height:1.25">${STYLE_META[s][lang] || STYLE_META[s].en}</small><small style="font-size:9px;font-weight:900;color:${ow ? '#34d399' : can ? '#ffd23f' : '#94a3b8'}">${ow ? (carStyle === s ? '★ ✔' : '✔') : '🔒 ' + money(pr)}</small></button>`; }).join('')}</div>`).join('')}
+            const testHtml = ADS_ON && cgReady && !party ? TEST_CARS.filter(s => !isCarOwned(s)).map(s => btn('ad_test_' + s, '🎬 ' + P2('جرّب جولة مجانًا', 'Free test drive') + ' • ' + STYLE_META[s].icon + ' ' + (STYLE_META[s][lang] || STYLE_META[s].en))).join('') : '';
+            const pickHtml = !(ADS_ON && cgReady && !party) ? '' : PRO[adPick] && !isCarOwned(adPick) ? `<div class="card" style="text-align:center;border-color:#ffd23f"><b>${STYLE_META[adPick].icon} ${STYLE_META[adPick][lang] || STYLE_META[adPick].en}</b><div class="row">${btn('ad_test_' + adPick, '🎬 ' + P2('جرّبها (إعلان)', 'Try it (1 ad)'))}${btn('ad_own_' + adPick, '🎬 ' + P2('امتلكها: إعلان', 'Own it: ad') + ' ' + ((adBuy[adPick] | 0) + 1) + '/2', 'big')}</div></div>` : `<small style="text-align:center">${P2('دوس على عربية احترافية علشان تجربها أو تاخدها بإعلانين', 'Tap a locked pro car to try it or own it with 2 ads')}</small>`;
+            const carsHtml = `${pickHtml}${testHtml}${[['pro', 'رياضية احترافية 🔥', 'Pro sports 🔥'], ['turbo', 'عربيات الغلاف 🏁', 'Cover cars 🏁'], ['world', 'عربيات عالمية 🌍', 'World stars 🌍'], ['old', 'قديمة', 'Old'], ['mid', 'متوسطة', 'Classic'], ['new', 'حديثة وكهرباء', 'Modern & EV'], ['lux', 'فخمة للأغنيا 👑', 'Luxury VIP 👑'], ['junk', 'خربانة خالص 🛠️', 'Total junk 🛠️']].map(([e, ar, en]) => `<small style="text-align:center;color:#ffd23f">${P2(ar, en)}</small><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px">${ERAS[e].map(s => { const ow = isCarOwned(s), pr = CAR_PRICE[s] || 0, can = !ow && coins >= pr; return `<button data-a="style_${s}" class="${carStyle === s ? 'sel' : ''}" style="padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:${ow ? 1 : can ? .95 : .62};border-color:${carStyle === s ? '#38bdf8' : can ? '#ffd23f' : ow ? 'rgba(56,189,248,.35)' : 'rgba(148,163,184,.28)'}"><span style="font-size:17px">${STYLE_META[s].icon}</span><small style="font-size:9.5px;line-height:1.25">${STYLE_META[s][lang] || STYLE_META[s].en}</small><small style="font-size:9px;font-weight:900;color:${ow ? '#34d399' : can ? '#ffd23f' : '#94a3b8'}">${ow ? (carStyle === s ? '★ ✔' : '✔') : '🔒 ' + money(pr)}</small></button>`; }).join('')}</div>`).join('')}
     <small style="text-align:center;color:#ffd23f">👹 ${P2('جوايز الوحش', 'Beast prizes')} ${Math.min(10, beasts.length)}/10</small>
     <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px">${TROPHY.map((q, i) => `<button data-a="trophy${i}" class="${trophy === i ? 'sel' : ''}" ${i < beasts.length ? '' : 'disabled'} style="padding:6px 2px"><span style="font-size:17px">${i < beasts.length ? STYLE_META[q[0]].icon : '🔒'}</span><small style="color:${q[2]};font-size:9px">${P2('مدينة {n}', 'City {n}', { n: i * 10 + 10 })}</small></button>`).join('')}</div>`;
+            const vipHtml = `<div class="card" style="text-align:center;border:1px solid #f6c45388;background:radial-gradient(ellipse at 50% 0%,#554018 0%,#282044 42%,#10172c 100%);padding:10px"><div style="font-size:24px;letter-spacing:2px">👑 💎 VIP MOTOR CLUB</div><b style="color:#ffe08a;font-size:14px">${P2('مش مجرد عربية… دي هيبتك في الحلبة!', 'More than a car… own the arena!')}</b><div style="font-size:10px;color:#d8d5e4;margin-top:4px">${P2('أربع إصدارات حصرية بتصميم ومزايا مختلفة. استعراضها متاح الآن، والشراء يظل اختياريًا.', 'Four exclusive editions with distinct looks and perks. Preview them now; purchases remain optional.')}</div></div>
+            ${CG_VIP_OFFERS.map(o => { const configured = !!CG_IAP_ITEMS[o.id]; const ready = !!(cgReady && cgSDK && cgSDK.store && cgSDK.store.isAvailable === true && typeof cgSDK.store.buyItem === 'function' && configured); const isCar = !!o.style; return `<div class="card" style="display:grid;grid-template-columns:${isCar ? 'minmax(110px,34%) 1fr' : '42px 1fr auto'};gap:8px;align-items:center;border:1px solid ${isCar ? '#e9bd5a88' : '#d6b45b55'};background:${isCar ? 'linear-gradient(125deg,#202746,#11172b 58%,#30213b)' : 'linear-gradient(120deg,#18213f,#10172c)'};padding:9px;overflow:hidden">${isCar ? `<div style="min-width:0;text-align:center;background:radial-gradient(ellipse,#34415c 0%,#11182b 70%);border-radius:12px;padding:3px">${vipCarArt(o.id)}<small style="display:block;color:${o.id === 'golden' ? '#ffe08a' : '#8cecff'};font-size:8px;letter-spacing:1px">${lang === 'ar' ? o.arTag : o.tag}</small></div>` : `<div style="font-size:30px;text-align:center">${o.icon}</div>`}<div style="min-width:0"><b style="color:#ffe08a;font-size:12px">${lang === 'ar' ? o.ar : o.name}</b>${isCar && hasVip(o.id) ? btn('vip_use_' + o.id, vipCar === o.id && carStyle === o.style ? '✔' : P2('🚗 سوق دي', '🚗 Drive')) : ''}<div style="font-size:10px;color:#d5dbea;margin-top:3px;line-height:1.4">${lang === 'ar' ? (o.desc || '') : (o.enDesc || o.desc || '')}</div>${isCar ? `<small style="display:inline-block;margin-top:5px;padding:3px 7px;border-radius:20px;background:#f6c45320;color:#ffe08a;font-weight:900">⚡ ${lang === 'ar' ? o.arPower : o.power}</small>` : ''}<div><small style="color:${ready ? '#34d399' : '#fbbf24'}">${ready ? P2('متاح للشراء', 'Available') : P2('بانتظار تفعيل المتجر', 'Store activation pending')}</small></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px"><b style="color:#ffd66b;font-size:14px">${o.price}</b><button data-a="vip_buy_${o.id}" style="padding:7px 12px;font-size:10px;white-space:nowrap">${P2('شراء', 'Buy')}</button></div></div></div>`; }).join('')}
+            <div class="card" style="font-size:10px;color:#cbd5e1;text-align:center">${P2('معاينات السيارات جزء من معرض VIP. تفعيل الشراء وفتح المزايا سيتم فقط بعد قبول CrazyGames وربط المنتجات والتحقق من ملكية المشتريات.', 'VIP car previews are part of the showcase. Purchases and perks activate only after CrazyGames approval, product setup and verified ownership.')}</div>`;
             const spLv = carMod.spd | 0, acLv = carMod.acc | 0, spC = tuneCost('spd'), acC = tuneCost('acc');
-            const tuneHtml = `
+            const freeUp = ADS_ON && cgReady ? [['spd', spLv, P2('ترقية سرعة مجانية', 'Free speed upgrade')], ['acc', acLv, P2('ترقية تسارع مجانية', 'Free accel upgrade')]].filter(x => x[1] < 5).map(x => btn('ad_up_' + x[0], '🎬 ' + x[2])).join('') : '';
+            const tuneHtml = `${freeUp}
     <div class="card gsec"><div class="gsec-t"><span>⚡ ${P2('السرعة والتيربو والأداء', 'Speed, Turbo & Power')}</span><small style="color:#34d399">+${spLv * 18} ⚡</small></div>
       <div class="grid">
         <button data-a="tune_spd" class="gchip" ${spLv >= 5 || coins < spC ? 'disabled' : ''} style="border-color:${spLv < 5 && coins >= spC ? '#ffd23f' : ''}"><span>🚀 ${P2('تيربو سرعة', 'Turbo Speed')} ${spLv}/5</span><small style="color:${spLv >= 5 ? '#34d399' : '#ffd23f'}">${spLv >= 5 ? 'MAX' : money(spC)}</small></button>
@@ -5621,7 +5847,7 @@ function arenaWorld(A){
     </div>`;
             h = `<h2>${t('garage')}</h2>${wallet}<div class="sp" style="min-height:80px"></div>
     <div class="card" style="text-align:center;padding:6px 10px">${STYLE_META[carStyle].icon} ${STYLE_META[carStyle][lang] || STYLE_META[carStyle].en} • ${carTier(tier)} +${tier * 25}%</div>
-    ${stats}${tabs}${garageTab === 'tune' ? tuneHtml : carsHtml}${back}
+    ${stats}${tabs}${garageTab === 'tune' ? tuneHtml : garageTab === 'vip' ? vipHtml : carsHtml}${back}
     <div class="gar-hint">↔ ${P2('اسحب السيارة لتدويرها', 'Drag car to rotate 360°')}</div>`;
         }
         if (page === 'missions')
@@ -5649,7 +5875,7 @@ function arenaWorld(A){
     ${btn('cam', '📷 ' + t('cam') + ': ' + camName())}
     ${btn('langsPause', '🌐 ' + curLangMeta.flag + ' ' + curLangMeta.name)}
     ${btn('speedo', '🏎 ' + t('speedo') + (showSpeedo ? ' ✔' : ' ✖'))}
-    ${cup || gym ? '' : btn('play', '↻ ' + t('restart'))}
+    ${cup || gym || party ? '' : btn('play', '↻ ' + t('restart'))}
     
     ${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound'))}
     ${btn('menu', '🏠 ' + t('home'))}<div class="sp"></div>`;
@@ -5672,10 +5898,13 @@ function arenaWorld(A){
             const nextIdx = Math.min(maxCity, (theme + 1) % TH.length);
             const headTxt = qualified ? P2('🎉 تأهلت! المركز #{p}', '🎉 QUALIFIED! #{p}', { p: myPlace }) : (timeLeft <= 0 ? '🏆 ' + t('win') : `${L[lang].out} (#${myPlace})`);
             const podHtml = roundPodium.length && !cup ? `<div class="card" style="text-align:center;font-size:13px"><b style="color:#ffd23f">${P2('أفضل 3 اتأهلوا للمدينة اللي بعدها', 'TOP 3 QUALIFIED')}</b><div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">${roundPodium.map((c, i) => `<div style="display:flex;justify-content:space-between;padding:4px 8px;border-radius:8px;background:${c === me ? 'rgba(41,231,255,.22)' : 'rgba(255,255,255,.06)'}"><span>${med[i]} ${nm(c.name)}</span><span style="color:#ffd23f">★${c.kills}</span></div>`).join('')}</div></div>` : '';
-            const cupHead = cup ? (myPlace === 1 ? P2('🏆 كسبت البطولة! +{m}', '🏆 CUP WINNER! +{m}', { m: money(CUP_PRIZE) }) : P2('المركز #{p} من {n} • مفيش جايزة', '#{p} of {n} • no prize', { p: myPlace, n: CUP_CARS })) : null;
+            const cupHead = cup ? (myPlace === 1 ? P2('🏆 كسبت البطولة! +{m}', '🏆 CUP WINNER! +{m}', { m: money(CUP_PRIZE) }) : P2('المركز #{p} من {n} • مفيش جايزة', '#{p} of {n} • no prize', { p: myPlace, n: daily8 ? DAY_CARS : CUP_CARS })) : null;
             const extra = (qualified ? `<div style="text-align:center;font-size:40px;color:#ffd23f;letter-spacing:6px">${starStr(newStars)}</div>` : '') + (newPrize ? `<div class="card" style="text-align:center;color:#ffd23f">${P2('🏆 كسبت عربية جديدة! شوفها في الجراج', '🏆 New car unlocked! Check the garage')}</div>` : '') + (beastCity() && !bossBeaten ? `<div class="card" style="text-align:center">👹 ${P2('وقّعه عشان تعدي المدينة!', 'Knock out the beast to pass the city!')}</div>` : '');
-            h = `<div class="sp"></div><h1>${beastCity() && !bossBeaten && !me.out ? P2('الوحش لسه واقف!', 'The beast is still standing!') : cupHead || headTxt}</h1>${extra}${podHtml}<div class="card" style="text-align:center;font-size:17px">★ ${me.score} &nbsp; 💥 ${me.kills} &nbsp; 💵 +${money(run.coins)} &nbsp; ⏱ ${Math.floor(run.time)}s</div>${qualified ? btn('nextCity', P2('🔓 افتح المدينة {i}/100: {c}', '🔓 Next City {i}/100: {c}', { i: nextIdx + 1, c: cityName(nextIdx) }), 'big') : btn('play', L[lang].play, 'big')}<div class="row">${qualified ? btn('play', '↻ ' + P2('إعادة', 'Retry')) : ''}${btn('garage', '🚗 ' + t('garage'))}</div>${btn('menu', '🏠 ' + t('home'))}<div class="sp"></div>`;
+            const rewardAdBtn = ADS_ON && !cgRewardClaimed && run.coins > 0 && !cgAdBusy && Date.now() - cgLastRewarded >= CG_AD_COOLDOWN ? btn('ad_double_cash', P2('📺 ضاعف فلوس الجولة ×2 بإعلان اختياري', '📺 Double round cash ×2 • Watch ad')) : '';
+            h = `<div class="sp"></div><h1>${beastCity() && !bossBeaten && !me.out ? P2('الوحش لسه واقف!', 'The beast is still standing!') : cupHead || headTxt}</h1>${extra}${podHtml}<div class="card" style="text-align:center;font-size:17px">★ ${me.score} &nbsp; 💥 ${me.kills} &nbsp; 💵 +${money(run.coins)} &nbsp; ⏱ ${Math.floor(run.time)}s</div>${rewardAdBtn}${qualified ? btn('nextCity', P2('🔓 افتح المدينة {i}/100: {c}', '🔓 Next City {i}/100: {c}', { i: nextIdx + 1, c: cityName(nextIdx) }), 'big') : btn('play', L[lang].play, 'big')}<div class="row">${qualified ? btn('play', '↻ ' + P2('إعادة', 'Retry')) : ''}${btn('garage', '🚗 ' + t('garage'))}</div>${btn('menu', '🏠 ' + t('home'))}<div class="sp"></div>`;
         }
+        if (page === 'revive')
+            h = `<div class="sp"></div><h1>${P2('وقعت! تكمل؟', 'You fell! Continue?')}</h1>${btn('ad_revive', '🎬 ' + P2('فرصة تانية بإعلان', 'Second chance • Watch ad'), 'big')}${btn('no_revive', P2('لأ، اخرج', 'No thanks'))}<div class="sp"></div>`;
         if (page === 'pause' && party)
             h = `<div class="sp"></div>${btn('resume', '▶ ' + t('resume'), 'big')}${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound'))}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}<div class="sp"></div>`;
         ui.innerHTML = `<div class="${cls}">${h}</div>`;
@@ -5718,7 +5947,7 @@ function arenaWorld(A){
             const list = q('alive-list');
             if (list) {
                 const rk = rankedCars();
-                const html = rk.map((c, i) => `<div class="arow ${i < 3 ? 'r' + (i + 1) : ''} ${c.kills > 0 ? 'killer' : ''} ${c === me ? 'me' : ''} ${(mode === 1 ? c.dead : c.out) ? 'dead' : ''}"><span class="ark">${i + 1}</span><span class="adot" style="background:${c === me ? '#fff' : c.col};color:${c === me ? '#fff' : c.col}"></span><span class="aname">${nm(c.name)}</span>${c.kills > 0 ? `<span class="ak">🔥★${c.kills}</span>` : ''}</div>`).join('');
+                const html = rk.map((c, i) => `<div class="arow ${i < 3 ? 'r' + (i + 1) : ''} ${c.kills > 0 ? 'killer' : ''} ${c === me ? 'me' : ''} ${(mode === 1 ? c.dead : c.out) ? 'dead' : ''}"><span class="ark">${i + 1}</span><span class="adot" style="background:${c === me ? '#fff' : c.col};color:${c === me ? '#fff' : c.col}"></span>${party && party.rt ? (c.isBot ? '' : REAL_DOT) : party && !c.isBot ? `<span title="${P2('مشارك في السباق الحالي', 'Active in this race')}" style="font-size:10px;line-height:1;color:#39ff88">🟢</span>` : ''}<span class="aname">${nm(c.name)}</span>${c.kills > 0 ? `<span class="ak">🔥★${c.kills}</span>` : ''}</div>`).join('');
                 if (list._h !== html) {
                     const y = list.scrollTop;
                     list.innerHTML = html;
@@ -5750,6 +5979,33 @@ function arenaWorld(A){
             }
             return;
         }
+        if (cgAdBusy)
+            return;
+        if (a === 'ad_revive')
+            return cgRevive();
+        if (a === 'no_revive')
+            return cgNoRevive();
+        if (a === 'ad_boost')
+            return cgBoost();
+        if (a.startsWith('ad_own_'))
+            return cgAdUnlock(a.slice(7));
+        if (a.startsWith('ad_test_'))
+            return cgTestDrive(a.slice(8));
+        if (a === 'ad_up_spd' || a === 'ad_up_acc')
+            return cgFreeUpgrade(a.slice(6));
+        if (a === 'week_reward') {
+            if (!weekClaimed()) {
+                coins += league()[4];
+                try { localStorage.setItem('tdc_week', thisWeek()); } catch (e) { }
+                save();
+                tone(500, 1200, .5, 'triangle');
+            }
+            return render();
+        }
+        if (a === 'ad_box' || a === 'ad_daily')
+            return cgFreeCash(a.slice(3));
+        if (a === 'ad_double_cash')
+            return cgDoubleRoundCash();
         if (a === 'tutSkip')
             return tutEnd();
         if (a.startsWith('trophy')) {
@@ -5768,7 +6024,7 @@ function arenaWorld(A){
             }
             return render();
         }
-        if (a.startsWith('pt_'))
+        if (a.startsWith('pt_') && a !== 'pt_solo')
             return partyAct(a);
         if (party && a === 'pause') {
             held.l = held.r = 0;
@@ -5851,22 +6107,30 @@ function arenaWorld(A){
             saveX();
             return play();
         }
+        if (a === 'daily8')
+            return joinDaily();
         if (a === 'cup')
-            return joinCup();
+            return cgBreak(joinCup);
         if (a === 'gym') {
             gymResult = null;
             return go('gym');
         }
         if (/^gym[234]$/.test(a)) {
             if (gymWait()) { showToast(P2('الجيم يفتح بعد {t}', 'Gym opens in {t}', { t: clockText(gymWait() * 1000) })); return; }
-            gymNext = +a[3];
-            play();
-            msg = '🏋️ ' + P2('وقّع الـ{n} قبل ما الوقت يخلص!', 'Knock out all {n} before time runs out!', { n: gym });
-            msgT = 3;
-            return;
+            const lvlG = +a[3];
+            return cgBreak(() => {
+                gymNext = lvlG;
+                play();
+                msg = '🏋️ ' + P2('وقّع الـ{n} قبل ما الوقت يخلص!', 'Knock out all {n} before time runs out!', { n: gym });
+                msgT = 3;
+            });
         }
         if (a === 'play')
+            return page === 'pause' && !party ? play() : playOnline();
+        if (a === 'pt_solo') {
+            leaveRoom();
             return play();
+        }
         if (a === 'pause') {
             state = 'pause';
             held.l = held.r = 0;
@@ -5882,10 +6146,15 @@ function arenaWorld(A){
             return go('lobby');
         }
         if (a === 'menu') {
+            if (party && party.rt)
+                leaveRoom();
             tut = 0;
+            const fromGarage = page === 'garage';
             start();
             state = 'menu';
-            return go('menu');
+            go('menu');
+            if (fromGarage) cgBreak();
+            return;
         }
         if (a === 'garage' && state !== 'menu') {
             start();
@@ -5893,16 +6162,22 @@ function arenaWorld(A){
         }
         if (['garage', 'missions', 'settings', 'help'].includes(a))
             return go(a);
-        if (a.startsWith('mode'))
-            mode = n;
+        if (a.startsWith('mode')) {
+            if (mode !== n) { mode = n; cgBreak(render); }
+        }
         if (a === 'arena') {
             arena = arena >= TH.length - 1 ? -1 : arena + 1;
             theme = themeNow();
         }
         if (a.startsWith('gtab_')) {
-            garageTab = a.slice(5) === 'tune' ? 'tune' : 'cars';
+            const tab = a.slice(5);
+            garageTab = tab === 'tune' || tab === 'vip' ? tab : 'cars';
             return render();
         }
+        if (a.startsWith('vip_use_'))
+            return vipUse(a.slice(8));
+        if (a.startsWith('vip_buy_'))
+            return cgBuyIAP(a.slice(8));
         if (a === 'tune_spd' || a === 'tune_acc') {
             const k = a.slice(5), lv = carMod[k] | 0, pr = tuneCost(k);
             if (lv >= 5)
@@ -5950,6 +6225,10 @@ function arenaWorld(A){
             if (STYLES.includes(s)) {
                 if (!isCarOwned(s)) {
                     const pr = CAR_PRICE[s] || 0;
+                    if (coins < pr && PRO[s] && ADS_ON && cgReady && !party) {
+                        adPick = s;
+                        return render();
+                    }
                     if (coins < pr) {
                         tone(220, 160, .14, 'triangle', .06);
                         return showToast(P2('تحتاج {m} لشراء {c}', 'Need {m} to buy {c}', { m: money(pr), c: STYLE_META[s][lang] || STYLE_META[s].en }));
@@ -6146,6 +6425,7 @@ function arenaWorld(A){
                     state = 'menu';
                     scheduleRoomReturn();
                     go('pres');
+                    cgMaybeMidgameAd();
                 }
                 else if (page === 'hud')
                     hud();
@@ -6198,6 +6478,282 @@ function arenaWorld(A){
     const CG_SRC = 'https://sdk.crazygames.com/crazygames-sdk-v3.js';
     let pName = '', joinCode = '', pErr = '', pBusy = false, netSn = 0, netIn = 0;
     let peerLoadP = null, cgSDK = null, cgReady = false, cgInitP = null, connTimer = null, connLeft = 0;
+    // CrazyGames video ads: keep requests optional, spaced out, and outside active gameplay.
+    let cgMidgameRounds = 0, cgLastMidgame = 0, cgLastRewarded = 0, cgAdBusy = false, cgRewardClaimed = false;
+    const ADS_ON = false; // set true after CrazyGames Full Launch (ads are disabled during Basic Launch)
+    const CG_AD_COOLDOWN = 180000;
+    // CrazyGames IAP is invite-only. Fill these item IDs only after the game's Xsolla catalog is created.
+    const CG_IAP_ITEMS = {
+        phantom: '', titan: '', golden: '', cyber: '', noAds: '', ultimate: ''
+    };
+    // Original VIP showcase concepts. These SVG previews are self-contained; no external art files are required.
+    const vipCarArt = (id) => {
+        const art = {
+            phantom: { body: 'M18 70 L29 48 Q34 42 56 40 L82 21 Q92 15 111 18 L139 43 L177 48 L192 61 L188 72 L18 72 Z', roof: 'M77 41 L91 25 Q97 20 110 22 L132 43 Z', color: '#171923', glow: '#35d9ff', accent: '#f4c95d', wheels: [52, 74, 155, 74], extra: '<path d="M29 48 L18 39 M165 45 L188 40 M82 70 L106 70" stroke="#f4c95d" stroke-width="3" fill="none"/>' },
+            titan: { body: 'M14 47 L36 39 L53 25 L135 25 L151 39 L185 42 L197 59 L193 72 L14 72 Z', roof: 'M57 28 L68 17 L123 17 L137 28 Z', color: '#343b47', glow: '#ff3d55', accent: '#aeb9c8', wheels: [42, 74, 91, 74, 158, 74, 184, 74], extra: '<path d="M17 51 L5 51 L5 63 L23 63 M34 44 L24 34 L16 34 M160 42 L180 31 L190 31" stroke="#aeb9c8" stroke-width="5" fill="none"/>' },
+            golden: { body: 'M18 68 L32 48 Q41 38 68 38 L91 23 Q103 15 121 21 L149 43 L180 47 L194 61 L190 72 L18 72 Z', roof: 'M83 39 L98 24 Q107 19 119 24 L139 42 Z', color: '#d6a928', glow: '#ffe88a', accent: '#fff0ad', wheels: [51, 74, 158, 74], extra: '<path d="M101 20 L108 8 L115 20 M106 12 L96 12 M110 12 L120 12 M32 49 L51 49 M150 46 L179 49" stroke="#fff0ad" stroke-width="3" fill="none"/>' },
+            cyber: { body: 'M14 68 L28 48 L63 44 L87 18 L129 18 L153 44 L188 48 L199 64 L194 72 L14 72 Z', roof: 'M88 40 L98 22 L122 22 L145 41 Z', color: '#263747', glow: '#00f5ff', accent: '#ff3ce6', wheels: [48, 74, 164, 74], extra: '<path d="M87 18 L87 8 L128 8 L128 18 M30 51 L13 40 M153 44 L180 33 M91 45 L130 45" stroke="#00f5ff" stroke-width="3" fill="none"/>' }
+        }[id];
+        if (!art) return `<div style="font-size:42px">${id === 'ultimate' ? '💎' : '🚫'}</div>`;
+        const wheels = art.wheels.reduce((a, x, i, arr) => i % 2 === 0 ? a + `<circle cx="${x}" cy="${arr[i+1]}" r="12" fill="#080d18" stroke="${art.accent}" stroke-width="3"/><circle cx="${x}" cy="${arr[i+1]}" r="5" fill="#aab6c8"/>` : a, '');
+        return `<svg viewBox="0 0 210 92" role="img" aria-label="${id} VIP car concept" style="width:100%;height:94px;filter:drop-shadow(0 0 8px ${art.glow}55)"><defs><linearGradient id="vip-${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${art.accent}"/><stop offset=".42" stop-color="${art.color}"/><stop offset="1" stop-color="#080d18"/></linearGradient></defs><ellipse cx="105" cy="81" rx="91" ry="6" fill="${art.glow}" opacity=".2"/><path d="${art.body}" fill="url(#vip-${id})" stroke="${art.accent}" stroke-width="2"/><path d="${art.roof}" fill="#a9eaff" fill-opacity=".52" stroke="${art.glow}" stroke-width="1.5"/>${art.extra}<path d="M20 62 L40 61 M170 60 L192 59" stroke="${art.glow}" stroke-width="4" stroke-linecap="round"/>${wheels}</svg>`;
+    };
+    const CG_VIP_OFFERS = [
+        { id: 'phantom', name: 'Phantom GT', ar: 'فانتوم GT', price: '$2.99', icon: '🏎️', desc: 'أسود مطفي بخطوط ذهبية وجناح مزدوج • نيترو أقوى 15% ولهب أزرق عند الدريفت.', enDesc: 'Matte-black GT, gold accents, twin wing • 15% stronger nitro and blue drift flames.', style: 'hyper', power: 'Nitro +15%', arPower: 'نيترو +15%', tag: 'NIGHT RUNNER', arTag: 'وحش الليل' },
+        { id: 'titan', name: 'Titan Bull 6x6', ar: 'تايتن بول 6×6', price: '$4.99', icon: '🛻', desc: 'وحش دفع سداسي بدعامات مدرعة ونيون أحمر • صدمات أقوى ودرع بداية الجولة.', enDesc: 'Armored 6×6 bruiser with red underglow • heavy smash power and a full start shield.', style: 'gclass', power: '6×6 ARMOR', arPower: 'درع 6×6', tag: 'ARENA DOMINATOR', arTag: 'سيد الحلبة' },
+        { id: 'golden', name: 'Golden Sovereign', ar: 'جولدن سوفرين', price: '$7.99', icon: '👑', desc: 'طلاء ذهب ملكي وجنوط كروم وتاج فوق اسمك • +50% كاش مع دخان دريفت ذهبي.', enDesc: 'Royal gold finish, chrome rims and player crown • +50% cash and golden drift smoke.', style: 'gold', power: '+50% CASH', arPower: '+50% فلوس', tag: 'THE ROYAL FLEX', arTag: 'فخامة الملوك' },
+        { id: 'cyber', name: 'Cyber Hyperion X', ar: 'سايبر هايبريون X', price: '$9.99', icon: '⚡', desc: 'هيكل مستقبلي بإضاءة RGB وأبواب مجنحة • أعلى سرعة وتحكم وشحن Shockwave أسرع 25%.', enDesc: 'RGB future body and wing doors • top speed and handling with 25% faster Shockwave.', style: 'cyber', power: 'SHOCKWAVE +25%', arPower: 'شحن الصدمة +25%', tag: 'FUTURE CLASS', arTag: 'من المستقبل' },
+        { id: 'noAds', name: 'No Forced Ads', ar: 'إزالة الإعلانات الإجبارية', price: '$1.99', icon: '🚫', desc: 'إزالة الفواصل الإعلانية التلقائية مع الاحتفاظ بإعلانات المكافآت الاختيارية.', enDesc: 'Remove automatic interstitial ads while keeping optional rewarded ads.' },
+        { id: 'ultimate', name: 'Ultimate VIP Bundle', ar: 'الباقة الملكية الكاملة', price: '$14.99', icon: '💎', desc: 'العربيات الأربع + إزالة الإعلانات الإجبارية + 25,000 كاش داخل اللعبة.', enDesc: 'All four VIP cars + no forced ads + 25,000 in-game cash.' }
+    ];
+    let cgPurchaseBusy = false;
+    // ===== VIP ownership: ONLY from the verified Xsolla store inventory =====
+    const XSOLLA_PROJECT_ID = ''; // CrazyGames gives you this number when they invite you to in-game purchases
+    let vipOwned = [], vipCar = '';
+    try { vipCar = localStorage.getItem('tdc_vipcar') || ''; } catch (e) { }
+    const hasVip = id => vipOwned.includes(id) || (id !== 'noAds' && vipOwned.includes('ultimate'));
+    const noForcedAds = () => hasVip('noAds') || vipOwned.includes('ultimate');
+    const vipOn = id => vipCar === id && hasVip(id) && !party && !daily8 && carStyle === CG_VIP_OFFERS.find(o => o.id === id).style;
+    async function cgLoadInventory() {
+        if (!XSOLLA_PROJECT_ID || !cgReady || !cgSDK || !cgSDK.user || !cgSDK.user.getXsollaUserToken) return;
+        try {
+            const token = await cgSDK.user.getXsollaUserToken();
+            const res = await fetch('https://store.xsolla.com/api/v2/project/' + XSOLLA_PROJECT_ID + '/user/inventory/items', { headers: { Authorization: 'Bearer ' + token } });
+            if (!res.ok) return;
+            const skus = ((await res.json()).items || []).map(x => x.sku);
+            vipOwned = Object.keys(CG_IAP_ITEMS).filter(k => CG_IAP_ITEMS[k] && skus.includes(CG_IAP_ITEMS[k]));
+            if (vipOwned.includes('ultimate') && !localStorage.getItem('tdc_vip_cash')) {
+                localStorage.setItem('tdc_vip_cash', '1');
+                coins += 25000;
+                save();
+                saveX();
+            }
+            if (page === 'garage') render();
+        } catch (e) { }
+    }
+    function vipUse(id) {
+        const o = CG_VIP_OFFERS.find(x => x.id === id);
+        if (!o || !o.style || !hasVip(id)) return;
+        vipCar = id;
+        carStyle = o.style;
+        trophy = -1;
+        try { localStorage.setItem('tdc_vipcar', id); } catch (e) { }
+        if (me) { me.style = carStyle; me.col = myCol(); applyMyMod(me); }
+        saveProg();
+        saveX();
+        render();
+    }
+    async function cgBuyIAP(id) {
+        const sku = CG_IAP_ITEMS[id];
+        if (cgPurchaseBusy) return;
+        if (!cgReady || !cgSDK || !cgSDK.store || cgSDK.store.isAvailable !== true || typeof cgSDK.store.buyItem !== 'function') {
+            showToast(P2('المتجر المدفوع غير مفعّل لحساب اللعبة حاليًا', 'In-game purchases are not enabled for this game yet'));
+            return;
+        }
+        if (!sku) {
+            showToast(P2('العرض جاهز، لكن لازم يتضاف Product ID من لوحة Xsolla بعد موافقة CrazyGames', 'Offer is prepared; its Xsolla Product ID must be configured after CrazyGames approval'));
+            return;
+        }
+        cgPurchaseBusy = true;
+        try {
+            await cgSDK.store.buyItem(sku);
+            // Do not grant paid goods from a client-only success response. Ownership must be confirmed
+            // against the Xsolla inventory/webhook before any paid content is unlocked.
+            showToast(P2('تم الدفع، بنتأكد من الملكية…', 'Payment done. Verifying ownership…'));
+            await cgLoadInventory();
+        } catch (e) {
+            const msg = e && (e.message || e.code) ? (e.message || e.code) : '';
+            showToast(P2('لم تكتمل عملية الشراء أو تم إلغاؤها. ' + msg, 'Purchase was not completed or was cancelled. ' + msg));
+        } finally {
+            cgPurchaseBusy = false;
+            if (page === 'garage') render();
+        }
+    }
+    function cgRequestVideoAd(type, onReward) {
+        if (!ADS_ON)
+            return false;
+        if (!cgReady || !cgSDK || !cgSDK.ad || typeof cgSDK.ad.requestAd !== 'function' || cgAdBusy) {
+            showToast(P2('الإعلان غير متاح حاليًا، جرّب لاحقًا', 'Ad unavailable right now. Try again later.'));
+            return false;
+        }
+        cgAdBusy = true;
+        const wasMuted = muted;
+        const restore = () => { muted = wasMuted; syncMuteGain(); cgAdBusy = false; };
+        try {
+            cgSDK.ad.requestAd(type, {
+                adStarted: () => { muted = true; syncMuteGain(); cgCall(g => g.gameplayStop && g.gameplayStop()); },
+                adError: () => { restore(); if (page === 'hud') cgCall(g => g.gameplayStart && g.gameplayStart()); if (type === 'midgame') { if (onReward) onReward(); } else showToast(P2('مفيش إعلان متاح دلوقتي', 'No ad available right now')); },
+                adFinished: () => {
+                    restore();
+                    if (typeof onReward === 'function') onReward();
+                    if (page === 'hud') cgCall(g => g.gameplayStart && g.gameplayStart());
+                }
+            });
+            return true;
+        } catch (_) { restore(); return false; }
+    }
+    function cgMaybeMidgameAd() {
+        if ((party && !(party.rt && party.players.length < 2)) || gym || cup || !cgReady || noForcedAds() || Date.now() - cgLastMidgame < CG_AD_COOLDOWN) return;
+        cgMidgameRounds++;
+        if (cgMidgameRounds < 2) return;
+        cgMidgameRounds = 0;
+        cgLastMidgame = Date.now();
+        cgRequestVideoAd('midgame');
+    }
+    // midgame break when leaving the garage or switching mode; always continues, with or without an ad
+    function cgBreak(then) {
+        if (ADS_ON && !noForcedAds() && cgReady && !party && !cgAdBusy && Date.now() - cgLastMidgame >= CG_AD_COOLDOWN && cgRequestVideoAd('midgame', then)) {
+            cgLastMidgame = Date.now();
+            return;
+        }
+        if (then) then();
+    }
+    // rewarded: shield + faster nitro for the next solo round
+    let boostNext = false, boosted = false, revived = false;
+    function cgBoost() {
+        if (boostNext || party) return;
+        if (Date.now() - cgLastRewarded < CG_AD_COOLDOWN)
+            return showToast(P2('استنى شوية قبل إعلان المكافأة التالي', 'Please wait before the next rewarded ad'));
+        cgRequestVideoAd('rewarded', () => { cgLastRewarded = Date.now(); boostNext = true; showToast(P2('🛡️ الدرع جاهز للجولة الجاية', '🛡️ Shield ready for next round')); render(); });
+    }
+    // rewarded: one second chance per Pro Cup round
+    function cgRevive() {
+        cgRequestVideoAd('rewarded', () => {
+            cgLastRewarded = Date.now();
+            me.dead = .1;
+            me.hitT = 0;
+            me.hitBy = null;
+            state = 'play';
+            go('hud');
+            setTimeout(() => { if (me && !me.out) me.shield = 4; }, 300);
+        });
+    }
+    function cgNoRevive() {
+        me.out = true;
+        me.elimAt = ++elimSeq;
+        me.deathT = run.time;
+        state = 'play';
+        go('hud');
+        if (cars.filter(o => !o.boss && !o.out).length <= 1) finish();
+    }
+    function cgFreeCash(kind) {
+        if (kind === 'daily' && daily === today())
+            return;
+        if (Date.now() - cgLastRewarded < CG_AD_COOLDOWN)
+            return showToast(P2('استنى شوية قبل إعلان المكافأة التالي', 'Please wait before the next rewarded ad'));
+        cgRequestVideoAd('rewarded', () => {
+            if (kind === 'daily') {
+                if (daily === today())
+                    return;
+                daily = today();
+                coins += 300;
+            }
+            else
+                coins += 500;
+            cgLastRewarded = Date.now();
+            save();
+            saveX();
+            render();
+        });
+    }
+    // rewarded: one solo round in a car you don't own yet
+    let testDrive = null, testStarting = false;
+    const TEST_CARS = ['gold', 'royal', 'bugatti'];
+    function endTestDrive() {
+        if (!testDrive)
+            return;
+        carStyle = testDrive.car;
+        trophy = testDrive.trophy;
+        testDrive = null;
+        if (me) { // the car on screen goes back too
+            me.style = carStyle;
+            me.col = myCol();
+            applyMyMod(me);
+        }
+    }
+    function cgTestDrive(st) {
+        if (party || !(TEST_CARS.includes(st) || PRO[st]) || isCarOwned(st))
+            return;
+        if (Date.now() - cgLastRewarded < CG_AD_COOLDOWN)
+            return showToast(P2('استنى شوية قبل إعلان المكافأة التالي', 'Please wait before the next rewarded ad'));
+        cgRequestVideoAd('rewarded', () => {
+            cgLastRewarded = Date.now();
+            testDrive = { car: carStyle, trophy };
+            carStyle = st;
+            trophy = -1;
+            testStarting = true;
+            play();
+            testStarting = false;
+        });
+    }
+    // rewarded: watch 2 ads to own a pro car forever
+    let adPick = '', adBuy = {};
+    try { adBuy = JSON.parse(localStorage.getItem('tdc_adbuy') || '{}'); } catch (e) { }
+    function cgAdUnlock(st) {
+        if (party || !PRO[st] || isCarOwned(st)) return;
+        cgRequestVideoAd('rewarded', () => {
+            adBuy[st] = (adBuy[st] | 0) + 1;
+            if (adBuy[st] >= 2) {
+                ownedCars.push(st);
+                adPick = '';
+                carStyle = st;
+                trophy = -1;
+                if (me) { me.style = st; me.col = myCol(); applyMyMod(me); }
+                saveProg();
+                sfxChime([523.25, 659.25, 783.99, 1046.5], 48, .28, .1);
+                showToast(P2('🎉 العربية بقت بتاعتك!', '🎉 The car is yours!'));
+            }
+            try { localStorage.setItem('tdc_adbuy', JSON.stringify(adBuy)); } catch (e) { }
+            save();
+            saveX();
+            render();
+        });
+    }
+    // rewarded: one free level of speed or acceleration
+    function cgFreeUpgrade(k) {
+        if ((carMod[k] | 0) >= 5)
+            return;
+        if (Date.now() - cgLastRewarded < CG_AD_COOLDOWN)
+            return showToast(P2('استنى شوية قبل إعلان المكافأة التالي', 'Please wait before the next rewarded ad'));
+        cgRequestVideoAd('rewarded', () => {
+            cgLastRewarded = Date.now();
+            carMod[k] = Math.min(5, (carMod[k] | 0) + 1);
+            save();
+            saveX();
+            applyMyMod(me);
+            showToast(P2('🎉 اتطورت ببلاش!', '🎉 Free upgrade done!'));
+            render();
+        });
+    }
+    // leagues by best score: [min, icon, arabic, english, weekly prize]
+    const LEAGUES = [[0, '🥉', 'دوري برونزي', 'Bronze league', 200], [500, '🥈', 'دوري فضي', 'Silver league', 500], [1500, '🥇', 'دوري ذهبي', 'Gold league', 1000], [3000, '👑', 'دوري أسطوري', 'Legend league', 2000]];
+    function league() {
+        let i = LEAGUES.length - 1;
+        while (i > 0 && best < LEAGUES[i][0]) i--;
+        const next = LEAGUES[i + 1];
+        return [...LEAGUES[i], next ? '🏆 ' + best + '/' + next[0] : ''];
+    }
+    const thisWeek = () => String(Math.floor((Date.now() / 864e5 + 3) / 7));
+    function weekClaimed() { try { return localStorage.getItem('tdc_week') === thisWeek(); } catch (e) { return true; } }
+    function cgDoubleRoundCash() {
+        if (cgRewardClaimed || !run || !run.coins) return;
+        if (Date.now() - cgLastRewarded < CG_AD_COOLDOWN) {
+            showToast(P2('استنى شوية قبل إعلان المكافأة التالي', 'Please wait before the next rewarded ad'));
+            return;
+        }
+        const reward = Math.max(0, run.coins | 0);
+        const started = cgRequestVideoAd('rewarded', () => {
+            if (cgRewardClaimed) return;
+            cgRewardClaimed = true;
+            cgLastRewarded = Date.now();
+            coins += reward;
+            run.coins += reward;
+            save(); saveX();
+            showToast(P2('🎉 اتضاعفت مكافأتك!', '🎉 Your reward was doubled!'));
+            render();
+        });
+        if (started) { cgLastRewarded = Date.now(); render(); }
+    }
     try {
         pName = localStorage.getItem('tdc_name') || '';
     }
@@ -6298,6 +6854,31 @@ function arenaWorld(A){
         }, 1000);
     }
     const PEER_CFG = { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:stun2.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }] }, debug: 0 };
+    // Cloudflare public matchmaking. Set this to the deployed Worker URL after deployment.
+    const MATCHMAKER_URL = 'https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev';
+    const mmEnabled = () => /^https:\/\/(?!YOUR-WORKER-NAME)[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/i.test(MATCHMAKER_URL);
+    async function mmRequest(path, body) {
+        if (!mmEnabled()) return null;
+        try {
+            const r = await fetch(MATCHMAKER_URL + path, { method: body ? 'POST' : 'GET', headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+            if (!r.ok) return null;
+            return await r.json();
+        } catch (_) { return null; }
+    }
+    function mmPublish(busy) {
+        if (!party || !party.host || !party.public) return;
+        mmRequest('/register', { code: party.code, players: party.players.length, busy: !!busy }).catch(() => {});
+    }
+    function mmStop() {
+        const p = party;
+        if (!p || !p.host || !p.public) return;
+        if (p.mmTimer) clearInterval(p.mmTimer);
+        mmRequest('/remove', { code: p.code }).catch(() => {});
+    }
+    async function mmFindRooms() {
+        const data = await mmRequest('/match');
+        return data && Array.isArray(data.rooms) ? data.rooms.map(x => cleanRoomCode(x.code)).filter(x => x.length === 6) : [];
+    }
     let retTimer = null, retLeft = 0;
     function clearRoomReturn() { if (retTimer) {
         clearInterval(retTimer);
@@ -6308,6 +6889,7 @@ function arenaWorld(A){
         if (!party)
             return go('menu');
         party.inRound = false;
+        if (party.host && party.public) mmPublish(false);
         over = true;
         state = 'menu';
         go('lobby');
@@ -6334,9 +6916,15 @@ function arenaWorld(A){
         stopConnCountdown();
         clearRoomReturn();
         const p = party;
+        if (p && p.host && p.public) {
+            if (p.mmTimer) clearInterval(p.mmTimer);
+            mmRequest('/remove', { code: p.code }).catch(() => {});
+        }
         if (p && p.camBack !== undefined) camMode = p.camBack;
         party = null;
         pBusy = false;
+        if (p && p.rt)
+            p.rt.close();
         pErr = err || '';
         roomTheme = null;
         if (p) {
@@ -6363,7 +6951,9 @@ function arenaWorld(A){
             c.send(m);
     }
     catch (e) { } };
-    const cast = m => { if (party && party.host)
+    const cast = m => { if (party && party.host && party.rt)
+        return party.rt.down(null, m);
+    if (party && party.host)
         for (const c of party.conns.values())
             sendTo(c, m); };
     function lobbyChanged() { cast({ t: 'lobby', players: roster(), busy: party.inRound, teams: !!party.teams, duel: !!party.duel, pair: party.duel ? duelPair() : null }); if (page === 'lobby' || page === 'pres')
@@ -6372,6 +6962,7 @@ function arenaWorld(A){
     async function openRoom(asHost) {
         if (pBusy)
             return;
+        searchT0 = 0;
         let saved = '';
         try { saved = localStorage.getItem(asHost ? 'tdc_room' : 'tdc_join') || ''; } catch (e) { }
         if (!asHost && !joinCode) joinCode = saved;
@@ -6584,6 +7175,12 @@ function arenaWorld(A){
             return;
         party.public = true;
         party.count = PUB_WAIT;
+        mmPublish(false);
+        if (party.mmTimer) clearInterval(party.mmTimer);
+        party.mmTimer = setInterval(() => {
+            if (!party || !party.host || !party.public) return;
+            mmPublish(!!party.inRound);
+        }, 45000);
         openBeacon(1);
         cast({ t: 'cd', n: party.count });
         render();
@@ -6611,7 +7208,8 @@ function arenaWorld(A){
             peer.on('open', () => {
                 if (me_)
                     return;
-                const c = peer.connect(PRE + 'pub-' + slot, { serialization: 'json' });
+                const target = typeof slot === 'string' ? PRE + cleanRoomCode(slot) : PRE + 'pub-' + slot;
+                const c = peer.connect(target, { serialization: 'json' });
                 c.on('open', () => c.send({ t: 'hi', name: pName, style: carStyle }));
                 c.on('data', m => {
                     if (me_) {
@@ -6665,6 +7263,12 @@ function arenaWorld(A){
             pErr = P2('مفيش اتصال بالنت', 'No connection');
             return render();
         }
+        // Try Cloudflare's shared public-room directory first. PeerJS still carries the live game data.
+        const publicCodes = await mmFindRooms();
+        for (const code of publicCodes.slice(0, 3)) {
+            if (page !== 'party') { stopConnCountdown(); pBusy = false; return; }
+            if (await tryJoin(code)) { stopConnCountdown(); pBusy = false; return; }
+        }
         for (let i = 1; i <= PUB_SLOTS; i++) {
             if (page !== 'party') {
                 stopConnCountdown();
@@ -6688,14 +7292,379 @@ function arenaWorld(A){
             goPublic();
         } }, 200);
     }
-    const countText = () => party && party.public ? P2('🌍 عامة • الدور هيبدأ بعد {n} ثواني', '🌍 Public • starting in {n}s', { n: Math.max(0, party.count | 0) }) : '';
-    const showCount = () => { const e = document.getElementById('pt-count'); if (e)
-        e.textContent = countText(); };
-    setInterval(() => {
-        if (!party || !party.host || !party.public || party.inRound || (page !== 'lobby' && page !== 'pres'))
+    // =====================================================================
+    // Turbo Drift Online — Supabase Realtime (rooms of 12 real players, no bots)
+    // The oldest player in a room is its "host": he runs the unchanged game
+    // physics and broadcasts snapshots; the others send their steering/skills.
+    // =====================================================================
+    const SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    const RT_MAX = 12, RT_ROOMS = 50;
+    let RT_WAIT = 3; // picked again for every search: 2 to 4 seconds
+    // Supabase Free allows 100 realtime messages/second for the whole project.
+    // After upgrading the plan, raise this (e.g. 2400) and every room runs at 20Hz.
+    const RT_MSG_BUDGET = 90;
+    class TurboRealtimeMultiplayer {
+        constructor() {
+            this.SUPABASE_URL = 'https://zfwicsbfsedmyequgyqg.supabase.co';
+            this.SUPABASE_KEY = 'sb_publishable_dR5b455zxqJO-G3qcPQnfw_PSjoj-mn';
+            this.client = null;
+            this.playerId = 'p_' + Math.random().toString(36).slice(2, 11);
+            this.reset();
+        }
+        reset() {
+            this.channel = null; this.party = null; this.room = ''; this.ord = 0; this.hostId = '';
+            this.inbox = []; this.ins = new Map(); this.myIn = null;
+            this.sent = null; this.sentAt = 0; this.inCount = 0; this.inRate = 0; this.rateAt = 0; this.yieldAt = 0;
+        }
+        async load() {
+            if (!window.supabase)
+                await loadScript(SB_SRC, 6000).catch(() => loadScript('https://unpkg.com/@supabase/supabase-js@2', 6000));
+            if (!this.client)
+                this.client = window.supabase.createClient(this.SUPABASE_URL, this.SUPABASE_KEY, { auth: { persistSession: false }, realtime: { params: { eventsPerSecond: 50 } } });
+        }
+        // everyone present in the room, oldest first
+        members() {
+            const st = this.channel ? this.channel.presenceState() : {};
+            return Object.keys(st).map(id => {
+                const m = st[id].reduce((a, b) => (b.ord || 0) > (a.ord || 0) ? b : a);
+                return { id, name: clean(m.name), style: m.carModel, ord: m.ord || 0, isReal: true };
+            }).sort((a, b) => a.ord - b.ord || (a.id < b.id ? -1 : 1));
+        }
+        async joinMatchmaking(playerName, carModel) {
+            await this.load();
+            this.profile = { name: playerName, carModel };
+            for (let i = 1; i <= RT_ROOMS; i++) {
+                if (page !== 'party')
+                    return null; // the player backed out
+                if (await this.tryJoinRoom('turbo_room_' + i))
+                    return 'ROOM' + i;
+            }
+            throw new Error('no room');
+        }
+        async tryJoinRoom(room) {
+            this.reset();
+            const ch = this.client.channel(room, { config: { broadcast: { self: false }, presence: { key: this.playerId } } });
+            this.channel = ch;
+            this.room = room;
+            let synced = false, wake = null;
+            const wait = (test) => new Promise(res => {
+                const end = Date.now() + 3000;
+                const tick = () => { if (test() || Date.now() > end) { wake = null; return res(); } wake = tick; setTimeout(() => wake === tick && tick(), 150); };
+                tick();
+            });
+            ch.on('presence', { event: 'sync' }, () => {
+                synced = true;
+                if (wake) wake();
+                if (this.channel === ch && this.party) this.onMembers();
+            });
+            ch.on('broadcast', { event: 'm' }, ({ payload }) => this.channel === ch && this.receive(payload));
+            const track = () => ch.track({ id: this.playerId, name: this.profile.name, carModel: this.profile.carModel, isReal: true, ord: this.ord });
+            await new Promise((ok, no) => {
+                const tm = setTimeout(() => no(new Error('timeout')), 7000);
+                ch.subscribe(status => {
+                    if (status === 'SUBSCRIBED') {
+                        clearTimeout(tm);
+                        if (this.ord) track(); // automatic reconnect
+                        ok();
+                    }
+                });
+            }).catch(e => { this.close(); throw e; });
+            const leave = () => { this.close(); return false; };
+            await wait(() => synced);
+            const others = this.members().filter(m => m.id !== this.playerId);
+            if (others.length >= RT_MAX)
+                return leave();
+            this.ord = Math.max(Date.now(), ...others.map(m => m.ord + 1));
+            await track();
+            await wait(() => this.members().some(m => m.id === this.playerId));
+            const rank = this.members().findIndex(m => m.id === this.playerId);
+            if (rank < 0 || rank >= RT_MAX)
+                return leave(); // someone else took the last seat first
+            return true;
+        }
+        // called once the game has created its room object
+        attach(pt) {
+            this.party = pt;
+            this.myIn = this.client.channel(this.room + '-in-' + this.playerId, { config: { broadcast: { self: false } } });
+            this.myIn.subscribe();
+            this.onMembers();
+            const q = this.inbox;
+            this.inbox = [];
+            for (const p of q) this.receive(p);
+        }
+        // presence changed: join / leave / new host
+        onMembers() {
+            const pt = this.party, list = this.members();
+            if (!pt || party !== pt || !list.some(m => m.id === this.playerId))
+                return;
+            this.hostId = list[0].id;
+            const amHost = this.hostId === this.playerId;
+            if (amHost && !pt.host) this.promote();
+            else if (!amHost && pt.host) this.demote();
+            if (!pt.host)
+                return;
+            let changed = false;
+            for (const m of list)
+                if (!pt.players.some(p => p.id === m.id)) { this.spawnRemoteCar(m); this.replaceBot(m.id); changed = true; }
+            for (const p of pt.players.slice())
+                if (!list.some(m => m.id === p.id)) { this.removeRemoteCar(p.id); changed = true; }
+            for (const m of list) {
+                if (m.id === this.playerId) continue;
+                if (!pt.conns.has(m.id)) pt.conns.set(m.id, { open: true, send: msg => this.down(m.id, msg) });
+                if (!this.ins.has(m.id)) {
+                    const c = this.client.channel(this.room + '-in-' + m.id, { config: { broadcast: { self: false } } });
+                    c.on('broadcast', { event: 'm' }, ({ payload }) => this.updateRemoteCar(m.id, payload));
+                    c.subscribe();
+                    this.ins.set(m.id, c);
+                }
+            }
+            if (changed) lobbyChanged();
+            // a phone in the background freezes the game: pass the host role on
+            if (document.hidden) this.yieldHost();
+        }
+        promote() {
+            const pt = this.party, list = this.members();
+            pt.host = true;
+            pt.count = RT_WAIT;
+            if (pt.inRound) {
+                elimSeq = Math.max(pt.koN | 0, ...cars.map(c => c.elimAt | 0));
+                for (const c of cars) {
+                    c.bot = !!c.isBot;
+                    if (c.bot && c.skill === undefined) Object.assign(c, { skill: BOT_LV[1].skill, aggr: BOT_LV[1].aggr });
+                    c.remote = !c.isBot && c.pid !== this.playerId;
+                    c.net = null;
+                    c.input = 0;
+                    c.seen = Date.now();
+                    if (!c.cd) c.cd = [0, 0, 0];
+                }
+                for (const c of cars)
+                    if (!c.isBot && !list.some(m => m.id === c.pid)) dropCar(c);
+            }
+            pt.startMsg = pt.startMsg || { t: 'start', theme, look: pt.look, teams: false, duel: false, players: cars.map(c => ({ id: c.pid, name: c.name, col: c.col, style: c.style, bot: c.isBot ? 1 : 0, lv: c.lv | 0, pub: true })) };
+            pt.snap = null;
+        }
+        demote() {
+            const pt = this.party;
+            pt.host = false;
+            pt.conns.clear();
+            for (const c of this.ins.values()) this.client.removeChannel(c);
+            this.ins.clear();
+            for (const c of cars) { c.net = null; c.bot = false; c.remote = c.pid !== this.playerId; }
+            pt.snap = null;
+        }
+        yieldHost() {
+            if (!this.party || !this.party.host || Date.now() - this.yieldAt < 10000) return;
+            const others = this.members().filter(m => m.id !== this.playerId);
+            if (!others.length) return;
+            this.yieldAt = Date.now();
+            this.ord = Math.max(...others.map(m => m.ord)) + 1;
+            this.channel.track({ id: this.playerId, name: this.profile.name, carModel: this.profile.carModel, isReal: true, ord: this.ord });
+        }
+        // ---- the 4 engine hooks ----
+        spawnRemoteCar(data) { // a real player entered: give him a seat (his car appears at the next round)
+            const me_ = data.id === this.playerId;
+            this.party.players.push({ id: data.id, name: data.name, col: me_ ? COL[5] : freeCol(), style: STYLES.includes(data.style) ? data.style : 'hyper', wins: 0, pub: true, fid: '', isReal: true });
+        }
+        replaceBot(id) { // host side: the newcomer takes a bot's car right away
+            const pt = this.party, sm = pt.startMsg;
+            if (id === this.playerId || !pt.inRound || over || !sm) return;
+            const car = cars.find(c => c.isBot && !c.out) || cars.find(c => c.isBot);
+            const pl = pt.players.find(p => p.id === id);
+            if (!car || !pl) return;
+            const i = sm.players.findIndex(p => p.id === car.pid);
+            if (i < 0) return;
+            const old = car.pid;
+            sm.players[i] = { id, name: pl.name, col: car.col, style: pl.style, wins: 0, pub: true, team: car.team | 0 };
+            this.seat(car, sm.players[i]);
+            this.down(null, { t: 'swap', old, p: sm.players[i] });
+            this.down(id, Object.assign({}, sm, { late: true }));
+        }
+        seat(car, p) {
+            if (p.bot) return Object.assign(car, { pid: p.id, name: p.name, lv: p.lv, isBot: true, bot: false, remote: true });
+            Object.assign(car, { pid: p.id, name: p.name, style: p.style, bot: false, isBot: false, remote: p.id !== this.playerId, pub: true, input: 0, steer: 0, nem: null, seen: Date.now() });
+        }
+        updateRemoteCar(id, m) { // host side: apply what a remote player sent
+            const pt = this.party;
+            if (!pt || !pt.host || !m) return;
+            const pl = pt.players.find(p => p.id === id);
+            if (!pl) return;
+            const car = pt.inRound && cars.find(o => o.pid === id);
+            if (car) car.seen = Date.now();
+            if (m.t === 'car' && STYLES.includes(m.style)) { pl.style = m.style; return lobbyChanged(); }
+            if (!car) return;
+            if (m.t === 'in') { this.inCount++; car.input = Math.max(-1, Math.min(1, +m.s || 0)); }
+            if (m.t === 'k' && [0, 1, 2].includes(m.i)) castSkill(car, m.i);
+        }
+        removeRemoteCar(id) { // a player left: remove his car, his seat is free again
+            const pt = this.party;
+            pt.players = pt.players.filter(p => p.id !== id);
+            pt.conns.delete(id);
+            const c = this.ins.get(id);
+            if (c) { this.client.removeChannel(c); this.ins.delete(id); }
+            const car = pt.inRound && cars.find(o => o.pid === id);
+            if (!car) return;
+            const sm = pt.startMsg, i = sm ? sm.players.findIndex(p => p.id === id) : -1;
+            if (i < 0 || over) return dropCar(car);
+            const bot = botRoster(1)[0];
+            bot.id = 'bot' + Date.now().toString(36) + i;
+            Object.assign(bot, { col: car.col, team: car.team | 0, lv: 1 });
+            sm.players[i] = bot;
+            Object.assign(car, { pid: bot.id, name: bot.name, lv: 1, skill: BOT_LV[1].skill, aggr: BOT_LV[1].aggr, bot: true, isBot: true, remote: false, input: 0 });
+            this.down(null, { t: 'swap', old: id, p: bot });
+        }
+        onRoundRestart(msg) { // next 1:30 round, same players, back to the start grid
+            if (!msg.players.some(p => p.id === this.playerId)) return;
+            fromHost(msg);
+        }
+        // ---- transport ----
+        receive(p) {
+            if (!p || !p.m) return;
+            const pt = this.party;
+            if (!pt) { if (p.m.t === 'lobby' || (p.m.t === 'start' && p.to === this.playerId)) this.inbox.push(p); return; }
+            if (party !== pt || pt.host || p.f !== this.hostId || (p.to && p.to !== this.playerId)) return;
+            pt.seen = Date.now();
+            if (p.m.t === 'swap') {
+                const car = pt.inRound && cars.find(c => c.pid === p.m.old);
+                if (car) this.seat(car, Object.assign({}, p.m.p, { name: clean(p.m.p.name) }));
+                return;
+            }
+            if (p.m.t === 'start') {
+                if (p.m.late && pt.inRound) return;
+                return this.onRoundRestart(p.m);
+            }
+            fromHost(p.m);
+        }
+        down(to, msg) { // host -> everyone in the room
+            if (this.channel && this.members().length > 1)
+                this.channel.send({ type: 'broadcast', event: 'm', payload: { f: this.playerId, to, m: msg } });
+        }
+        up(msg) { // guest -> host (private channel, only the host listens)
+            if (!this.myIn) return;
+            if (msg.t === 'hb') return;
+            if (msg.t === 'in') { // send steering only when it changes (plus a keep-alive)
+                const v = Math.round((+msg.s || 0) * 10) / 10, age = performance.now() - this.sentAt;
+                const gap = this.party && this.party.players.length > 4 ? 250 : 100;
+                if (age < gap || (v === this.sent && age < 1500)) return;
+                this.sent = v;
+                this.sentAt = performance.now();
+                msg = { t: 'in', s: v };
+            }
+            this.myIn.send({ type: 'broadcast', event: 'm', payload: msg });
+        }
+        // seconds between two snapshots: 20Hz, slower only when the message budget requires it
+        interval() {
+            const now = performance.now();
+            if (now - this.rateAt > 2000) { this.inRate = this.inCount / ((now - this.rateAt) / 1000); this.inCount = 0; this.rateAt = now; }
+            const n = Math.max(2, this.party.players.length);
+            return 1 / Math.max(4, Math.min(20, (RT_MSG_BUDGET - 2 * this.inRate) / n));
+        }
+        close() {
+            if (this.client) {
+                for (const c of [this.channel, this.myIn, ...this.ins.values()])
+                    if (c) this.client.removeChannel(c);
+            }
+            this.reset();
+        }
+    }
+    const network = new TurboRealtimeMultiplayer();
+    document.addEventListener('visibilitychange', () => { if (document.hidden && party && party.rt) network.yieldHost(); });
+    async function playOnline() {
+        if (pBusy)
             return;
+        if (party)
+            leaveRoom();
+        audio();
+        enterLandscape();
+        pName = pName ? clean(pName) : 'Player' + (100 + Math.random() * 900 | 0);
+        try { localStorage.setItem('tdc_name', pName); }
+        catch (e) { }
+        state = 'menu';
+        pBusy = true;
+        pErr = '';
+        searchT0 = performance.now();
+        RT_WAIT = 2 + Math.floor(Math.random() * 3);
+        go('party');
+        const search = ++searchNo;
+        let code = null, late = false;
+        try {
+            const join = network.joinMatchmaking(pName, carStyle);
+            join.then(() => { if (late && !(party && party.rt === network)) network.close(); }, () => { });
+            code = await Promise.race([join, new Promise((_, no) => setTimeout(() => { late = true; no(new Error('timeout')); }, 4000))]);
+        }
+        catch (e) {
+            console.warn('online:', e);
+            if (search !== searchNo)
+                return;
+            network.close();
+            const here = pBusy && page === 'party' && !party;
+            pBusy = false;
+            if (here) {
+                showToast(P2('مفيش اتصال بالسيرفر — السباق ضد بوتات', 'Server unreachable — racing bots'));
+                enterRoom(botsOnly, '');
+                go('lobby');
+            }
+            return;
+        }
+        if (search !== searchNo)
+            return;
+        if (!code || !pBusy || party || page !== 'party') {
+            pBusy = false;
+            return network.close();
+        }
+        pBusy = false;
+        const first = network.members()[0].id === network.playerId;
+        const pt = enterRoom(network, code);
+        // the host builds the player list from presence, so it starts empty for him
+        if (first)
+            pt.players = [];
+        pt.host = false;
+        go('lobby');
+        network.attach(pt);
+        render();
+    }
+    let searchNo = 0, searchT0 = 0;
+    const waitLeft = () => Math.max(0, RT_WAIT - Math.floor((performance.now() - searchT0) / 1000));
+    // 12 seats: green styling for filled seats, grey = still empty; real player data is unchanged
+    function slotsHtml() {
+        const real = party ? party.players : [{ name: pName }], n = Math.max(real.length, readyNow());
+        return Array.from({ length: RT_MAX }, (_, i) => {
+            const p = real[i], col = i < n ? '#00ff00' : 'rgba(255,255,255,.18)';
+            return `<div style="border:2px solid ${col};border-radius:10px;padding:5px 2px;text-align:center;font-weight:900;font-size:13px;overflow:hidden;white-space:nowrap;color:${i < n ? '#fff' : '#667'}"><div style="font-size:18px;color:${col}">${i < n ? '🟢 ' : ''}${i + 1}</div>${p ? nm(p.name) : i < n ? NAMES[1 + (i - 1) % (NAMES.length - 1)] : '…'}</div>`;
+        }).join('');
+    }
+    const slotsBox = () => `<div id="pt-slots" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:100%">${slotsHtml()}</div>`;
+    setInterval(() => { if (pBusy && !party && page === 'party' && searchT0) showCount(); }, 200);
+    // same room without a server: 12 cars, the empty seats are bots
+    const botsOnly = { playerId: 'me', offline: true, down() { }, up() { }, close() { }, yieldHost() { }, interval: () => 1 };
+    function enterRoom(net, code) {
+        return party = { rt: net, host: !!net.offline, code, peer: null, conns: new Map(), players: [{ id: net.playerId, name: pName, col: COL[5], style: carStyle, wins: 0, pub: true, fid: '', isReal: true }], myId: net.playerId, inRound: false, results: null, seen: Date.now(), ready: true, public: true, count: searchT0 ? Math.max(1, waitLeft()) : RT_WAIT, host_: { open: true, send: m => net.up(m) }, recT: null, bRecT: null };
+    }
+    // green dot (#00FF00) next to the name of a real connected player
+    const REAL_DOT = '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#00FF00;margin-inline-end:4px;vertical-align:middle"></span>';
+    function realLabel(c, col) {
+        const p = project(c.x, rad(c) * 2.6, c.y);
+        if (!p) return;
+        const s = c.name;
+        text(s, p[0] + 6, p[1], 14, col);
+        const w = g.measureText(s).width;
+        g.fillStyle = '#00FF00';
+        g.beginPath();
+        g.arc(p[0] + 6 - w / 2 - 8, p[1] - 5, 4.5, 0, 6.2832);
+        g.fill();
+    }
+    const readyNow = () => { const real = party ? party.players.length : 1, done = party ? RT_WAIT - party.count : (performance.now() - searchT0) / 1000; return Math.min(RT_MAX, real + Math.floor((RT_MAX - real) * Math.max(0, Math.min(1, done / Math.max(1, RT_WAIT - 1))))); };
+    const readyCount = readyNow;
+    const searchText = () => P2('⏱ {n} ثانية • جاهزين {r}/12', '⏱ {n}s • Ready {r}/12', { n: waitLeft(), r: readyNow() });
+    const countText = () => party && party.rt ? P2('⏱ {n} ثانية • جاهزين {r}/12', '⏱ {n}s • Ready {r}/12', { n: Math.max(0, party.count | 0), r: readyCount() }) : party && party.public ? P2('🌍 عامة • الدور هيبدأ بعد {n} ثواني', '🌍 Public • starting in {n}s', { n: Math.max(0, party.count | 0) }) : '';
+    const showCount = () => { const e = document.getElementById('pt-count'); if (e)
+        e.textContent = party ? countText() : searchText(); const sl = document.getElementById('pt-slots'); if (sl) sl.innerHTML = slotsHtml(); };
+    setInterval(() => {
+        if (cgAdBusy || !party || !party.host || !party.public || party.inRound || (page !== 'lobby' && page !== 'pres'))
+            return;
+        if (party.rt && party.players.length >= RT_MAX)
+            party.count = 1; // 12 real players: go now
         if (--party.count <= 0) {
-            party.count = PUB_WAIT;
+            party.count = party.rt ? RT_WAIT : PUB_WAIT;
             return hostStart();
         }
         cast({ t: 'cd', n: party.count });
@@ -6808,6 +7777,7 @@ function arenaWorld(A){
     function hostStart() {
         if (!party || !party.host || party.inRound)
             return;
+        if (party.public) mmPublish(true);
         clearRoomReturn();
         enterLandscape();
         let players;
@@ -6819,7 +7789,7 @@ function arenaWorld(A){
             players = fighters.concat(line.slice(2).map(id => Object.assign(by(id), { spec: 1 })));
         }
         else // friends on one side: exactly one enemy for each friend
-            players = humans.concat(botRoster(coop ? humans.length : MAX_P - party.players.length));
+            players = humans.concat(botRoster(coop ? humans.length : (party.rt ? RT_MAX : MAX_P) - party.players.length));
         const m = { t: 'start', theme: 12, look: nextLook(), teams: !!party.teams && !party.duel, duel: !!party.duel, players };
         if (m.teams) { // bots even out the two sides
             const n = [0, 0];
@@ -6830,6 +7800,7 @@ function arenaWorld(A){
             const r = m.players.find(p => p.bot && !p.nem && (!m.teams || p.team !== (h.team | 0)));
             if (r) r.nem = h.id;
         }
+        party.startMsg = m;
         cast(m);
         setupRound(m);
     }
@@ -6890,7 +7861,7 @@ function arenaWorld(A){
             for (const r of list) r.win = winTeam;
         }
         if (party.public)
-            party.count = 15;
+            party.count = party.rt ? RT_WAIT : 15;
         for (const w of party.players)
             if (winTeam === null ? w.id === list[0].id : list.some(r => r.id === w.id && r.team === winTeam))
                 w.wins++;
@@ -6911,7 +7882,7 @@ function arenaWorld(A){
     }
     const K = ['x', 'y', 'vx', 'vy', 'a', 'steer', 'grow', 'kills', 'score', 'dead', 'fall', 'shield', 'dash', 'charge', 'out', 'elimAt', 'bump'];
     setInterval(() => {
-        if (!party)
+        if (!party || party.rt)
             return;
         if (party.host)
             cast({ t: 'hb' });
@@ -6929,13 +7900,13 @@ function arenaWorld(A){
                     dropCar(c);
                 }
             netSn += dt;
-            if (netSn < .05)
+            if (netSn < (party.rt ? party.rt.interval() : .05))
                 return;
             netSn = 0;
             cast({ t: 's', tl: timeLeft, rt: run.time, edge, sc: startCD, c: cars.map(c => ({ id: c.pid, v: K.map(k => +(+c[k] || 0).toFixed(2)), cd: c.cd && c !== me ? c.cd : cd })), p: picks, b: barrels, m: mines.map(q => [q.x, q.y]), ko: koAlert, kn: elimSeq });
         }
         else {
-            if (now - party.seen > 35000)
+            if (!party.rt && now - party.seen > 35000)
                 return failRoom(P2('الاتصال بصاحب الغرفة اتقطع', 'Lost connection to the host'));
             netIn += dt;
             if (netIn < .04 || !party.inRound)
@@ -7160,6 +8131,8 @@ function arenaWorld(A){
     function partyPage() {
         const inp = 'width:100%;padding:12px;border-radius:12px;border:1.5px solid rgba(255,215,100,.4);background:#0b1026;color:#fff;font:800 17px system-ui;text-align:center;user-select:text;-webkit-user-select:text;touch-action:auto';
         const err = pBusy ? `<div class="card" id="pt-conn" style="text-align:center;color:#ffd23f"><span id="pt-conn-txt">${connText()}</span></div>` : pErr ? `<div class="card" style="text-align:center;color:#fda4af">${pErr}</div>` : '';
+        if (page === 'party' && pBusy && !party && searchT0)
+            return `<div class="card" style="text-align:center;color:#ffd23f;font-weight:900;font-size:16px">🔎 ${P2('بندوّر على لاعبين…', 'Finding players…')}</div><div id="pt-count" style="text-align:center;color:#39ff88;font-weight:900;font-size:24px">${searchText()}</div>${slotsBox()}${btn('pt_leave', t('back'))}`;
         if (page === 'party' || !party)
             return `<h2>👥 ${P2('العب مع صحابك', 'Play with friends')}</h2>
     <input data-f="name" maxlength="12" placeholder="${P2('اسمك', 'Your name')}" value="${pName ? clean(pName) : ''}" style="${inp}">
@@ -7170,9 +8143,15 @@ function arenaWorld(A){
     <input data-f="code" maxlength="6" placeholder="${P2('كود صاحبك', 'Friend code')}" value="${(joinCode || (() => { try { return localStorage.getItem('tdc_join') || ''; } catch (e) { return ''; } })()).replace(/[^A-Za-z0-9]/g, '')}" style="${inp};text-transform:uppercase;letter-spacing:4px" dir="ltr">
     ${btn('pt_join', P2('🔑 ادخل بالكود', '🔑 Join'), '', pBusy)}${btn('pt_leave', t('back'))}`;
         const rows = a => a.map((x, i) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:8px;background:${x.id === party.myId ? 'rgba(41,231,255,.2)' : 'rgba(255,255,255,.05)'}">${x.h(i)}</div>`).join('');
-        const startBtn = party.host ? btn('pt_start', P2('▶ ابدأ الدور', '▶ Start round') , 'big') : `<div class="card" style="text-align:center">${party.busy ? P2('فيه دور شغال، هتدخل اللي بعده', 'Round in progress, you join the next one') : P2('مستني صاحب الغرفة يبدأ…', 'Waiting for the host to start…')}</div>`;
+        if (party.rt && !(page === 'pres' && party.results))
+            return `<h2>${party.rt.offline ? '🏁 ' + P2('سباق سريع', 'Quick race') : '🌍 ' + P2('أونلاين', 'Online') + ' · ' + party.code}</h2>
+    <div id="pt-count" style="text-align:center;color:#39ff88;font-weight:900;font-size:24px">${party.busy && !party.host ? P2('فيه دور شغال، هتدخل اللي بعده', 'Round in progress, you join the next one') : countText()}</div>
+    ${slotsBox()}
+    <div style="text-align:center;font-size:12px;opacity:.75">${P2('🟢 لاعب أونلاين · الباقي متسابقين كمبيوتر', '🟢 online player · others are computer racers')}</div>
+    ${inviteBtn()}${btn('pt_garage', P2('🚗 غيّر عربيتك (الغرفة هتفضل)', '🚗 Change your car'))}${btn('pt_solo', P2('▶ ابدأ لوحدك دلوقتي', '▶ Start solo now'))}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}`;
+        const startBtn = party.rt ? '' : party.host ? btn('pt_start', P2('▶ ابدأ الدور', '▶ Start round') , 'big') : `<div class="card" style="text-align:center">${party.busy ? P2('فيه دور شغال، هتدخل اللي بعده', 'Round in progress, you join the next one') : P2('مستني صاحب الغرفة يبدأ…', 'Waiting for the host to start…')}</div>`;
         if (page === 'pres' && party.results)
-            return `<h2>🏁 ${P2('النتيجة', 'Results')}</h2>${party.reward ? `<div class="card" style="text-align:center;font-weight:900;color:#39ff88">💰 ${P2('مكافأتك', 'Your reward')}: ${money(party.reward.share)}${party.reward.n > 1 ? `<br><small style="color:#ffd23f">${P2('فلوس الفريق {p} اتقسمت على {n}', 'Team pot {p} split between {n}', { p: money(party.reward.pot), n: party.reward.n })}</small>` : ''}</div>` : ''}<div class="card" style="text-align:center;padding:6px 10px"><div dir="ltr" style="font:900 20px system-ui;letter-spacing:4px;color:#ffd23f">${party.code}</div><small id="pt-ret">${P2('رجوع لنفس الغرفة بعد {n} ثانية', 'Returning to room in {n}s', { n: Math.max(0, retLeft || 6) })}</small></div><div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>${party.results[0] && party.results[0].win != null ? `<div class="card" style="text-align:center;font-weight:900;color:${TEAM_COL[party.results[0].win]}">🏆 ${P2('فاز الفريق {t}', '{t} team wins', { t: teamName(party.results[0].win) })}</div>` : ''}${friendBoard()}<div class="card">${rows(party.results.map(r => ({ id: r.id, h: i => `<span>${['🥇', '🥈', '🥉'][i] || i + 1} ${nm(r.name)}</span><span style="color:#ffd23f">⏱ ${r.time}s · 💥 ${r.kills} · 🏆 ${r.wins}</span>` })))}</div>${startBtn}${btn('pt_lobby', '↩ ' + P2('رجوع للغرفة', 'Return to room'))}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}`;
+            return `<h2>🏁 ${P2('النتيجة', 'Results')}</h2>${party.reward ? `<div class="card" style="text-align:center;font-weight:900;color:#39ff88">💰 ${P2('مكافأتك', 'Your reward')}: ${money(party.reward.share)}${party.reward.n > 1 ? `<br><small style="color:#ffd23f">${P2('فلوس الفريق {p} اتقسمت على {n}', 'Team pot {p} split between {n}', { p: money(party.reward.pot), n: party.reward.n })}</small>` : ''}</div>` : ''}<div class="card" style="text-align:center;padding:6px 10px"><div dir="ltr" style="font:900 20px system-ui;letter-spacing:4px;color:#ffd23f">${party.code}</div><small id="pt-ret">${P2('رجوع لنفس الغرفة بعد {n} ثانية', 'Returning to room in {n}s', { n: Math.max(0, retLeft || 6) })}</small></div><div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>${party.rt ? inviteBtn() : ''}${party.results[0] && party.results[0].win != null ? `<div class="card" style="text-align:center;font-weight:900;color:${TEAM_COL[party.results[0].win]}">🏆 ${P2('فاز الفريق {t}', '{t} team wins', { t: teamName(party.results[0].win) })}</div>` : ''}${friendBoard()}<div class="card">${rows(party.results.map(r => ({ id: r.id, h: i => `<span>${['🥇', '🥈', '🥉'][i] || i + 1} ${party.rt ? REAL_DOT : ''}${nm(r.name)}</span><span style="color:#ffd23f">⏱ ${r.time}s · 💥 ${r.kills} · 🏆 ${r.wins}</span>` })))}</div>${startBtn}${btn('pt_lobby', '↩ ' + P2('رجوع للغرفة', 'Return to room'))}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}`;
         return `<h2>👥 ${P2('الغرفة', 'Room')}</h2><div class="card" style="text-align:center"><div dir="ltr" style="font:900 30px system-ui;letter-spacing:6px;color:#ffd23f;user-select:text;-webkit-user-select:text">${party.code}</div><small>${party.players.length}/${MAX_P}${party.host ? ' · ' + P2('سيب اللعبة مفتوحة طول الدور', 'keep the game open during rounds') : ''}</small></div>
     <div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>
     ${teamButtons()}
@@ -7184,12 +8163,61 @@ function arenaWorld(A){
     ${party.host && !party.public ? btn('pt_public', P2('🌍 افتحها للاعبين من برة', '🌍 Open to public players')) : ''}
     <div class="card">${rows(party.players.map(p => ({ id: p.id, h: () => `<span style="color:${party.teams ? TEAM_COL[p.team | 0] : COL.includes(p.col) ? p.col : '#fff'}">● ${nm(p.name)}${addBtn(p)}</span><span>🏆 ${+p.wins || 0}</span>` })))}</div>${startBtn}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}`;
     }
-    async function share() {
-        if (!party)
+    const inviteBtn = () => btn('pt_invite', '📨 ' + P2('ادعي صاحبك', 'Invite a friend') + ' +' + money(INVITE), 'big');
+    // quick race -> private room with a link the friend can open from any app
+    function inviteFromQuick() {
+        let code = '';
+        try { code = localStorage.getItem('tdc_room') || ''; } catch (e) { }
+        if (!/^[A-Z0-9]{6}$/.test(code))
+            code = Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random() * 31 | 0]).join('');
+        try { localStorage.setItem('tdc_room', code); } catch (e) { }
+        leaveRoom();
+        go('party');
+        share(code); // must run right after the tap so the phone's share sheet can open
+        openRoom(true);
+    }
+    function sharePop(msg, url) {
+        document.getElementById('share-pop')?.remove();
+        const full = url ? msg + ' ' + url : msg, E = encodeURIComponent, link = url || location.href;
+        const apps = [['WhatsApp', '#25d366', 'https://wa.me/?text=' + E(full)], ['Messenger', '#0084ff', 'fb-messenger://share?link=' + E(link)], ['Facebook', '#1877f2', 'https://www.facebook.com/sharer/sharer.php?u=' + E(link)], ['Telegram', '#229ed9', 'https://t.me/share/url?url=' + E(link) + '&text=' + E(msg)], ['TikTok', '#111', 'https://www.tiktok.com/', 1], ['Instagram', '#c13584', 'https://www.instagram.com/', 1], ['X', '#222', 'https://twitter.com/intent/tweet?text=' + E(full)], ['✉ Email', '#ea4335', 'mailto:?subject=Turbo%20Drift%20Clash&body=' + E(full)], ['💬 SMS', '#16a34a', 'sms:?body=' + E(full)]];
+        const o = document.createElement('div');
+        o.id = 'share-pop';
+        o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#000c;display:flex;align-items:center;justify-content:center;padding:8px';
+        const css = 'display:block;border:0;border-radius:12px;padding:min(11px,3vh) 4px;text-align:center;font:800 13px system-ui;color:#fff;text-decoration:none;';
+        o.innerHTML = `<div style="width:min(460px,96vw);max-height:96vh;overflow:auto;background:#121833;border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px">
+<b style="grid-column:1/-1;text-align:center;color:#ffd23f">${P2('ابعت لصاحبك على', 'Send to your friend on')}</b>
+${apps.map((a, i) => `<a data-i="${i}" href="${a[2]}" target="_blank" rel="noopener" style="${css}background:${a[1]}">${a[0]}</a>`).join('')}
+<button data-c style="${css}background:#475569;grid-column:span 2">📋 ${P2('انسخ الرابط', 'Copy link')}</button><button data-x style="${css}background:#be123c">✕</button></div>`;
+        const copy = () => {
+            const ta = document.createElement('textarea');
+            ta.value = full;
+            o.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) { }
+            ta.remove();
+            showToast(P2('✔ اتنسخ', '✔ Copied'));
+        };
+        o.addEventListener('pointerdown', e => e.stopPropagation());
+        o.addEventListener('click', e => {
+            e.stopPropagation();
+            const a = e.target.closest('[data-i]');
+            if (a && apps[a.dataset.i][3])
+                copy(); // these apps take no link from the web: copy it, then paste there
+            if (e.target.closest('[data-c]'))
+                copy();
+            if (e.target === o || e.target.closest('[data-x]'))
+                o.remove();
+        });
+        document.body.appendChild(o);
+    }
+    async function share(fixed) {
+        if (!party && !fixed)
             return;
-        const code = party.code;
+        const code = fixed || party.code;
         const url = await getInviteUrl(code);
         const text = url || (P2('تعالى العب معايا Turbo Drift Clash! كود الغرفة: {c}', 'Play Turbo Drift Clash with me! Room code: {c}', { c: code }));
+        if (!(cgSDK && cgSDK.environment === 'crazygames'))
+            return sharePop(text === url ? P2('تعالى العب معايا Turbo Drift Clash! كود الغرفة: {c}', 'Play Turbo Drift Clash with me! Room code: {c}', { c: code }) : text, url);
         const toastOk = () => showToast(url ? P2('✔ تم نسخ رابط الدعوة', '✔ Invite link copied') : P2('✔ اتنسخ', '✔ Copied'));
         const copy = () => {
             const legacy = () => { try {
@@ -7317,6 +8345,7 @@ function arenaWorld(A){
         refreshRoom();
     }
     function friendsCard() {
+        return '';
         if (!friends.length)
             return `<div class="card" style="text-align:center;font-size:12px">⭐ ${P2('العب مرة مع صاحبك بالكود، ودوس ➕ جنب اسمه، وبعدها ادعوه من هنا على طول', 'Play once with a friend using a code, tap ➕ next to his name, then invite him from here')}</div>`;
         return `<div class="card"><b style="color:#ffd23f">⭐ ${P2('أصحابي', 'My friends')}</b>${friends.map(f => `<div style="display:flex;align-items:center;gap:6px;padding:3px 0"><span style="flex:1">${online[f.id] ? '🟢' : '⚪'} ${clean(f.name)}</span><button data-a="pt_finv:${f.id}" style="width:auto;padding:6px 12px">📩 ${P2('ادعوه', 'Invite')}</button><button data-a="pt_fdel:${f.id}" style="width:auto;padding:6px 10px" aria-label="${P2('امسح', 'Remove')}">✕</button></div>`).join('')}</div>`;
@@ -7398,12 +8427,14 @@ function arenaWorld(A){
             return goPublic();
         if (a === 'pt_lobby')
             return returnToLobby();
+        if (a === 'pt_invite')
+            return inviteFromQuick();
         if (a === 'pt_share')
             return share();
         if (a === 'pt_leave') {
-            const was = !!party;
+            const was = !!party && !party.rt, busy = pBusy;
             leaveRoom();
-            return go(was ? 'party' : 'menu');
+            return go(was && !busy ? 'party' : 'menu');
         }
     }
     // ---------- realistic 3D spatial sports-car audio: 4-stroke combustion, 5-speed gears, tire screech, turbo BOV & 3D Doppler rivals ----------
@@ -7779,9 +8810,9 @@ function arenaWorld(A){
         setTimeout(() => { if (!party && !peerLoadP)
             loadPeer().catch(() => { }); }, 1200);
     } // gentle idle preload for instant friend room entry
-    if (!urlRoom && !party && !tutDone && state === 'menu')
-        play();
     initCG().then(sdk => {
+        setTimeout(cgLoadInventory, 500);
+        if (page === 'menu') render(); // show the reward buttons once the SDK is ready
         if (state === 'play')
             cgCall(g => g.gameplayStart && g.gameplayStart());
         cgCall(g => g.loadingStop && g.loadingStop());

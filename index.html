@@ -443,6 +443,9 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
 .gsw{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);display:inline-block;flex:none;box-shadow:0 0 8px rgba(0,0,0,.45)}
 .gsw-sq{width:26px;height:13px;border-radius:5px;border:1.5px solid rgba(255,255,255,.5);display:inline-block;flex:none}
 #ui .gar-hint{position:fixed;left:18px;bottom:14px;width:auto;max-width:none;pointer-events:none;font-size:11px;color:rgba(226,232,240,.82);background:rgba(8,12,26,.62);border:1px solid rgba(255,255,255,.16);padding:5px 10px;border-radius:999px;z-index:3}
+#fr-pop{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;width:max-content;max-width:94vw;background:#111834;color:#fff;border:2px solid #ffd23f;border-radius:16px;padding:10px 14px;font:800 14px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#fr-pop button{border:0;border-radius:10px;padding:9px 14px;font:900 13px system-ui;background:#2b3558;color:#fff}
+#fr-pop button.yes{background:#39ff88;color:#062b14}
 </style>
 <style>@media (orientation:landscape){#ui .screen.garage{align-items:flex-end;background:linear-gradient(90deg,#090b1a00 45%,#090b1ae6 62%)}#ui .screen.garage>*{max-width:44vw}#ui .screen.garage .sp{display:none}}
 #right-rail{right:auto!important;left:8px!important;top:8px!important;align-items:flex-start!important;direction:ltr}
@@ -638,6 +641,11 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
 #ui #skills button svg{width:32px;height:32px}
 #ui #skills button[data-s="0"] svg{width:42px;height:42px}
 @media (max-height:420px){#ui #skills button{width:66px;height:66px}#ui #skills button[data-s="0"]{width:86px;height:86px}}
+body.spec #steer,body.spec #skills{visibility:hidden!important}
+#spec-panel{position:fixed;right:calc(8px + env(safe-area-inset-right));bottom:12px;z-index:40;display:flex;flex-direction:column;gap:5px;max-height:58vh;overflow:auto}
+#spec-panel button{pointer-events:auto;cursor:pointer;min-width:120px;max-width:170px;padding:8px 10px;border-radius:12px;border:2px solid;background:rgba(7,12,26,.82);color:#fff;font:800 13px system-ui,sans-serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#spec-panel button.on{background:#0f766e;box-shadow:0 0 12px #39ff88}
+#spec-panel button:disabled{opacity:.45;cursor:default}
 </style>
 <div id="ui"></div>
 <div id="rotate-lock" dir="rtl" role="dialog" aria-label="Rotate phone to landscape">
@@ -990,7 +998,7 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
         pt: { out: 'CAIU!', play: '▶ JOGAR', smash: ['BATEU!', 'DUPLO!', 'ARRASANDO!', 'IMPARÁVEL!', 'DIVINO!'], th: enNames, up: ['Motor', 'Aderência', 'Para-choque', 'Nitro'], king: '👑 REI DOURADO!', boss: '🚛 COLOSSO!', jack: 'PRÊMIO!' },
         fr: { out: 'ÉJECTÉ !', play: '▶ JOUER', smash: ['CHOC !', 'DOUBLE !', 'CARNAGE !', 'INARRÊTABLE !', 'DIVIN !'], th: enNames, up: ['Moteur', 'Adhérence', 'Pare-choc', 'Nitro'], king: '👑 ROI DORÉ !', boss: '🚛 COLOSSE !', jack: 'JACKPOT !' }
     };
-    const XT = {"Get {m} for each new friend who joins (up to {n} a day)":["Gana {m} por cada amigo nuevo que entre (hasta {n} al día)", "Ganhe {m} por cada amigo novo que entrar (até {n} por dia)", "Gagne {m} par nouvel ami qui rejoint (jusqu’à {n} par jour)"],"🎁 Your friend joined! +{m}":["🎁 ¡Tu amigo entró! +{m}", "🎁 Seu amigo entrou! +{m}", "🎁 Ton ami est là ! +{m}"],"Steer: arrows or A/D • Nitro W • Shield S":["Gira: flechas o A/D • Nitro W • Escudo S", "Vire: setas ou A/D • Nitro W • Escudo S", "Tourne : flèches ou A/D • Nitro W • Bouclier S"],"EDGE!":["¡BORDE!", "BORDA!", "BORD !"],"Gym opens in {t}":["El gimnasio abre en {t}", "A academia abre em {t}", "La salle ouvre dans {t}"], "kg": ["kg", "kg", "kg"],
+    const XT = {"No": ["No", "Não", "Non"], "{v} invites you to play": ["{v} te invita a jugar", "{v} convidou você para jogar", "{v} vous invite à jouer"], "Join": ["Entrar", "Entrar", "Rejoindre"], "✔ Invite sent": ["✔ Invitación enviada", "✔ Convite enviado", "✔ Invitation envoyée"], "Your friend does not have the game open": ["Tu amigo no tiene el juego abierto", "Seu amigo não está com o jogo aberto", "Votre ami n’a pas le jeu ouvert"], "Play once with a friend using a code, tap ➕ next to his name, then invite him from here": ["Juega una vez con un amigo con código, toca ➕ junto a su nombre y luego invítalo desde aquí", "Jogue uma vez com um amigo usando código, toque ➕ ao lado do nome e depois convide por aqui", "Jouez une fois avec un ami via un code, touchez ➕ à côté de son nom, puis invitez-le d’ici"], "My friends": ["Mis amigos", "Meus amigos", "Mes amis"], "Invite": ["Invitar", "Convidar", "Inviter"], "Remove": ["Quitar", "Remover", "Retirer"], "Add": ["Añadir", "Adicionar", "Ajouter"], "✔ Friend request sent": ["✔ Solicitud enviada", "✔ Pedido enviado", "✔ Demande envoyée"], "{v} wants to be your friend": ["{v} quiere ser tu amigo", "{v} quer ser seu amigo", "{v} veut être votre ami"], "Accept": ["Aceptar", "Aceitar", "Accepter"], "Red": ["Rojo", "Vermelho", "Rouge"], "Green": ["Verde", "Verde", "Vert"], "⚔️ Mode: teams": ["⚔️ Modo: equipos", "⚔️ Modo: equipes", "⚔️ Mode : équipes"], "🔥 Mode: everyone for themselves": ["🔥 Modo: todos contra todos", "🔥 Modo: cada um por si", "🔥 Mode : chacun pour soi"], "My team: {t} (tap to switch)": ["Mi equipo: {t} (toca para cambiar)", "Meu time: {t} (toque para trocar)", "Mon équipe : {t} (touchez pour changer)"], "{t} team wins": ["Gana el equipo {t}", "O time {t} venceu", "L’équipe {t} gagne"], "Tap to watch another player":["Toca para ver a otro", "Toque para ver outro", "Touche pour changer"],"Watching {n}":["Viendo a {n}", "Assistindo {n}", "Tu regardes {n}"],"Get {m} for each new friend who joins (up to {n} a day)":["Gana {m} por cada amigo nuevo que entre (hasta {n} al día)", "Ganhe {m} por cada amigo novo que entrar (até {n} por dia)", "Gagne {m} par nouvel ami qui rejoint (jusqu’à {n} par jour)"],"🎁 Your friend joined! +{m}":["🎁 ¡Tu amigo entró! +{m}", "🎁 Seu amigo entrou! +{m}", "🎁 Ton ami est là ! +{m}"],"Steer: arrows or A/D • Nitro W • Shield S":["Gira: flechas o A/D • Nitro W • Escudo S", "Vire: setas ou A/D • Nitro W • Escudo S", "Tourne : flèches ou A/D • Nitro W • Bouclier S"],"EDGE!":["¡BORDE!", "BORDA!", "BORD !"],"Gym opens in {t}":["El gimnasio abre en {t}", "A academia abre em {t}", "La salle ouvre dans {t}"], "kg": ["kg", "kg", "kg"],
         "s (0-100)": ["s (0-100)", "s (0-100)", "s (0-100)"],
         "km/h": ["km/h", "km/h", "km/h"],
         "HP": ["CV", "cv", "ch"],
@@ -1261,6 +1269,10 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
         catch (_) { }
     }
     document.getElementById('rl-btn').addEventListener('click', () => { audio(); enterLandscape(); });
+    document.addEventListener('click', e => { // phones: the first tap (and the first after leaving) goes full screen
+        if (matchMedia('(pointer:coarse)').matches && !document.fullscreenElement && !document.webkitFullscreenElement && e.target.tagName !== 'INPUT')
+            enterLandscape();
+    }, true);
     function cleanStandaloneHtml(raw) {
         const reIf = new RegExp('<script[^>]*_aistudio' + '-iframe[^>]*><\\/script>', 'gi');
         const reH2 = new RegExp('<script[^>]*html2canvas' + '-pro[^>]*><\\/script>', 'gi');
@@ -1598,7 +1610,7 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
             skill(1);
         if (e.code === 'KeyE')
             skill(2);
-        if (e.code === 'Enter' && state === 'menu')
+        if (e.code === 'Enter' && state === 'menu' && !party)
             play();
         if (e.code === 'KeyP' || e.code === 'Escape') {
             if (state === 'play' && !over)
@@ -1827,7 +1839,7 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
             const hotStart = run.time < 30;
             let t = null, bd = 1e9;
             for (const o of cars)
-                if (o !== c && !o.dead) {
+                if (o !== c && !o.dead && !mates(c, o)) {
                     const d = Math.hypot(o.x - c.x, o.y - c.y);
                     if (d < bd) {
                         bd = d;
@@ -1846,6 +1858,10 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
         if (c.hunter && !me.dead && !(c.chasePick && Math.hypot(c.chasePick.x - c.x, c.chasePick.y - c.y) < 180)) {
             c.target = me;
             c.chasePick = null;
+        }
+        if (party && c.nem && run.time > 3) {
+            const h = cars.find(o => o.pid === c.nem && !o.dead);
+            if (h && !(c.chasePick && Math.hypot(c.chasePick.x - c.x, c.chasePick.y - c.y) < 180)) { c.target = h; c.chasePick = null; }
         }
         const t = c.target, pk = c.chasePick, fx = c.x + c.vx * .5, fy = c.y + c.vy * .5;
         let want = c.a, danger = Math.hypot(fx, fy) > edge * .78;
@@ -2035,7 +2051,7 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
                 c.dead -= dt;
                 c.fall += dt;
                 slideOff(c, dt);
-                if (!c.boss && mode === 1 && c.dead <= 0 && !over) {
+                if (!c.boss && !c.spec && mode === 1 && !(party && party.duel) && c.dead <= 0 && !over) {
                     const sc = c.score, kl = c.kills;
                     spawn(c);
                     c.out = false;
@@ -2136,13 +2152,16 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
                 const easy = isEasyCity();
                 const pa = a.shield > 0 ? 0 : imp / ma * (b.dash > 0 ? 1.7 : 1) * (a.dash > 0 ? .3 : 1) * (gym ? (a === me ? 1 : 1.05) : cupEasy ? (a === me ? .2 : 2) : easy ? (a === me ? .45 : 1.5) : 1);
                 const pb = b.shield > 0 ? 0 : imp / mb * (a.dash > 0 ? 1.7 : 1) * (b.dash > 0 ? .3 : 1) * (gym ? (b === me ? 1 : 1.05) : cupEasy ? (b === me ? .2 : 2) : easy ? (b === me ? .45 : 1.5) : 1);
-                a.vx -= dx * pa;
-                a.vy -= dy * pa;
-                b.vx += dx * pb;
-                b.vy += dy * pb;
-                a.hitBy = b;
-                b.hitBy = a;
-                a.hitT = b.hitT = 3;
+                const soft = mates(a, b) ? .25 : 1;
+                a.vx -= dx * pa * soft;
+                a.vy -= dy * pa * soft;
+                b.vx += dx * pb * soft;
+                b.vy += dy * pb * soft;
+                if (soft === 1) {
+                    a.hitBy = b;
+                    b.hitBy = a;
+                    a.hitT = b.hitT = 3;
+                }
                 if (a === me || b === me) { // counts only when you drive into the rival, not when it runs into you
                     const o = a === me ? b : a, ox = o.x - me.x, oy = o.y - me.y;
                     if ((ox * me.vx + oy * me.vy) / (Math.hypot(ox, oy) || 1) > 110) o.meT = 2;
@@ -2169,7 +2188,7 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
                 continue;
             c.dead = 2.5;
             c.fall = 0;
-            if (mode !== 1 && !c.boss) {
+            if ((mode !== 1 || (party && party.duel)) && !c.boss) {
                 c.out = true;
                 c.elimAt = ++elimSeq;
                 c.deathT = run.time;
@@ -2239,7 +2258,7 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
                 }
             }
             // In Classic/Hard modes: as soon as 3 or fewer cars remain alive, close the round & qualify Top 3!
-            if (mode !== 1 && !over) {
+            if ((mode !== 1 || (party && party.duel)) && !over) {
                 const left = cars.filter(o => !o.boss && !o.out).length;
                 if (left <= (party || cup || gym ? 1 : 3) && !(beastCity() && !bossBeaten && !me.out))
                     finish();
@@ -2403,6 +2422,10 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
                 if (c.remote || c.bot)
                     for (let i = 0; i < 3; i++)
                         c.cd[i] = Math.max(0, c.cd[i] - dt);
+        if (party && me.team != null && new Set(cars.filter(c => !c.out).map(c => c.team)).size < 2) {
+            finish();
+            return;
+        }
         if (party && cars.every(c => c.isBot || c.out)) {
             finish();
             return;
@@ -2612,6 +2635,39 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
         gl.drawArrays(mesh.mode, 0, mesh.n);
     }
     const box = (x, y, z, sx, sy, sz, col, al, glow, ry) => put(M.box, ry ? mm(mm(TS(x, y, z, 1, 1, 1), RY(ry)), TS(0, 0, 0, sx, sy, sz)) : TS(x, y, z, sx, sy, sz), col, al, glow);
+    // friends mode: once you are out you watch a friend who is still driving
+    let specPid = null;
+    const specList = () => cars.filter(c => c !== me && !c.out && !c.dead).sort((a, b) => (a.isBot ? 1 : 0) - (b.isBot ? 1 : 0));
+    function specCar() {
+        if (!party || !me || !me.out || state !== 'play' || over) { specPid = null; return null; }
+        const a = specList(), t = a.find(c => c.pid === specPid) || a[0];
+        specPid = t ? t.pid : null;
+        return t || null;
+    }
+    function specNext() { const a = specList(); if (specCar() && a.length) specPid = a[(a.findIndex(c => c.pid === specPid) + 1) % a.length].pid; }
+    addEventListener('pointerdown', e => { if (e.target && e.target.tagName === 'CANVAS') specNext(); });
+    addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat) specNext(); });
+    // side list of friends with an eye button (only while watching)
+    let specKey = '';
+    function specPanel(v) {
+        let box_ = document.getElementById('spec-panel');
+        if (!v || page !== 'hud') { if (box_) box_.remove(); specKey = ''; return; }
+        const list = cars.filter(c => c !== me && !c.isBot);
+        const key = v.pid + '|' + list.map(c => c.pid + (c.out || c.dead ? 0 : 1)).join();
+        if (box_ && key === specKey) return;
+        specKey = key;
+        if (!box_) { box_ = document.createElement('div'); box_.id = 'spec-panel'; document.body.appendChild(box_); }
+        box_.textContent = '';
+        for (const c of list) {
+            const live = !c.out && !c.dead, b = document.createElement('button');
+            b.disabled = !live;
+            b.className = c.pid === v.pid ? 'on' : '';
+            b.textContent = (live ? '👁 ' : '💥 ') + c.name;
+            b.style.borderColor = c.col;
+            b.onclick = () => { specPid = c.pid; };
+            box_.appendChild(b);
+        }
+    }
     function camera(dt) {
         if (camA === null) {
             camA = me.a;
@@ -2630,6 +2686,12 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
             camX = 0;
             camY = 0;
         }
+        else if (specCar()) {
+            const v = specCar(), k = 1 - Math.exp(-dt * 7);
+            camA += Math.atan2(Math.sin(v.a - camA), Math.cos(v.a - camA)) * (1 - Math.exp(-4 * dt));
+            camX += (v.x - camX) * k;
+            camY += (v.y - camY) * k;
+        }
         else if (!me.dead) {
             const follow = camMode === 1 ? 11 : camMode === 3 ? 7 : (camMode === 0 ? 5.5 : 3.2);
             camA += Math.atan2(Math.sin(me.a - camA), Math.cos(me.a - camA)) * (1 - Math.exp(-follow * dt));
@@ -2643,12 +2705,12 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
             camX = me.x - Math.sin(camA) * off;
             camY = me.y + Math.cos(camA) * off;
         }
-        const c = Math.cos(camA), s = Math.sin(camA), big = 1 + Math.min(me.grow, 10) * .04;
+        const c = Math.cos(camA), s = Math.sin(camA), big = 1 + Math.min((specCar() || me).grow, 10) * .04;
         const sk = Math.min(shake, 20) * (camMode === 1 ? .16 : camMode === 3 ? .3 : .6), tm = performance.now() / 1000;
         const jx = Math.sin(tm * 47) * sk * .6 + Math.sin(tm * 29) * sk * .3, jy = Math.sin(tm * 61) * sk * .45;
         const show = state === 'menu';
         let eye, at, fov;
-        if (!show && camMode === 1 && !me.dead) {
+        if (!show && camMode === 1 && !me.dead && !me.out) {
             // True driver eye-level calibrated to frame rival cars full-size right across the windshield glass!
             const r = rad(me), ec = c, es = s, side = -r * .16;
             const eyeY = Math.max(34, r * 1.9);
@@ -3871,11 +3933,51 @@ function genScene(S){
   }
   gl.uniformMatrix4fv(loc.vp,false,VP);
 }
+// ---------- friends arenas: their own looks (not the cities), identical on every phone ----------
+const PA=[ // sky, floor x3, accent A, accent B, wall, shape, points
+ {sky:['#0a0704','#1c1206','#6b4a10','#e0a92e','#0d0902'],f:'#17120a',c:'#2a1f0c',m:'#0d0a05',a:'#ffd45a',b:'#fff3c4',k:0,n:8},   // royal gold
+ {sky:['#041226','#0b3a66','#3aa0d8','#bfefff','#06192e'],f:'#0e3a5c',c:'#15557f',m:'#0a2942',a:'#8ff0ff',b:'#ffffff',k:1,n:6},   // ice palace
+ {sky:['#120203','#3b0704','#a3210c','#ff8a1f','#140302'],f:'#2b0b08',c:'#4a1208',m:'#160504',a:'#ff6a1a',b:'#ffd23f',k:1,n:5},   // volcano
+ {sky:['#02120d','#06382a','#0f8f66','#9dffcf','#031a12'],f:'#07291f',c:'#0c4432',m:'#041a13',a:'#35ffb0',b:'#e8ff6a',k:2,n:10},  // emerald temple
+ {sky:['#10022b','#3d0a6e','#c01c8b','#ff9a5a','#150330'],f:'#1d0b45',c:'#33106b',m:'#100527',a:'#ff3df0',b:'#28e8ff',k:3,n:12},  // synthwave
+ {sky:['#3a1230','#8a2f68','#ff8fc2','#ffe3ef','#4a1a3c'],f:'#6d2455',c:'#93336f',m:'#4a163a',a:'#ffc4e1',b:'#ffffff',k:2,n:7},   // sakura night
+ {sky:['#03101c','#083b4a','#0e8fa0','#7ff5e6','#041a24'],f:'#063441',c:'#0a5262',m:'#04222c',a:'#2ff3e0',b:'#ffb84d',k:3,n:9},   // deep ocean
+ {sky:['#050507','#111218','#3a0d14','#d11f3a','#08080a'],f:'#121318',c:'#1e2028',m:'#0a0b0e',a:'#ff2f4f',b:'#f4f6fb',k:0,n:4}    // carbon red
+];
+const partyArena=()=>party&&party.look>=0?PA[party.look]:null;
+let lastLook=-1;
+const nextLook=()=>lastLook=(Math.max(0,lastLook)+1+(Math.random()*(PA.length-1)|0))%PA.length;
+function arenaWorld(A){
+  const flat=(r,y,c,al)=>put(M.disk,TS(0,y,0,edge*r,1,edge*r),c,al,1);
+  put(M.disk,TS(0,0,0,edge,1,edge),A.f);
+  gl.depthMask(false);
+  flat(.7,.25,A.c,1);flat(.34,.35,A.m,1);
+  for(const [r,c] of [[.97,A.a],[.72,A.b],[.36,A.a],[.14,A.b]])put(M.ring,TS(0,.7,0,edge*r,1,edge*r),c,.85,1);
+  for(let k=0;k<A.n;k++){ // centre emblem: a star with A.n points
+    const a=k/A.n*6.2832,q=a+3.1416/A.n,x=Math.cos(a)*edge*.32,z=Math.sin(a)*edge*.32,u=Math.cos(q)*edge*.14,w=Math.sin(q)*edge*.14,v=Math.cos(a-3.1416/A.n)*edge*.14,t=Math.sin(a-3.1416/A.n)*edge*.14;
+    for(const [px,pz] of [[u,w],[v,t]])box((x+px)/2,.8,(z+pz)/2,Math.hypot(px-x,pz-z),.2,9,A.a,.9,1,-Math.atan2(pz-z,px-x));
+    box(Math.cos(a)*edge*.84,.6,Math.sin(a)*edge*.84,edge*.17,.2,14,k%2?A.a:A.b,.55,1,-a);
+  }
+  gl.depthMask(true);
+  for(let i=0;i<16;i++){
+    const a=i/16*6.2832,c_=Math.cos(a),s_=Math.sin(a),r=R+110,x=c_*r,z=s_*r,col=i%2?A.a:A.b,bob=Math.sin(clock*2+i)*8;
+    if(A.k===0){box(x,-40,z,44,240,44,A.c,1,0,-a);box(x,86,z,58,12,58,col,1,.6,-a);put(M.ball,TS(x,122+bob,z,22,22,22),col,1,1)}
+    else if(A.k===1){const h=150+(i*67%130);box(x,-150+h/2,z,46,h,46,A.c,1,.25,-a+.78);box(x,-150+h+26,z,26,52,26,col,.9,.8,clock*.4+i);box(x+s_*48,-120,z-c_*48,24,h*.6,24,A.a,.8,.5,-a)}
+    else if(A.k===2){for(const o of [-55,55])box(x-s_*o,-30,z+c_*o,16,230,16,A.c,1,.1,-a);box(x,94,z,26,18,166,col,1,.5,-a);box(x,66,z,14,10,128,A.b,1,.3,-a);put(M.ball,TS(x,40+bob,z,14,17,14),A.a,1,1)}
+    else{box(x,-70,z,34,170,34,A.c,1,0,-a);for(let j=0;j<3;j++)put(M.torus,mm(mm(TS(x,50+j*34+bob,z,1,1,1),RX(1.5708)),TS(0,0,0,46-j*11,46-j*11,30)),j%2?A.b:A.a,1,1)}
+    const q=a+.196;put(M.box,TS(Math.cos(q)*(R+40),-12,Math.sin(q)*(R+40),11,11,11),(Math.floor(clock*5)+i)%3?A.a:'#ffffff',1,1);
+  }
+  gl.depthMask(false);
+  for(let i=0;i<6;i++){const a=i/6*6.2832+.3,x=Math.cos(a)*(R+330),z=Math.sin(a)*(R+330);put(M.box,mm(mm(mm(TS(x,-30,z,1,1,1),RY(-a)),RZ(Math.sin(clock*.8+i*2)*.3)),mm(TS(0,280,0,1,1,1),TS(0,0,0,18,560,18))),i%2?A.a:A.b,.18,1)}
+  gl.depthMask(true);
+}
     // every city mixes its own floor, landmark, sky show and colours
     function paintSky() {
-        if (paintSky.k === theme)
+        const A_ = partyArena(), key_ = A_ ? 'p' + party.look : theme;
+        if (paintSky.k === key_)
             return;
-        paintSky.k = theme;
+        paintSky.k = key_;
+        if (A_) { const c = A_.sky; document.body.style.background = `linear-gradient(${c[0]},${c[1]} 14%,${c[2]} 28%,${c[3]} 34%,${c[4]} 48%)`; return; }
         const h = (theme * 137.508) % 360, m = TH[theme].mood, M_ = MOODS[m], rel = m === 0 || m === 4;
         const c = SHOW[theme] ? SHOW[theme].sky : theme === 0 ? ['#0b0630', '#3a1470', '#ff4f9a', '#ffb04f', '#150a35'] : (() => {
             const [a, b, d, g_] = [M_[5], M_[6], M_[7], M_[8]].map(x => [x[0] + (rel ? h : (theme % 7) * 6), x[1], x[2]]);
@@ -4429,7 +4531,7 @@ function genScene(S){
         }
     }
     function scene(rc) {
-        const th = TH[theme] || TH[0], wObj = WORLDS[Math.floor(theme / 10)] || WORLDS[0], isBoss = theme % 10 === 9;
+        const A_ = partyArena(), th = A_ ? { fog: A_.sky[4], rim: A_.c, e: shade(A_.a, .42), top1: A_.a, top2: A_.b, f: A_.f, c: A_.c, l: A_.a } : TH[theme] || TH[0], wObj = WORLDS[Math.floor(theme / 10)] || WORLDS[0], isBoss = theme % 10 === 9;
         if (rc) {
             gl.enable(gl.SCISSOR_TEST);
             gl.scissor(...rc);
@@ -4443,6 +4545,8 @@ function genScene(S){
         gl.uniform3f(loc.fog, ...sky);
         gl.uniformMatrix4fv(loc.vp, false, VP);
         gl.depthMask(true);
+        if (A_) arenaWorld(A_);
+        else {
         // Distinct showcase skyline architecture per city (City 1 flagship NEON GRID + upgraded all 100 cities)!
         if (theme === 0) {
             for (let i = 0; i < 36; i++) {
@@ -4506,6 +4610,7 @@ function genScene(S){
         gl.depthMask(false);
         if (SHOW[theme]) (SHOW[theme].art === 'gen' ? genFloor : showFloor)(SHOW[theme]); else cityFloor();
         gl.depthMask(true);
+        }
         put(M.wall, TS(0, 0, 0, edge, 100, edge), th.rim || '#0f2438');
         put(M.wall, TS(0, -100, 0, edge * .62, 280, edge * .62), '#091326');
         gl.depthMask(false);
@@ -4658,8 +4763,8 @@ function genScene(S){
         gl.depthMask(false);
         if (party && state === 'play')
             for (const c of cars)
-                if (!c.dead && isFriend(c))
-                    put(M.ring, TS(c.x, 2.8, c.y, rad(c) * 2, 1, rad(c) * 2), '#39ff88', .9, 1);
+                if (!c.dead && (c.team != null || isFriend(c)))
+                    put(M.ring, TS(c.x, 2.8, c.y, rad(c) * 2, 1, rad(c) * 2), c.team != null ? TEAM_COL[c.team] : '#39ff88', .9, 1);
         for (const b of booms) {
             if (camMode === 1 && state === 'play' && Math.hypot(b.x - me.x, b.y - me.y) < 130)
                 continue;
@@ -4877,7 +4982,7 @@ function genScene(S){
         camera(dt);
         scene();
         balloons();
-        const inCockpit = camMode === 1 && state === 'play' && !over && !me.dead;
+        const inCockpit = camMode === 1 && state === 'play' && !over && !me.dead && !(party && me.out);
         document.body.classList.toggle('in-cockpit', inCockpit);
         if (inCockpit) {
             cockpit3D();
@@ -4909,6 +5014,8 @@ function genScene(S){
                 label('🚛', c.x, rad(c) * 2, c.y, 30);
             if (c.hunter && state === 'play' && !over)
                 label('⚔️', c.x, rad(c) * 2.4, c.y, 24);
+            if (party && c.nem === party.myId && !c.dead && state === 'play' && !over)
+                label('⚔️', c.x, rad(c) * 2.4, c.y, 24);
             if (isFriend(c) && state === 'play' && !over)
                 label('🤝 ' + c.name, c.x, rad(c) * 2.6, c.y, 15, '#39ff88');
             if (c === king)
@@ -4924,6 +5031,11 @@ function genScene(S){
             radar();
         if (state === 'play' && !over && !me.dead && Math.hypot(me.x, me.y) > edge * .86 && Math.sin(clock * 14) > 0)
             text('⚠', W / 2, H * .72, 38, '#ff2e88');
+        { const v = specCar();
+          document.body.classList.toggle('spec', !!v);
+          specPanel(v);
+          if (v) { text('👀 ' + P2('أنت بتتفرج على {n}', 'Watching {n}', { n: v.name }), W / 2, H * .7, Math.max(15, H * .05), '#39ff88');
+            text(P2('دوس علشان تشوف لاعب تاني', 'Tap to watch another player'), W / 2, H * .77, Math.max(11, H * .032), '#ffffff'); } }
         btns = [];
         if (msgT > 0 && state === 'play' && !over)
             text(msg, W / 2, Math.max(84, H * .27), 19, '#ffd23f');
@@ -5614,6 +5726,10 @@ function genScene(S){
             state = 'play';
             return go('hud');
         }
+        if (a === 'menu' && party && page === 'garage') {
+            state = 'menu';
+            return go('lobby');
+        }
         if (a === 'menu') {
             tut = 0;
             start();
@@ -5702,6 +5818,7 @@ function genScene(S){
                     applyMyMod(me);
                 }
                 saveX();
+                shareMyCar();
                 return render();
             }
         }
@@ -6061,6 +6178,7 @@ function genScene(S){
         stopConnCountdown();
         clearRoomReturn();
         const p = party;
+        if (p && p.camBack !== undefined) camMode = p.camBack;
         party = null;
         pBusy = false;
         pErr = err || '';
@@ -6083,7 +6201,7 @@ function genScene(S){
         state = 'menu';
     }
     function failRoom(err) { leaveRoom(err); go('party'); }
-    const roster = () => party.players.map(p => ({ id: p.id, name: p.name, col: p.col, style: p.style, wins: p.wins, pub: !!p.pub }));
+    const roster = () => party.players.map(p => ({ id: p.id, name: p.name, col: p.col, style: p.style, wins: p.wins, pub: !!p.pub, team: p.team | 0, fid: party.public ? '' : p.fid }));
     const sendTo = (c, m) => { try {
         if (c.open && !(m.t === 's' && c.dataChannel && c.dataChannel.bufferedAmount > 65536))
             c.send(m);
@@ -6092,13 +6210,17 @@ function genScene(S){
     const cast = m => { if (party && party.host)
         for (const c of party.conns.values())
             sendTo(c, m); };
-    function lobbyChanged() { cast({ t: 'lobby', players: roster(), busy: party.inRound }); if (page === 'lobby' || page === 'pres')
+    function lobbyChanged() { cast({ t: 'lobby', players: roster(), busy: party.inRound, teams: !!party.teams, duel: !!party.duel, pair: party.duel ? duelPair() : null }); if (page === 'lobby' || page === 'pres')
         render(); }
     const freeCol = () => COL.find(c => !party.players.some(p => p.col === c)) || COL[0];
     async function openRoom(asHost) {
         if (pBusy)
             return;
-        const code = asHost ? Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random() * 31 | 0]).join('') : cleanRoomCode(joinCode);
+        let saved = '';
+        try { saved = localStorage.getItem(asHost ? 'tdc_room' : 'tdc_join') || ''; } catch (e) { }
+        if (!asHost && !joinCode) joinCode = saved;
+        const code = asHost ? (/^[A-Z0-9]{6}$/.test(saved) ? saved : Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random() * 31 | 0]).join('')) : cleanRoomCode(joinCode);
+        if (code.length === 6) try { localStorage.setItem(asHost ? 'tdc_room' : 'tdc_join', code); } catch (e) { }
         if (!asHost && code.length !== 6) {
             pErr = P2('اكتب الكود (6 حروف)', 'Enter the 6-letter code');
             return render();
@@ -6129,6 +6251,13 @@ function genScene(S){
         const bad = (err) => {
             if (party !== me_)
                 return;
+            // right after leaving, the server may still hold my old code for a moment: try again
+            if (asHost && !me_.ready && err && err.type === 'unavailable-id' && (openRoom.tries = (openRoom.tries || 0) + 1) <= 5) {
+                leaveRoom();
+                pBusy = true;
+                render();
+                return setTimeout(() => { if (pBusy && !party) { pBusy = false; openRoom(true); } }, 2500);
+            }
             // Never kick players out of an already-open room or mid-round for a transient PeerJS error!
             if (me_.ready) {
                 const tp = err && err.type || '';
@@ -6166,7 +6295,8 @@ function genScene(S){
                 pBusy = false;
                 if (!me_.ready) {
                     me_.ready = true;
-                    party.players = [{ id: 'host', name: pName, col: COL[5], style: carStyle, wins: 0 }];
+                    party.players = [{ id: 'host', name: pName, col: COL[5], style: carStyle, wins: 0, fid: myFid }];
+                    if (friends.length) startPresence();
                     return go('lobby');
                 }
                 return;
@@ -6176,7 +6306,7 @@ function genScene(S){
             const c = peer.connect(PRE + code, { serialization: 'json' });
             me_.host_ = c;
             c.on('open', () => { if (party === me_)
-                c.send({ t: 'hi', name: pName, style: carStyle, uid: myUid() }); });
+                c.send({ t: 'hi', name: pName, style: carStyle, uid: myUid(), fid: myFid }); });
             c.on('data', m => { if (party === me_) {
                 clearTimeout(timer);
                 stopConnCountdown();
@@ -6222,7 +6352,7 @@ function genScene(S){
                     sendTo(c, { t: 'full' });
                     return;
                 }
-                pl = { id: c.peer, name: clean(m.name), col: freeCol(), style: STYLES.includes(m.style) ? m.style : 'hyper', wins: 0, pub };
+                pl = { id: c.peer, name: clean(m.name), col: freeCol(), style: STYLES.includes(m.style) ? m.style : 'hyper', wins: 0, pub, fid: pub || party.public ? '' : cleanId(m.fid) };
                 party.players.push(pl);
                 party.conns.set(pl.id, c);
                 if (!pub && !party.public) inviteReward(m.uid);
@@ -6235,8 +6365,18 @@ function genScene(S){
             const car_ = party.inRound && cars.find(o => o.pid === pl.id);
             if (car_)
                 car_.seen = Date.now();
+            if (m.t === 'freq' || m.t === 'fok') {
+                if (!pub && !party.public) hostFriendMsg(pl, m);
+                return;
+            }
             if (m.t === 'hb')
                 return;
+            if (m.t === 'car' && STYLES.includes(m.style)) {
+                pl.style = m.style;
+                return lobbyChanged();
+            }
+            if (m.t === 'team' && !party.inRound)
+                return toggleTeam(pl);
             if (!car_)
                 return;
             if (m.t === 'in')
@@ -6417,15 +6557,23 @@ function genScene(S){
         mode = 0;
         roomTheme = m.theme;
         theme = m.theme;
+        party.look = Number.isInteger(m.look) && PA[m.look] ? m.look : 0;
+        if (party.camBack === undefined) party.camBack = camMode;
+        camMode = 2; // same viewing angle for everybody (the camera button still works)
         cars = m.players.map((p, i) => {
             const bl = p.bot ? BOT_LV[p.lv] || BOT_LV[1] : null;
             const c = { id: i, pid: p.id, name: p.name, bot: !!p.bot && party.host, lv: p.lv | 0, pub: !!p.pub, isBot: !!p.bot, remote: !p.bot && p.id !== party.myId, col: p.col, style: p.style, twoTone: '#f8fafc', skill: bl ? bl.skill : 1, aggr: bl ? bl.aggr : 1, input: 0, cd: [0, 0, 0], out: false, elimAt: 0, deathT: 0, seen: Date.now() };
             spawn(c);
+            c.team = m.teams ? p.team | 0 : null;
+            c.spec = !!p.spec;
+            c.nem = p.nem || null;
             const a = i / m.players.length * 6.2832;
             Object.assign(c, { x: Math.cos(a) * 400, y: Math.sin(a) * 400, a: a + Math.PI, shield: 3 });
+            if (c.spec) Object.assign(c, { out: true, dead: 2.5, fall: 5, elimAt: -1 });
             return c;
         });
         me = cars.find(c => c.pid === party.myId) || cars[0];
+        if (!party.host) party.duel = !!m.duel;
         camA = null;
         mines.forEach((q, i) => q.pulse = i);
         clearRoomReturn();
@@ -6442,6 +6590,7 @@ function genScene(S){
         msgT = 0;
         audio();
         go('hud');
+        if (me.spec) { msg = P2('👀 اتفرج.. دورك جاي', '👀 Watching.. your turn is next'); msgT = 4; }
         syncStartCD('3', 'n3');
         sfxCd(3);
         buzz(25);
@@ -6456,7 +6605,7 @@ function genScene(S){
         const lv = c.lv, near = [];
         let big = null, bd = 1e9, threat = null;
         for (const o of cars) {
-            if (o === c || o.dead)
+            if (o === c || o.dead || mates(c, o))
                 continue;
             const d = Math.hypot(o.x - c.x, o.y - c.y) || 1;
             if (d < 190)
@@ -6505,7 +6654,26 @@ function genScene(S){
             return;
         clearRoomReturn();
         enterLandscape();
-        const m = { t: 'start', theme: Math.random() * 20 | 0, players: roster().concat(botRoster(MAX_P - party.players.length)) };
+        let players;
+        const humans = roster(), coop = party.teams && humans.every(p => p.team === humans[0].team);
+        if (party.duel) {
+            const line = duelLine(), by = id => humans.find(p => p.id === id);
+            const fighters = line.slice(0, 2).map(by);
+            if (fighters.length < 2) fighters.push(...botRoster(1));
+            players = fighters.concat(line.slice(2).map(id => Object.assign(by(id), { spec: 1 })));
+        }
+        else // friends on one side: exactly one enemy for each friend
+            players = humans.concat(botRoster(coop ? humans.length : MAX_P - party.players.length));
+        const m = { t: 'start', theme: 12, look: nextLook(), teams: !!party.teams && !party.duel, duel: !!party.duel, players };
+        if (m.teams) { // bots even out the two sides
+            const n = [0, 0];
+            for (const p of m.players) if (!p.bot) n[p.team | 0]++;
+            for (const p of m.players) if (p.bot) { p.team = n[0] <= n[1] ? 0 : 1; n[p.team]++; }
+        }
+        for (const h of m.players.filter(p => !p.bot && !m.duel)) {
+            const r = m.players.find(p => p.bot && !p.nem && (!m.teams || p.team !== (h.team | 0)));
+            if (r) r.nem = h.id;
+        }
         cast(m);
         setupRound(m);
     }
@@ -6523,7 +6691,7 @@ function genScene(S){
             c.cd[1] = 9;
             burst(c.x, c.y, '#ffd23f', 48);
             for (const o of cars) {
-                if (o === c || o.dead || o.shield > 0)
+                if (o === c || o.dead || o.shield > 0 || mates(c, o))
                     continue;
                 const dx = o.x - c.x, dy = o.y - c.y, d = Math.hypot(dx, dy) || 1;
                 if (d < 250) {
@@ -6541,22 +6709,35 @@ function genScene(S){
             burst(c.x, c.y, '#29e7ff', 18);
         }
     }
-    function partyEnd(list) { const i = list.findIndex(x => x.id === party.myId); endRound(i === 0 || (i > 0 && i < 3 && list.length > 3), list.slice(0, 3).map(x => x.name)); }
+    function partyEnd(list) { if (me && me.spec) { fx = null; return; } const i = list.findIndex(x => x.id === party.myId), mine = list[i]; endRound(mine && mine.win != null ? mine.team === mine.win : i === 0 || (i > 0 && i < 3 && list.length > 3), list.slice(0, 3).map(x => x.name)); }
     function partyResults() {
-        const list = rankedCars().map(c => ({ id: c.pid, name: c.name, time: Math.round(c.out ? c.deathT : run.time), kills: c.kills, bot: c.isBot ? 1 : 0, pub: c.pub ? 1 : 0 }));
+        const list = rankedCars().filter(c => !c.spec).map(c => ({ id: c.pid, name: c.name, time: Math.round(c.out ? c.deathT : run.time), kills: c.kills, bot: c.isBot ? 1 : 0, pub: c.pub ? 1 : 0, team: c.team, alive: c.out ? 0 : 1 }));
+        let winTeam = null;
+        if (me.team != null) { // more survivors wins, then more knockouts
+            const sc = t => list.filter(r => r.team === t).reduce((n, r) => n + r.alive * 100 + r.kills, 0);
+            winTeam = sc(1) > sc(0) ? 1 : 0;
+            list.sort((a, b) => (b.team === winTeam) - (a.team === winTeam));
+            for (const r of list) r.win = winTeam;
+        }
         if (party.public)
             party.count = 15;
-        const w = party.players.find(p => p.id === list[0].id);
-        if (w)
-            w.wins++;
+        for (const w of party.players)
+            if (winTeam === null ? w.id === list[0].id : list.some(r => r.id === w.id && r.team === winTeam))
+                w.wins++;
         for (const r of list) {
             const p = party.players.find(p => p.id === r.id);
             r.wins = p ? p.wins : 0;
+        }
+        if (party.duel && list.length > 1) {
+            const win = list[0].id, lose = list[1].id, line = duelLine();
+            if (line.includes(win))
+                party.queue = [win, ...line.filter(id => id !== win && id !== lose), ...(line.includes(lose) ? [lose] : [])];
         }
         party.results = list;
         party.inRound = false;
         partyEnd(list);
         cast({ t: 'res', list, players: roster() });
+        if (party.duel) lobbyChanged();
     }
     const K = ['x', 'y', 'vx', 'vy', 'a', 'steer', 'grow', 'kills', 'score', 'dead', 'fall', 'shield', 'dash', 'charge', 'out', 'elimAt'];
     setInterval(() => {
@@ -6597,6 +6778,14 @@ function genScene(S){
     function fromHost(m) {
         if (!m)
             return;
+        if (m.t === 'freq') {
+            const from = m.from;
+            return onFriendReq(m.fid, m.name, () => sendTo(party.host_, { t: 'fok', to: from }));
+        }
+        if (m.t === 'fok') {
+            if (asked.has(m.fid)) { addFriend(m.fid, m.name); showToast('⭐ ' + clean(m.name)); }
+            return;
+        }
         if (m.t === 'you') {
             stopConnCountdown();
             party.myId = m.id;
@@ -6621,6 +6810,9 @@ function genScene(S){
         if (m.t === 'lobby') {
             party.players = m.players.map(p => (Object.assign(Object.assign({}, p), { name: clean(p.name) })));
             party.busy = m.busy;
+            party.teams = !!m.teams;
+            party.duel = !!m.duel;
+            party.pair = Array.isArray(m.pair) ? m.pair.map(clean) : null;
             if (page === 'lobby' || page === 'pres')
                 render();
             return;
@@ -6749,7 +6941,31 @@ function genScene(S){
         }
         parts = parts.filter(p => p.t > 0);
     }
+    const TEAM_COL = ['#39ff88', '#ff4d6d'];
+    const teamName = t => t ? P2('الأحمر', 'Red') : P2('الأخضر', 'Green');
+    const mates = (a, b) => !!party && a.team != null && a.team === b.team;
+    function shareMyCar() {
+        if (!party) return;
+        if (!party.host) return sendTo(party.host_, { t: 'car', style: carStyle });
+        const p = party.players.find(p => p.id === party.myId);
+        if (p) { p.style = carStyle; lobbyChanged(); }
+    }
+    // duel mode: two fighters, everyone else watches; the winner stays and the loser goes to the back of the line
+    function duelLine() {
+        const ids = party.players.map(p => p.id), q = (party.queue || []).filter(id => ids.includes(id));
+        return party.queue = q.concat(ids.filter(id => !q.includes(id)));
+    }
+    const duelPair = () => duelLine().slice(0, 2).map(id => party.players.find(p => p.id === id).name);
+    function teamButtons() {
+        if (!party) return '';
+        const mine = party.players.find(p => p.id === party.myId);
+        return (party.host ? btn('pt_mode', party.duel ? P2('🥊 اللعب: تحدي ١ ضد ١', '🥊 Mode: 1 vs 1 duel') : party.teams ? P2('⚔️ اللعب: فرق (أصحاب ضد أعداء)', '⚔️ Mode: teams') : P2('🔥 اللعب: كل واحد لنفسه', '🔥 Mode: everyone for themselves')) : '')
+            + (party.teams && mine ? `<button data-a="pt_team" style="border-color:${TEAM_COL[mine.team | 0]};color:${TEAM_COL[mine.team | 0]}">● ${P2('فريقي: {t} (دوس للتغيير)', 'My team: {t} (tap to switch)', { t: teamName(mine.team) })}</button>` : '');
+    }
+    function toggleTeam(p) { p.team = p.team ? 0 : 1; lobbyChanged(); }
     function isFriend(c) {
+        if (party && me && me.team != null)
+            return c !== me && c.team === me.team;
         if (!party || c === me || c.isBot || !me)
             return false;
         return !me.pub && !c.pub;
@@ -6771,20 +6987,25 @@ function genScene(S){
             return `<h2>👥 ${P2('العب مع صحابك', 'Play with friends')}</h2>
     <input data-f="name" maxlength="12" placeholder="${P2('اسمك', 'Your name')}" value="${pName ? clean(pName) : ''}" style="${inp}">
     ${err}
+    ${friendsCard()}
     ${btn('pt_host', pBusy ? '…' : P2('➕ اعمل غرفة', '➕ Create room'), 'big', pBusy)}
     ${btn('pt_quick', P2('🌍 العب مع ناس من برة', '🌍 Public match'), '', pBusy)}
-    <input data-f="code" maxlength="6" placeholder="${P2('كود صاحبك', 'Friend code')}" value="${joinCode.replace(/[^A-Za-z0-9]/g, '')}" style="${inp};text-transform:uppercase;letter-spacing:4px" dir="ltr">
+    <input data-f="code" maxlength="6" placeholder="${P2('كود صاحبك', 'Friend code')}" value="${(joinCode || (() => { try { return localStorage.getItem('tdc_join') || ''; } catch (e) { return ''; } })()).replace(/[^A-Za-z0-9]/g, '')}" style="${inp};text-transform:uppercase;letter-spacing:4px" dir="ltr">
     ${btn('pt_join', P2('🔑 ادخل بالكود', '🔑 Join'), '', pBusy)}${btn('pt_leave', t('back'))}`;
         const rows = a => a.map((x, i) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:8px;background:${x.id === party.myId ? 'rgba(41,231,255,.2)' : 'rgba(255,255,255,.05)'}">${x.h(i)}</div>`).join('');
         const startBtn = party.host ? btn('pt_start', P2('▶ ابدأ الدور', '▶ Start round') , 'big') : `<div class="card" style="text-align:center">${party.busy ? P2('فيه دور شغال، هتدخل اللي بعده', 'Round in progress, you join the next one') : P2('مستني صاحب الغرفة يبدأ…', 'Waiting for the host to start…')}</div>`;
         if (page === 'pres' && party.results)
-            return `<h2>🏁 ${P2('النتيجة', 'Results')}</h2><div class="card" style="text-align:center;padding:6px 10px"><div dir="ltr" style="font:900 20px system-ui;letter-spacing:4px;color:#ffd23f">${party.code}</div><small id="pt-ret">${P2('رجوع لنفس الغرفة بعد {n} ثانية', 'Returning to room in {n}s', { n: Math.max(0, retLeft || 6) })}</small></div><div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>${friendBoard()}<div class="card">${rows(party.results.map(r => ({ id: r.id, h: i => `<span>${['🥇', '🥈', '🥉'][i] || i + 1} ${r.bot ? '🤖 ' : ''}${nm(r.name)}</span><span style="color:#ffd23f">⏱ ${r.time}s · 💥 ${r.kills} · 🏆 ${r.wins}</span>` })))}</div>${startBtn}${btn('pt_lobby', '↩ ' + P2('رجوع للغرفة', 'Return to room'))}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}`;
+            return `<h2>🏁 ${P2('النتيجة', 'Results')}</h2><div class="card" style="text-align:center;padding:6px 10px"><div dir="ltr" style="font:900 20px system-ui;letter-spacing:4px;color:#ffd23f">${party.code}</div><small id="pt-ret">${P2('رجوع لنفس الغرفة بعد {n} ثانية', 'Returning to room in {n}s', { n: Math.max(0, retLeft || 6) })}</small></div><div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>${party.results[0] && party.results[0].win != null ? `<div class="card" style="text-align:center;font-weight:900;color:${TEAM_COL[party.results[0].win]}">🏆 ${P2('فاز الفريق {t}', '{t} team wins', { t: teamName(party.results[0].win) })}</div>` : ''}${friendBoard()}<div class="card">${rows(party.results.map(r => ({ id: r.id, h: i => `<span>${['🥇', '🥈', '🥉'][i] || i + 1} ${nm(r.name)}</span><span style="color:#ffd23f">⏱ ${r.time}s · 💥 ${r.kills} · 🏆 ${r.wins}</span>` })))}</div>${startBtn}${btn('pt_lobby', '↩ ' + P2('رجوع للغرفة', 'Return to room'))}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}`;
         return `<h2>👥 ${P2('الغرفة', 'Room')}</h2><div class="card" style="text-align:center"><div dir="ltr" style="font:900 30px system-ui;letter-spacing:6px;color:#ffd23f;user-select:text;-webkit-user-select:text">${party.code}</div><small>${party.players.length}/${MAX_P}${party.host ? ' · ' + P2('سيب اللعبة مفتوحة طول الدور', 'keep the game open during rounds') : ''}</small></div>
     <div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>
+    ${teamButtons()}
+    ${party.duel ? `<div class="card" style="text-align:center;color:#ffd23f;font-weight:900">🥊 ${P2('التحدي الجاي', 'Next duel')}: ${(party.host ? duelPair() : party.pair || []).map(n => nm(n)).join(' ⚔️ ') }${(party.host ? duelPair() : party.pair || []).length < 2 ? ' ⚔️ 🤖' : ''}<br><small>${P2('الكسبان يفضل، والخسران يتفرج', 'Winner stays, loser watches')}</small></div>` : ''}
+    ${btn('pt_garage', P2('🚗 غيّر عربيتك (الغرفة هتفضل)', '🚗 Change your car'))}
+    ${party.public ? '' : friendsCard()}
     ${btn('pt_share', P2('📤 ابعت رابط الدعوة لصحابك', '📤 Send invite link'))}
     ${party.host && !party.public ? `<div class="card" style="text-align:center;color:#ffd23f">🎁 ${P2('خد {m} عن كل صاحب جديد يدخل (لحد {n} في اليوم)', 'Get {m} for each new friend who joins (up to {n} a day)', { m: money(INVITE), n: INVITE_DAY })}</div>` : ''}
     ${party.host && !party.public ? btn('pt_public', P2('🌍 افتحها للاعبين من برة', '🌍 Open to public players')) : ''}
-    <div class="card">${rows(party.players.map(p => ({ id: p.id, h: () => `<span style="color:${COL.includes(p.col) ? p.col : '#fff'}">● ${nm(p.name)}</span><span>🏆 ${+p.wins || 0}</span>` })))}</div>${startBtn}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}`;
+    <div class="card">${rows(party.players.map(p => ({ id: p.id, h: () => `<span style="color:${party.teams ? TEAM_COL[p.team | 0] : COL.includes(p.col) ? p.col : '#fff'}">● ${nm(p.name)}${addBtn(p)}</span><span>🏆 ${+p.wins || 0}</span>` })))}</div>${startBtn}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}`;
     }
     async function share() {
         if (!party)
@@ -6827,7 +7048,137 @@ function genScene(S){
         else
             copy();
     }
+    // ---------- friends list: add once, then invite with one tap (no codes), works while both have the game open ----------
+    const cleanId = v => /^[a-z0-9]{16}$/.test(v) ? v : '';
+    let myFid = '', friends = [], online = {}, presence = null, presBusy = false, asked = new Set(), inviteQueue = null;
+    try {
+        myFid = cleanId(localStorage.getItem('tdc_fid')) || Array.from(crypto.getRandomValues(new Uint8Array(16)), v => (v % 36).toString(36)).join('');
+        localStorage.setItem('tdc_fid', myFid);
+        friends = (JSON.parse(localStorage.getItem('tdc_friends')) || []).filter(f => cleanId(f.id)).slice(0, 30);
+    }
+    catch (e) { }
+    const saveFriends = () => { try { localStorage.setItem('tdc_friends', JSON.stringify(friends)); } catch (e) { } };
+    const isMyFriend = id => friends.some(f => f.id === id);
+    function addFriend(id, name) {
+        if (!cleanId(id) || id === myFid) return;
+        friends = friends.filter(f => f.id !== id);
+        friends.push({ id, name: clean(name) });
+        saveFriends(); online[id] = true; startPresence(); refreshRoom();
+    }
+    const refreshRoom = () => { if (page === 'party' || page === 'lobby') render(); };
+    function popup(text, yes, onYes) {
+        let e = document.getElementById('fr-pop');
+        if (e) e.remove();
+        e = document.createElement('div'); e.id = 'fr-pop'; e.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        const t_ = document.createElement('div'), a = document.createElement('button'), b = document.createElement('button');
+        t_.textContent = text; a.textContent = yes; b.textContent = P2('لا', 'No'); a.className = 'yes';
+        a.onclick = () => { e.remove(); audio(); onYes(); };
+        b.onclick = () => e.remove();
+        e.append(t_, a, b); document.body.appendChild(e);
+        tone(880, 1320, .25, 'triangle', .12); buzz(60);
+        setTimeout(() => e.remove(), 25000);
+    }
+    function startPresence() {
+        if (presBusy || (presence && !presence.destroyed)) return;
+        presBusy = true;
+        loadPeer().then(() => {
+            presBusy = false;
+            const me_ = new window.Peer(PRE + 'u-' + myFid, PEER_CFG);
+            presence = me_;
+            me_.on('error', e => { if (e && e.type === 'unavailable-id') me_.destroy(); });
+            me_.on('disconnected', () => setTimeout(() => { if (!me_.destroyed && me_.disconnected) try { me_.reconnect(); } catch (_) { } }, 2000));
+            me_.on('connection', c => c.on('data', m => {
+                if (!m || m.t !== 'inv') return;
+                const f = friends.find(f => f.id === m.fid), code = cleanRoomCode(m.code);
+                if (!f || code.length !== 6) return; // only people on my list can reach me
+                if (state === 'play' && !over) { inviteQueue = { f, code, at: Date.now() }; showToast('📩 ' + f.name); return; }
+                showInvite(f, code);
+            }));
+        }).catch(() => { presBusy = false; });
+    }
+    function showInvite(f, code) {
+        popup('📩 ' + P2('{v} بيدعوك تلعب معاه', '{v} invites you to play', { v: f.name }), P2('ادخل', 'Join'), () => {
+            if (party) leaveRoom();
+            joinCode = code; go('party'); openRoom(false);
+        });
+    }
+    // opens a short connection to a friend's presence id; answers false if his game is closed
+    function reach(id, msg) {
+        return new Promise(res => {
+            if (!presence || !presence.open) return res(false);
+            const c = presence.connect(PRE + 'u-' + id, { serialization: 'json' });
+            let done = false;
+            const end = ok => { if (done) return; done = true; setTimeout(() => { try { c.close(); } catch (_) { } }, 1200); res(ok); };
+            c.on('open', () => { if (msg) c.send(msg); end(true); });
+            c.on('error', () => end(false));
+            setTimeout(() => end(false), 4000);
+        });
+    }
+    setInterval(() => {
+        if (inviteQueue && !(state === 'play' && !over)) {
+            const q = inviteQueue; inviteQueue = null;
+            if (Date.now() - q.at < 180000) showInvite(q.f, q.code);
+        }
+    }, 1000);
+    setInterval(() => {
+        if (!friends.length) return;
+        startPresence();
+        if (document.hidden || (page !== 'party' && page !== 'lobby')) return;
+        for (const f of friends) reach(f.id).then(ok => {
+            if (!!online[f.id] !== ok) { online[f.id] = ok; if (document.activeElement && document.activeElement.tagName === 'INPUT') return; refreshRoom(); }
+        });
+    }, 6000);
+    if (friends.length) setTimeout(startPresence, 1500);
+    async function inviteFriend(id) {
+        startPresence();
+        if (!party) await openRoom(true);
+        for (let i = 0; i < 40 && !(party && party.ready && presence && presence.open); i++) await new Promise(r => setTimeout(r, 300));
+        if (!party || !party.ready) return;
+        const ok = await reach(id, { t: 'inv', fid: myFid, code: party.code });
+        online[id] = ok;
+        showToast(ok ? P2('✔ الدعوة اتبعتت', '✔ Invite sent') : P2('صاحبك مش فاتح اللعبة دلوقتي', 'Your friend does not have the game open'));
+        refreshRoom();
+    }
+    function friendsCard() {
+        if (!friends.length)
+            return `<div class="card" style="text-align:center;font-size:12px">⭐ ${P2('العب مرة مع صاحبك بالكود، ودوس ➕ جنب اسمه، وبعدها ادعوه من هنا على طول', 'Play once with a friend using a code, tap ➕ next to his name, then invite him from here')}</div>`;
+        return `<div class="card"><b style="color:#ffd23f">⭐ ${P2('أصحابي', 'My friends')}</b>${friends.map(f => `<div style="display:flex;align-items:center;gap:6px;padding:3px 0"><span style="flex:1">${online[f.id] ? '🟢' : '⚪'} ${clean(f.name)}</span><button data-a="pt_finv:${f.id}" style="width:auto;padding:6px 12px">📩 ${P2('ادعوه', 'Invite')}</button><button data-a="pt_fdel:${f.id}" style="width:auto;padding:6px 10px" aria-label="${P2('امسح', 'Remove')}">✕</button></div>`).join('')}</div>`;
+    }
+    const addBtn = p => !p.fid || p.id === party.myId || isMyFriend(p.fid) ? (p.fid && isMyFriend(p.fid) ? ' ⭐' : '') : ` <button data-a="pt_fadd:${String(p.id).replace(/[^\w-]/g, '')}" style="width:auto;padding:3px 9px;margin:0 4px">➕ ${P2('ضيفه', 'Add')}</button>`;
+    function friendAsk(pid) {
+        const p = party && party.players.find(p => String(p.id) === pid);
+        if (!p || !p.fid) return;
+        asked.add(p.fid);
+        if (party.host) sendTo(party.conns.get(p.id), { t: 'freq', fid: myFid, name: pName, from: 'host' });
+        else sendTo(party.host_, { t: 'freq', to: pid });
+        showToast(P2('✔ طلب الصداقة اتبعت', '✔ Friend request sent'));
+    }
+    function onFriendReq(fid, name, reply) {
+        if (!cleanId(fid)) return;
+        if (isMyFriend(fid)) return reply();
+        popup('⭐ ' + P2('{v} عايز يضيفك صديق', '{v} wants to be your friend', { v: clean(name) }), P2('موافق', 'Accept'), () => { addFriend(fid, name); reply(); });
+    }
+    // host side: passes requests between players, filling in the sender itself
+    function hostFriendMsg(pl, m) {
+        if (m.to === 'host') {
+            const answer = () => sendTo(party.conns.get(pl.id), { t: 'fok', from: 'host', fid: myFid, name: pName });
+            if (m.t === 'freq') onFriendReq(pl.fid, pl.name, answer);
+            else if (asked.has(pl.fid)) addFriend(pl.fid, pl.name);
+            return;
+        }
+        const to = party.conns.get(m.to);
+        if (to && pl.fid) sendTo(to, { t: m.t, fid: pl.fid, name: pl.name, from: pl.id });
+    }
     function partyAct(a) {
+        if (a.startsWith('pt_fadd:'))
+            return friendAsk(a.slice(8));
+        if (a.startsWith('pt_finv:'))
+            return inviteFriend(cleanId(a.slice(8)));
+        if (a.startsWith('pt_fdel:')) {
+            friends = friends.filter(f => f.id !== a.slice(8));
+            saveFriends();
+            return render();
+        }
         if (a === 'pt_open') {
             pErr = '';
             loadPeer().catch(() => { });
@@ -6835,8 +7186,33 @@ function genScene(S){
         }
         if (a === 'pt_host')
             return openRoom(true);
-        if (a === 'pt_join')
+        if (a === 'pt_join') {
+            const i = ui.querySelector('input[data-f=code]');
+            if (i && i.value) joinCode = i.value;
             return openRoom(false);
+        }
+        if (a === 'pt_mode') {
+            if (party && party.host && !party.inRound) {
+                if (party.duel) party.duel = false;
+                else if (party.teams) { party.teams = false; party.duel = true; }
+                else party.teams = true;
+                lobbyChanged();
+            }
+            return;
+        }
+        if (a === 'pt_team') {
+            if (!party) return;
+            if (party.host) toggleTeam(party.players.find(p => p.id === party.myId));
+            else sendTo(party.host_, { t: 'team' });
+            return;
+        }
+        if (a === 'pt_garage') {
+            if (!party || party.inRound) return;
+            clearRoomReturn();
+            start();
+            state = 'menu';
+            return go('garage');
+        }
         if (a === 'pt_start')
             return hostStart();
         if (a === 'pt_quick')

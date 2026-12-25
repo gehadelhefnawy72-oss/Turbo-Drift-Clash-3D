@@ -647,6 +647,10 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
 #spec-panel button.on{background:#0f766e;box-shadow:0 0 12px #39ff88}
 #spec-panel button:disabled{opacity:.45;cursor:default}
 </style>
+<style>
+/* every menu sits exactly in the middle of the screen */
+#ui .screen.screen.screen:not(.home):not(.garage){justify-content:safe center!important;align-content:safe center!important}
+</style>
 <div id="ui"></div>
 <div id="rotate-lock" dir="rtl" role="dialog" aria-label="Rotate phone to landscape">
   <div class="ph-icon">
@@ -666,15 +670,18 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     // Mix of modern luxury colors & vintage retro tones so every race looks rich and colorful!
     const COL = ['#ff2e63', '#ffd23f', '#34d399', '#a855f7', '#ff7a2f', '#38bdf8', '#f5ebd1', '#14b8a6', '#f9a8d4', '#a3e635', '#3b82f6', '#fbbf24', '#e879f9', '#ef4444', '#10b981', '#fb7185'];
     // old, classic and modern are interleaved so every race has all three
-    const ERAS = { old: ['sedan', 'beetle', 'vintage', 'brass', 'roadster'], mid: ['hatch', 'wagon', 'pickup', 'van', 'muscle', 'wedge'], new: ['suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper'] };
-    const STYLES = ['sedan', 'beetle', 'hatch', 'wagon', 'pickup', 'van', 'vintage', 'brass', 'roadster', 'muscle', 'wedge', 'suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper'];
+    const ERAS = { old: ['sedan', 'beetle', 'vintage', 'brass', 'roadster'], mid: ['hatch', 'wagon', 'pickup', 'van', 'muscle', 'wedge'], new: ['suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper'], lux: ['grand', 'royal', 'gold'] };
+    const STYLES = ['sedan', 'beetle', 'hatch', 'wagon', 'pickup', 'van', 'vintage', 'brass', 'roadster', 'muscle', 'wedge', 'suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper', 'grand', 'royal', 'gold'];
     const CAR_PRICE = {
         sedan: 0, beetle: 500, hatch: 700, wagon: 900, pickup: 1100, van: 1300, vintage: 1500,
         brass: 1800, roadster: 2100, muscle: 2500, wedge: 2900, suv: 3200, police: 3500,
         ev: 4000, tesla: 5000, gclass: 6000, cyber: 7000, concept: 7800, formula: 8500,
-        lambo: 9200, bugatti: 9600, hyper: 10000
+        lambo: 9200, bugatti: 9600, hyper: 10000, grand: 15000, royal: 25000, gold: 40000
     };
     const STYLE_META = {
+        grand: { icon: '🥂', en: 'Grand Coupe', ar: 'كوبيه فاخرة', es: 'Grand Coupe', pt: 'Grand Coupe', fr: 'Grand Coupe' },
+        royal: { icon: '👑', en: 'Royal Limousine', ar: 'ليموزين ملكي', es: 'Royal Limousine', pt: 'Royal Limousine', fr: 'Royal Limousine' },
+        gold: { icon: '💰', en: 'Golden Supercar', ar: 'سوبر دهب', es: 'Golden Supercar', pt: 'Golden Supercar', fr: 'Golden Supercar' },
         formula: { icon: '🏁', en: 'Formula', ar: 'فورمولا', es: 'Fórmula', pt: 'Fórmula', fr: 'Formule' },
         vintage: { icon: '🎩', en: '1920s Classic', ar: 'أنتيكة', es: 'Antiguo', pt: 'Antigo', fr: 'Ancienne' },
         van: { icon: '🚐', en: 'Camper Van', ar: 'ڤان قديم', es: 'Furgoneta', pt: 'Kombi', fr: 'Van' },
@@ -2795,6 +2802,9 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         vintage: { body: [[-1.0, .38], [1.1, .38], [1.1, .74], [.3, .78], [-1.0, .8]], bw: [.46, .44], glass: [[-.9, .78], [.18, .76], [.16, 1.3], [-.88, 1.32]], gw: [.45, .42], roof: [[-1.0, 1.28], [.3, 1.26], [.24, 1.4], [-.94, 1.42]], rw: [.5, .46], wheel: [.78, .36, .18] },
         van: { body: [[-1.12, .3], [1.12, .3], [1.16, .62], [1.02, .8], [-1.12, .8]], bw: [.64, .62], glass: [[-1.04, .78], [1.0, .78], [.86, 1.24], [-1.02, 1.26]], gw: [.62, .56], roof: [[-1.08, 1.22], [.9, 1.22], [.76, 1.42], [-1.0, 1.44]], rw: [.58, .5], wheel: [.72, .3, .3] },
         police: { body: [[-1.18, .28], [1.16, .28], [1.2, .56], [.98, .66], [-.98, .7], [-1.18, .6]], bw: [.64, .58], glass: [[-.68, .68], [.46, .68], [.18, 1.06], [-.44, 1.08]], gw: [.54, .44], roof: [[-.48, 1.04], [.22, 1.03], [.12, 1.14], [-.4, 1.15]], rw: [.46, .4], wheel: [.74, .3, .3] },
+        grand: { body: [[-1.2, .27], [1.24, .27], [1.28, .5], [1.1, .64], [.3, .72], [-.95, .74], [-1.2, .6]], bw: [.66, .6], glass: [[-.8, .73], [.26, .71], [-.06, 1.04], [-.5, 1.07]], gw: [.54, .42], roof: [[-.54, 1.02], [-.04, 1.0], [-.16, 1.11], [-.46, 1.12]], rw: [.44, .38], wheel: [.78, .32, .3] },
+        royal: { body: [[-1.34, .29], [1.3, .29], [1.34, .66], [1.18, .76], [-1.12, .78], [-1.34, .7]], bw: [.66, .62], glass: [[-.98, .77], [.6, .76], [.36, 1.17], [-.86, 1.19]], gw: [.58, .5], roof: [[-.9, 1.15], [.4, 1.14], [.3, 1.27], [-.82, 1.28]], rw: [.54, .48], wheel: [.86, .32, .3] },
+        gold: { body: [[-1.16, .22], [1.24, .19], [1.28, .32], [.56, .6], [-.34, .72], [-1.16, .68]], bw: [.72, .6], glass: [[-.6, .68], [.56, .58], [.06, .98], [-.34, 1.0]], gw: [.5, .34], roof: [[-.36, .98], [.07, .97], [.0, 1.04], [-.32, 1.05]], rw: [.36, .3], wheel: [.74, .3, .32] },
         hyper: { body: [[-1.12, .24], [1.18, .2], [1.2, .34], [.5, .62], [-.3, .7], [-1.12, .66]], bw: [.64, .56], glass: [[-.62, .66], [.52, .6], [.04, .96], [-.34, .98]], gw: [.48, .34], roof: [[-.36, .96], [.05, .95], [-.02, 1.01], [-.32, 1.02]], rw: [.36, .3], wheel: [.7, .27, .28] },
         suv: { body: [[-1.1, .3], [1.12, .3], [1.14, .66], [1.0, .76], [-1.1, .78]], bw: [.66, .62], glass: [[-1.04, .76], [.54, .76], [.32, 1.22], [-1.0, 1.24]], gw: [.6, .52], roof: [[-1.04, 1.2], [.36, 1.2], [.28, 1.33], [-1.0, 1.34]], rw: [.55, .5], wheel: [.7, .33, .33] },
         muscle: { body: [[-1.18, .28], [1.18, .28], [1.2, .58], [.9, .66], [-1.0, .72], [-1.18, .68]], bw: [.66, .6], glass: [[-.82, .7], [.24, .66], [-.04, 1.03], [-.44, 1.05]], gw: [.54, .42], roof: [[-.48, 1.0], [-.02, .99], [-.12, 1.09], [-.42, 1.1]], rw: [.44, .4], wheel: [.74, .31, .31] },
@@ -2823,7 +2833,8 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     function car(c) {
         const r = rad(c), st = c.style || 'hyper', d = MODELS[st] || MODELS.hyper, md = (c === me ? carMod : (c.mod || DEFAULT_MOD));
         const fin = FINISH_OPTS[md.finish | 0] || FINISH_OPTS[0];
-        const basePaint = (st === 'cyber' && c === me && paint === 0 && trophy < 0) ? '#cbd5e1' : c.col;
+        const LUX_COL = { gold: '#ffc61a', royal: '#171a26', grand: '#7a1024' };
+        const basePaint = LUX_COL[st] && !(c === me && (paint !== 0 || trophy >= 0)) ? LUX_COL[st] : (st === 'cyber' && c === me && paint === 0 && trophy < 0) ? '#cbd5e1' : c.col;
         const col = shade(basePaint, fin.k), bSpec = fin.s, tt = c.twoTone || '#f8fafc';
         const tintO = TINT_OPTS[md.tint | 0] || TINT_OPTS[0];
         const stO = STANCE_OPTS[md.stance | 0] || STANCE_OPTS[0];
@@ -2973,6 +2984,25 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             }
         }
         // Model-specific iconic trim
+        { // real-car details on every model: side mirrors, door seam and handle
+            const hwB = d.bw[0], mx_ = d.glass[1][0] - .04, my_ = d.glass[0][1] + .08;
+            for (const sz of [-1, 1]) {
+                part(mx_, my_, sz * (hwB + .09), .1, .09, .12, col, 0, .9);
+                part(-.05, my_ - .26, sz * (hwB + .004), .018, .3, .012, '#0a0e18', .4);
+                part(-.2, my_ - .14, sz * (hwB + .012), .14, .028, .018, '#e2e8f0', .2, 1);
+            }
+        }
+        if (st === 'grand' || st === 'royal' || st === 'gold') {
+            const F_ = d.body[1][0], hwB = d.bw[0], trim = st === 'gold' ? '#ffd23f' : '#e8eef7';
+            for (const sz of [-1, 1])
+                part(0, .4, sz * (hwB + .006), F_ * 1.7, .045, .016, trim, .2, 1); // chrome / gold belt line
+            for (let i = -3; i <= 3; i++)
+                part(F_ + .055, .45, i * .065, .025, .22, .024, trim, .25, 1); // tall grille
+            part(F_ - .06, st === 'gold' ? .47 : .8, 0, .05, .12, .05, '#ffd23f', .4, 1); // hood ornament
+            if (st === 'royal')
+                for (const sz of [-.48, .48])
+                    part(1.12, .9, sz, .03, .24, .03, '#e8eef7', .2, 1), part(1.06, .99, sz, .12, .08, .012, '#ff2848', .4);
+        }
         if (st === 'hyper') {
             for (const sz of [-.4, .4])
                 part(-.95, .8, sz, .08, .26, .05, '#0f1424');
@@ -3253,6 +3283,9 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         concept: ['#3512a8', '#1a0760', '#7cffcb', '#ff5cf4', '#b8a6ff', 3, 4, 4, 3, 1],
         formula: ['#15171c', '#070809', '#ff1e1e', '#ffe600', '#d0d0d0', 2, 2, 3, 4, 2],
         lambo: ['#ffc400', '#141414', '#ffe14a', '#ff6a00', '#2a2a2a', 2, 4, 1, 3, 2],
+        grand: ['#3b0d17', '#1c060b', '#f5d0a0', '#ffffff', '#f3e8d8', 2, 1, 4, 4, 1],
+        royal: ['#0b0b10', '#050507', '#ffd23f', '#ffffff', '#efe6d2', 2, 1, 4, 4, 1],
+        gold: ['#d4a017', '#7a5200', '#fff2b0', '#ffffff', '#fde68a', 2, 1, 4, 4, 1],
         bugatti: ['#0a3fbf', '#05205f', '#9fe8ff', '#ffffff', '#e8eef7', 2, 1, 4, 4, 1],
         hyper: ['#1b0b2e', '#0b0416', '#ff2e88', '#29e7ff', '#ffd23f', 2, 4, 4, 3, 2]
     };
@@ -4898,6 +4931,13 @@ function arenaWorld(A){
         }
         text('🔥 ' + P2('بداية نار', 'FIRE START') + ' ' + Math.ceil(15 - fireT), W / 2, Math.max(56, H * .165), Math.max(13, H * .05), '#ffb21a');
     }
+    let koSeen = 0;
+    function koPopup() {
+        if (!party || !me || state !== 'play') { koSeen = 0; return; }
+        const n = me.kills | 0;
+        if (n > koSeen && !over) { msg = '💥 ' + P2('وقّعت واحد! +{m}', 'Knockout! +{m}', { m: money(50) }); msgT = 1.6; sfxChime([659.25, 880, 1046.5], 40, .18, .08); }
+        koSeen = n;
+    }
     function extraFx(dt) {
         if (state !== 'play' || over || me.dead)
             return;
@@ -4989,6 +5029,7 @@ function arenaWorld(A){
             drawRealisticCockpit();
         }
         extraFx(dt);
+        koPopup();
         if (state === 'play' && !over && !me.dead)
             fireStart(dt);
             edgeWarn(dt);
@@ -5422,11 +5463,11 @@ function arenaWorld(A){
                 return `<button data-a="mod_${cat}_${i}" class="gchip ${on ? 'sel' : ''}" style="opacity:${ow ? 1 : can ? .96 : .62};border-color:${on ? '#29e7ff' : can ? '#ffd23f' : 'rgba(148,163,184,.25)'}">${sw || ''}<span>${mName(o)}</span><small style="color:${ow ? (on ? '#34d399' : '#94a3b8') : can ? '#ffd23f' : '#94a3b8'}">${ow ? (on ? '★ ✔' : '✔') : money(o.p)}</small></button>`;
             };
             const tabs = `<div class="gtabs"><button data-a="gtab_cars" class="${garageTab === 'cars' ? 'sel' : ''}">🚗 ${P2('العربيات', 'Cars')}</button><button data-a="gtab_tune" class="${garageTab === 'tune' ? 'sel' : ''}">🔧 ${P2('تعديل وتطوير', 'Tune & Mods')}</button></div>`;
-            const SPEC = { sedan: [90, 1050], beetle: [60, 840], hatch: [105, 920], wagon: [120, 1350], pickup: [140, 1600], van: [95, 1500], vintage: [45, 900], brass: [24, 750], roadster: [85, 1000], muscle: [425, 1700], wedge: [320, 1250], suv: [380, 2300], police: [370, 1950], ev: [350, 1850], tesla: [670, 2160], gclass: [585, 2500], cyber: [845, 3100], concept: [900, 1600], formula: [1000, 800], lambo: [770, 1575], bugatti: [1500, 1995], hyper: [1600, 1400] };
+            const SPEC = { grand: [635, 2150], royal: [600, 2700], gold: [1100, 1500], sedan: [90, 1050], beetle: [60, 840], hatch: [105, 920], wagon: [120, 1350], pickup: [140, 1600], van: [95, 1500], vintage: [45, 900], brass: [24, 750], roadster: [85, 1000], muscle: [425, 1700], wedge: [320, 1250], suv: [380, 2300], police: [370, 1950], ev: [350, 1850], tesla: [670, 2160], gclass: [585, 2500], cyber: [845, 3100], concept: [900, 1600], formula: [1000, 800], lambo: [770, 1575], bugatti: [1500, 1995], hyper: [1600, 1400] };
             const [bhp, kg] = SPEC[carStyle] || SPEC.sedan, hp = Math.round(bhp * (1 + (carMod.spd | 0) * .06 + (carMod.acc | 0) * .04)), vmax = Math.round(Math.min(480, 62 * Math.pow(hp, .29))), zero = Math.max(1.9, 9.5 * Math.pow(kg / hp / 8, .6)).toFixed(1);
             const spec = `<div class="card" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:10px;gap:4px">${[['🐎', hp, P2('حصان', 'HP')], ['🏁', vmax, P2('كم/س', 'km/h')], ['⏱', zero, P2('ث (0-100)', 's (0-100)')], ['⚖️', kg, P2('كجم', 'kg')]].map(x => `<div>${x[0]}<br><b style="font-size:15px;color:#ffd23f">${x[1]}</b><br>${x[2]}</div>`).join('')}</div>`;
             const stats = spec + `<div class="card gstats">${statBar(P2('السرعة', 'Speed'), cs.spd)}${statBar(P2('التسارع', 'Accel'), cs.acc)}${statBar(P2('الثبات', 'Grip'), cs.grp)}${statBar(P2('القوة', 'Armor'), cs.arm)}</div>`;
-            const carsHtml = `${[['old', 'قديمة', 'Old'], ['mid', 'متوسطة', 'Classic'], ['new', 'حديثة وكهرباء', 'Modern & EV']].map(([e, ar, en]) => `<small style="text-align:center;color:#ffd23f">${P2(ar, en)}</small><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px">${ERAS[e].map(s => { const ow = isCarOwned(s), pr = CAR_PRICE[s] || 0, can = !ow && coins >= pr; return `<button data-a="style_${s}" class="${carStyle === s ? 'sel' : ''}" style="padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:${ow ? 1 : can ? .95 : .62};border-color:${carStyle === s ? '#38bdf8' : can ? '#ffd23f' : ow ? 'rgba(56,189,248,.35)' : 'rgba(148,163,184,.28)'}"><span style="font-size:17px">${STYLE_META[s].icon}</span><small style="font-size:9.5px;line-height:1.25">${STYLE_META[s][lang] || STYLE_META[s].en}</small><small style="font-size:9px;font-weight:900;color:${ow ? '#34d399' : can ? '#ffd23f' : '#94a3b8'}">${ow ? (carStyle === s ? '★ ✔' : '✔') : '🔒 ' + money(pr)}</small></button>`; }).join('')}</div>`).join('')}
+            const carsHtml = `${[['old', 'قديمة', 'Old'], ['mid', 'متوسطة', 'Classic'], ['new', 'حديثة وكهرباء', 'Modern & EV'], ['lux', 'فخمة للأغنيا 👑', 'Luxury VIP 👑']].map(([e, ar, en]) => `<small style="text-align:center;color:#ffd23f">${P2(ar, en)}</small><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px">${ERAS[e].map(s => { const ow = isCarOwned(s), pr = CAR_PRICE[s] || 0, can = !ow && coins >= pr; return `<button data-a="style_${s}" class="${carStyle === s ? 'sel' : ''}" style="padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:${ow ? 1 : can ? .95 : .62};border-color:${carStyle === s ? '#38bdf8' : can ? '#ffd23f' : ow ? 'rgba(56,189,248,.35)' : 'rgba(148,163,184,.28)'}"><span style="font-size:17px">${STYLE_META[s].icon}</span><small style="font-size:9.5px;line-height:1.25">${STYLE_META[s][lang] || STYLE_META[s].en}</small><small style="font-size:9px;font-weight:900;color:${ow ? '#34d399' : can ? '#ffd23f' : '#94a3b8'}">${ow ? (carStyle === s ? '★ ✔' : '✔') : '🔒 ' + money(pr)}</small></button>`; }).join('')}</div>`).join('')}
     <small style="text-align:center;color:#ffd23f">👹 ${P2('جوايز الوحش', 'Beast prizes')} ${Math.min(10, beasts.length)}/10</small>
     <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px">${TROPHY.map((q, i) => `<button data-a="trophy${i}" class="${trophy === i ? 'sel' : ''}" ${i < beasts.length ? '' : 'disabled'} style="padding:6px 2px"><span style="font-size:17px">${i < beasts.length ? STYLE_META[q[0]].icon : '🔒'}</span><small style="color:${q[2]};font-size:9px">${P2('مدينة {n}', 'City {n}', { n: i * 10 + 10 })}</small></button>`).join('')}</div>`;
             const spLv = carMod.spd | 0, acLv = carMod.acc | 0, spC = tuneCost('spd'), acC = tuneCost('acc');
@@ -6709,7 +6750,21 @@ function arenaWorld(A){
             burst(c.x, c.y, '#29e7ff', 18);
         }
     }
-    function partyEnd(list) { if (me && me.spec) { fx = null; return; } const i = list.findIndex(x => x.id === party.myId), mine = list[i]; endRound(mine && mine.win != null ? mine.team === mine.win : i === 0 || (i > 0 && i < 3 && list.length > 3), list.slice(0, 3).map(x => x.name)); }
+    // rewards: $50 per knockout + $200 for winning. In a team, all friends' money goes in one pot and is split equally (even for friends who fell)
+    const KO_PAY = 50, WIN_PAY = 200;
+    function partyPay(list) {
+        const mine = list.find(r => r.id === party.myId);
+        party.reward = null;
+        if (!mine) return;
+        const team = mine.team != null;
+        const crew = team ? list.filter(r => !r.bot && r.team === mine.team) : [mine];
+        const won = team ? mine.team === mine.win : list[0] === mine;
+        const pot = crew.reduce((n, r) => n + (r.kills | 0) * KO_PAY, 0) + (won ? WIN_PAY * crew.length : 0);
+        const share = Math.floor(pot / crew.length);
+        party.reward = { share, pot, n: crew.length };
+        if (share > 0) { coins += share; save(); showToast('💰 +' + money(share)); }
+    }
+    function partyEnd(list) { if (me && me.spec) { party.reward = null; fx = null; return; } partyPay(list); const i = list.findIndex(x => x.id === party.myId), mine = list[i]; endRound(mine && mine.win != null ? mine.team === mine.win : i === 0 || (i > 0 && i < 3 && list.length > 3), list.slice(0, 3).map(x => x.name)); }
     function partyResults() {
         const list = rankedCars().filter(c => !c.spec).map(c => ({ id: c.pid, name: c.name, time: Math.round(c.out ? c.deathT : run.time), kills: c.kills, bot: c.isBot ? 1 : 0, pub: c.pub ? 1 : 0, team: c.team, alive: c.out ? 0 : 1 }));
         let winTeam = null;
@@ -6995,7 +7050,7 @@ function arenaWorld(A){
         const rows = a => a.map((x, i) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:8px;background:${x.id === party.myId ? 'rgba(41,231,255,.2)' : 'rgba(255,255,255,.05)'}">${x.h(i)}</div>`).join('');
         const startBtn = party.host ? btn('pt_start', P2('▶ ابدأ الدور', '▶ Start round') , 'big') : `<div class="card" style="text-align:center">${party.busy ? P2('فيه دور شغال، هتدخل اللي بعده', 'Round in progress, you join the next one') : P2('مستني صاحب الغرفة يبدأ…', 'Waiting for the host to start…')}</div>`;
         if (page === 'pres' && party.results)
-            return `<h2>🏁 ${P2('النتيجة', 'Results')}</h2><div class="card" style="text-align:center;padding:6px 10px"><div dir="ltr" style="font:900 20px system-ui;letter-spacing:4px;color:#ffd23f">${party.code}</div><small id="pt-ret">${P2('رجوع لنفس الغرفة بعد {n} ثانية', 'Returning to room in {n}s', { n: Math.max(0, retLeft || 6) })}</small></div><div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>${party.results[0] && party.results[0].win != null ? `<div class="card" style="text-align:center;font-weight:900;color:${TEAM_COL[party.results[0].win]}">🏆 ${P2('فاز الفريق {t}', '{t} team wins', { t: teamName(party.results[0].win) })}</div>` : ''}${friendBoard()}<div class="card">${rows(party.results.map(r => ({ id: r.id, h: i => `<span>${['🥇', '🥈', '🥉'][i] || i + 1} ${nm(r.name)}</span><span style="color:#ffd23f">⏱ ${r.time}s · 💥 ${r.kills} · 🏆 ${r.wins}</span>` })))}</div>${startBtn}${btn('pt_lobby', '↩ ' + P2('رجوع للغرفة', 'Return to room'))}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}`;
+            return `<h2>🏁 ${P2('النتيجة', 'Results')}</h2>${party.reward ? `<div class="card" style="text-align:center;font-weight:900;color:#39ff88">💰 ${P2('مكافأتك', 'Your reward')}: ${money(party.reward.share)}${party.reward.n > 1 ? `<br><small style="color:#ffd23f">${P2('فلوس الفريق {p} اتقسمت على {n}', 'Team pot {p} split between {n}', { p: money(party.reward.pot), n: party.reward.n })}</small>` : ''}</div>` : ''}<div class="card" style="text-align:center;padding:6px 10px"><div dir="ltr" style="font:900 20px system-ui;letter-spacing:4px;color:#ffd23f">${party.code}</div><small id="pt-ret">${P2('رجوع لنفس الغرفة بعد {n} ثانية', 'Returning to room in {n}s', { n: Math.max(0, retLeft || 6) })}</small></div><div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>${party.results[0] && party.results[0].win != null ? `<div class="card" style="text-align:center;font-weight:900;color:${TEAM_COL[party.results[0].win]}">🏆 ${P2('فاز الفريق {t}', '{t} team wins', { t: teamName(party.results[0].win) })}</div>` : ''}${friendBoard()}<div class="card">${rows(party.results.map(r => ({ id: r.id, h: i => `<span>${['🥇', '🥈', '🥉'][i] || i + 1} ${nm(r.name)}</span><span style="color:#ffd23f">⏱ ${r.time}s · 💥 ${r.kills} · 🏆 ${r.wins}</span>` })))}</div>${startBtn}${btn('pt_lobby', '↩ ' + P2('رجوع للغرفة', 'Return to room'))}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}`;
         return `<h2>👥 ${P2('الغرفة', 'Room')}</h2><div class="card" style="text-align:center"><div dir="ltr" style="font:900 30px system-ui;letter-spacing:6px;color:#ffd23f;user-select:text;-webkit-user-select:text">${party.code}</div><small>${party.players.length}/${MAX_P}${party.host ? ' · ' + P2('سيب اللعبة مفتوحة طول الدور', 'keep the game open during rounds') : ''}</small></div>
     <div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>
     ${teamButtons()}

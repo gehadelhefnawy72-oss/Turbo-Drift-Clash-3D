@@ -1754,11 +1754,13 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         if (mine)
             sfxChime([523.25, 659.25, 783.99], 48, .22, .085);
     }
+    let camShake = 1;
+    try { camShake = localStorage.getItem('tdc_shake') === '0' ? 0 : 1; } catch (e) { }
     function impact(x, y, p, col, mine) {
         if (p > .75)
             boom(x, y, col, .45, false);
-        for (let i = 0, n = 10 + p * 28 | 0; i < n; i++) {
-            const a = Math.random() * 6.2832, v = 180 + Math.random() * (260 + p * 300);
+        for (let i = 0, n = (6 + p * (lowQ ? 34 : 70)) | 0; i < n; i++) {
+            const a = Math.random() * 6.2832, v = 180 + Math.random() * (260 + p * 420);
             parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: .18 + Math.random() * .28, col: i % 3 ? '#ffd23f' : '#ffffff', spark: 1 });
         }
         if (p > .2)
@@ -1768,7 +1770,12 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             waves.shift();
         if (!mine)
             return;
-        shake = Math.max(shake, 8 + p * 16);
+        if (p > .15)
+            shake = Math.max(shake, 8 + p * 24);
+        if (p > .45) {
+            tone(70, 28, .38, 'sine', .14 + p * .12);
+            flashV = Math.max(flashV, p * .5);
+        }
         kickV = Math.max(kickV, p);
         crashSfx(p);
         buzz(20 + p * 60 | 0);
@@ -2713,7 +2720,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             camY = me.y + Math.cos(camA) * off;
         }
         const c = Math.cos(camA), s = Math.sin(camA), big = 1 + Math.min((specCar() || me).grow, 10) * .04;
-        const sk = Math.min(shake, 20) * (camMode === 1 ? .16 : camMode === 3 ? .3 : .6), tm = performance.now() / 1000;
+        const sk = (camShake ? Math.min(shake, 32) : 0) * (camMode === 1 ? .16 : camMode === 3 ? .3 : .6), tm = performance.now() / 1000;
         const jx = Math.sin(tm * 47) * sk * .6 + Math.sin(tm * 29) * sk * .3, jy = Math.sin(tm * 61) * sk * .45;
         const show = state === 'menu';
         let eye, at, fov;
@@ -5525,6 +5532,7 @@ function arenaWorld(A){
     ${btn('rotate', t('rot'))}
     ${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound') + (muted ? ' ✖' : ' ✔'))}
     ${btn('vib', '📳 ' + t('vib') + (vib ? ' ✔' : ' ✖'))}
+    ${btn('camshake', '💥 ' + P2('هزة الكاميرا', 'Camera shake') + (camShake ? ' ✔' : ' ✖'))}
     <div style="text-align:center;font-weight:800;color:#ffd23f;font-size:12px">✏️ ${P2('اسمك', 'Your name')}<div style="display:flex;gap:6px;margin-top:2px"><input data-f="name" maxlength="12" placeholder="${P2('اكتب اسمك', 'Type your name')}" value="${pName ? clean(pName) : ''}" style="flex:1;min-width:0;width:100%;box-sizing:border-box;padding:8px;border-radius:12px;border:2px solid #29e7ff;background:#111834;color:#fff;font-size:15px;text-align:center"><button data-a="saveName" style="width:auto;flex:none;margin:0;padding-left:14px;padding-right:14px;background:linear-gradient(180deg,#34d399,#059669);color:#fff">💾 ${P2('حفظ', 'Save')}</button></div></div>
     ${btn('ctrl', '🕹 ' + t('ctrl') + (ctrl ? ' ✔' : ' ✖'))}
 
@@ -5893,6 +5901,11 @@ function arenaWorld(A){
             syncMuteIcon();
             if (!muted)
                 sfxClick();
+        }
+        if (a === 'camshake') {
+            camShake = camShake ? 0 : 1;
+            try { localStorage.setItem('tdc_shake', camShake); } catch (e) { }
+            return render();
         }
         if (a === 'vib')
             vib = vib ? 0 : 1;
@@ -6794,7 +6807,7 @@ function arenaWorld(A){
         cast({ t: 'res', list, players: roster() });
         if (party.duel) lobbyChanged();
     }
-    const K = ['x', 'y', 'vx', 'vy', 'a', 'steer', 'grow', 'kills', 'score', 'dead', 'fall', 'shield', 'dash', 'charge', 'out', 'elimAt'];
+    const K = ['x', 'y', 'vx', 'vy', 'a', 'steer', 'grow', 'kills', 'score', 'dead', 'fall', 'shield', 'dash', 'charge', 'out', 'elimAt', 'bump'];
     setInterval(() => {
         if (!party)
             return;
@@ -6946,6 +6959,13 @@ function arenaWorld(A){
                         continue;
                     const n = {};
                     K.forEach((k, i) => n[k] = e.v[i]);
+                    // the host marks a hit with "bump": play it on this phone too
+                    if ((n.bump || 0) > (c.lastBump || 0) + .2) {
+                        const p = Math.max(.1, Math.min(1, (n.bump - .4) / .6));
+                        impact(c.x, c.y, p, c.col, c === me);
+                        slowT = 0;
+                    }
+                    c.lastBump = n.bump || 0;
                     if (n.dead && !c.dead) {
                         burst(c.x, c.y, c.col, 30);
                         boom(c.x, c.y, c.col, 1, c === me);

@@ -581,6 +581,7 @@ body[data-state="playing"] #cup-alert{top:calc(52px + env(safe-area-inset-top))}
 #ui .screen.garage button.sel{border-color:#22d3ee!important;background:linear-gradient(180deg,#155e75,#1e3a8a);box-shadow:0 0 12px #22d3ee88}
 @media (orientation:landscape) and (max-height:520px){
 #ui .screen.garage{padding:4px 8px!important;gap:4px!important}
+#ui[dir=rtl] .screen.garage{direction:ltr}#ui[dir=rtl] .screen.garage>*{direction:rtl}
 #ui .screen.garage>*{margin-top:0!important;margin-bottom:0!important;flex-shrink:0}
 #ui .screen.garage>h2{font-size:min(20px,9vh)!important;line-height:1.1!important;padding:0!important}
 #ui .screen.garage>h2::after{height:2px!important;margin-top:1px!important}
@@ -670,15 +671,26 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     // Mix of modern luxury colors & vintage retro tones so every race looks rich and colorful!
     const COL = ['#ff2e63', '#ffd23f', '#34d399', '#a855f7', '#ff7a2f', '#38bdf8', '#f5ebd1', '#14b8a6', '#f9a8d4', '#a3e635', '#3b82f6', '#fbbf24', '#e879f9', '#ef4444', '#10b981', '#fb7185'];
     // old, classic and modern are interleaved so every race has all three
-    const ERAS = { old: ['sedan', 'beetle', 'vintage', 'brass', 'roadster'], mid: ['hatch', 'wagon', 'pickup', 'van', 'muscle', 'wedge'], new: ['suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper'], lux: ['grand', 'royal', 'gold'] };
-    const STYLES = ['sedan', 'beetle', 'hatch', 'wagon', 'pickup', 'van', 'vintage', 'brass', 'roadster', 'muscle', 'wedge', 'suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper', 'grand', 'royal', 'gold'];
+    const ERAS = { old: ['sedan', 'beetle', 'vintage', 'brass', 'roadster'], mid: ['nile', 'runner', 'hatch', 'wagon', 'pickup', 'van', 'muscle', 'wedge'], new: ['suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper'], lux: ['grand', 'royal', 'gold'], turbo: ['azure', 'viper'], world: ['ronin', 'silver', 'italia'], junk: ['rusty', 'clunker', 'scrap'] };
+    const STYLES = ['sedan', 'beetle', 'hatch', 'wagon', 'pickup', 'van', 'vintage', 'brass', 'roadster', 'muscle', 'wedge', 'suv', 'police', 'ev', 'tesla', 'gclass', 'cyber', 'concept', 'formula', 'lambo', 'bugatti', 'hyper', 'grand', 'royal', 'gold', 'azure', 'viper', 'italia', 'silver', 'ronin', 'nile', 'runner', 'rusty', 'clunker', 'scrap'];
+    const BASE = { italia: 'lambo', silver: 'tesla', ronin: 'muscle', nile: 'sedan', runner: 'hatch', rusty: 'sedan', clunker: 'beetle', scrap: 'pickup' };
     const CAR_PRICE = {
         sedan: 0, beetle: 500, hatch: 700, wagon: 900, pickup: 1100, van: 1300, vintage: 1500,
         brass: 1800, roadster: 2100, muscle: 2500, wedge: 2900, suv: 3200, police: 3500,
         ev: 4000, tesla: 5000, gclass: 6000, cyber: 7000, concept: 7800, formula: 8500,
-        lambo: 9200, bugatti: 9600, hyper: 10000, grand: 15000, royal: 25000, gold: 40000
+        lambo: 9200, bugatti: 9600, hyper: 10000, grand: 15000, royal: 25000, gold: 40000, azure: 0, viper: 3000, italia: 9800, silver: 8200, ronin: 6500, nile: 600, runner: 800, rusty: 100, clunker: 150, scrap: 200
     };
     const STYLE_META = {
+        italia: { icon: '🔴', en: 'Rosso Fulmine', ar: 'البرق الأحمر', es: 'Rosso Fulmine', pt: 'Rosso Fulmine', fr: 'Rosso Fulmine' },
+        silver: { icon: '🥈', en: 'Silver Arrow', ar: 'السهم الفضي', es: 'Silver Arrow', pt: 'Silver Arrow', fr: 'Silver Arrow' },
+        ronin: { icon: '🗾', en: 'Tokyo Ronin', ar: 'نينجا طوكيو', es: 'Tokyo Ronin', pt: 'Tokyo Ronin', fr: 'Tokyo Ronin' },
+        nile: { icon: '🚘', en: 'Nile Cruiser', ar: 'عابرة النيل', es: 'Nile Cruiser', pt: 'Nile Cruiser', fr: 'Nile Cruiser' },
+        runner: { icon: '🚗', en: 'City Runner', ar: 'بنت البلد', es: 'City Runner', pt: 'City Runner', fr: 'City Runner' },
+        rusty: { icon: '🛠️', en: 'Rusty Bucket', ar: 'الخردة المصدية', es: 'Rusty Bucket', pt: 'Rusty Bucket', fr: 'Rusty Bucket' },
+        clunker: { icon: '🔩', en: 'Old Clunker', ar: 'الكركوبة', es: 'Old Clunker', pt: 'Old Clunker', fr: 'Old Clunker' },
+        scrap: { icon: '🧰', en: 'Scrap Hauler', ar: 'نقل الروبابيكيا', es: 'Scrap Hauler', pt: 'Scrap Hauler', fr: 'Scrap Hauler' },
+        azure: { icon: '🌊', en: 'Azure Drifter', ar: 'الصاروخ السماوي', es: 'Azure Drifter', pt: 'Azure Drifter', fr: 'Azure Drifter' },
+        viper: { icon: '🐍', en: 'Violet Viper', ar: 'الأفعى البنفسجي', es: 'Violet Viper', pt: 'Violet Viper', fr: 'Violet Viper' },
         grand: { icon: '🥂', en: 'Grand Coupe', ar: 'كوبيه فاخرة', es: 'Grand Coupe', pt: 'Grand Coupe', fr: 'Grand Coupe' },
         royal: { icon: '👑', en: 'Royal Limousine', ar: 'ليموزين ملكي', es: 'Royal Limousine', pt: 'Royal Limousine', fr: 'Royal Limousine' },
         gold: { icon: '💰', en: 'Golden Supercar', ar: 'سوبر دهب', es: 'Golden Supercar', pt: 'Golden Supercar', fr: 'Golden Supercar' },
@@ -699,10 +711,10 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         wedge: { icon: '🕶', en: '80s Sports', ar: 'رياضية 80', es: 'Deportivo 80', pt: 'Esportivo 80', fr: 'Sportive 80' },
         ev: { icon: '⚡', en: 'Electric', ar: 'كهربا حديثة', es: 'Eléctrico', pt: 'Elétrico', fr: 'Électrique' },
         concept: { icon: '🚀', en: 'Future Concept', ar: 'عربية المستقبل', es: 'Futurista', pt: 'Futurista', fr: 'Futuriste' },
-        tesla: { icon: '⚡', en: 'Tesla S', ar: 'تسلا S', es: 'Tesla S', pt: 'Tesla S', fr: 'Tesla S' },
-        cyber: { icon: '🛸', en: 'Cybertruck', ar: 'سايبر تراك', es: 'Cybertruck', pt: 'Cybertruck', fr: 'Cybertruck' },
-        gclass: { icon: '🚙', en: 'Luxury 4x4', ar: 'جي كلاس', es: '4x4 de Lujo', pt: '4x4 Luxo', fr: '4x4 Luxe' },
-        lambo: { icon: '🔥', en: 'V12 Exotic', ar: 'لامبورغيني', es: 'Exótico V12', pt: 'Exótico V12', fr: 'Exotique V12' },
+        tesla: { icon: '⚡', en: 'Volt S', ar: 'فولت S', es: 'Volt S', pt: 'Volt S', fr: 'Volt S' },
+        cyber: { icon: '🛸', en: 'Steel Wedge', ar: 'وحش الصلب', es: 'Steel Wedge', pt: 'Steel Wedge', fr: 'Steel Wedge' },
+        gclass: { icon: '🚙', en: 'Luxury 4x4', ar: 'دفع رباعي فاخر', es: 'Luxury 4x4', pt: 'Luxury 4x4', fr: 'Luxury 4x4' },
+        lambo: { icon: '🔥', en: 'V12 Exotic', ar: 'وحش V12', es: 'V12 Exotic', pt: 'V12 Exotic', fr: 'V12 Exotic' },
         bugatti: { icon: '💎', en: 'Hyper GT', ar: 'هايبر GT', es: 'Hyper GT', pt: 'Hyper GT', fr: 'Hyper GT' }
     };
     const EASY_CITIES = 5;
@@ -1005,7 +1017,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         pt: { out: 'CAIU!', play: '▶ JOGAR', smash: ['BATEU!', 'DUPLO!', 'ARRASANDO!', 'IMPARÁVEL!', 'DIVINO!'], th: enNames, up: ['Motor', 'Aderência', 'Para-choque', 'Nitro'], king: '👑 REI DOURADO!', boss: '🚛 COLOSSO!', jack: 'PRÊMIO!' },
         fr: { out: 'ÉJECTÉ !', play: '▶ JOUER', smash: ['CHOC !', 'DOUBLE !', 'CARNAGE !', 'INARRÊTABLE !', 'DIVIN !'], th: enNames, up: ['Moteur', 'Adhérence', 'Pare-choc', 'Nitro'], king: '👑 ROI DORÉ !', boss: '🚛 COLOSSE !', jack: 'JACKPOT !' }
     };
-    const XT = {"No": ["No", "Não", "Non"], "{v} invites you to play": ["{v} te invita a jugar", "{v} convidou você para jogar", "{v} vous invite à jouer"], "Join": ["Entrar", "Entrar", "Rejoindre"], "✔ Invite sent": ["✔ Invitación enviada", "✔ Convite enviado", "✔ Invitation envoyée"], "Your friend does not have the game open": ["Tu amigo no tiene el juego abierto", "Seu amigo não está com o jogo aberto", "Votre ami n’a pas le jeu ouvert"], "Play once with a friend using a code, tap ➕ next to his name, then invite him from here": ["Juega una vez con un amigo con código, toca ➕ junto a su nombre y luego invítalo desde aquí", "Jogue uma vez com um amigo usando código, toque ➕ ao lado do nome e depois convide por aqui", "Jouez une fois avec un ami via un code, touchez ➕ à côté de son nom, puis invitez-le d’ici"], "My friends": ["Mis amigos", "Meus amigos", "Mes amis"], "Invite": ["Invitar", "Convidar", "Inviter"], "Remove": ["Quitar", "Remover", "Retirer"], "Add": ["Añadir", "Adicionar", "Ajouter"], "✔ Friend request sent": ["✔ Solicitud enviada", "✔ Pedido enviado", "✔ Demande envoyée"], "{v} wants to be your friend": ["{v} quiere ser tu amigo", "{v} quer ser seu amigo", "{v} veut être votre ami"], "Accept": ["Aceptar", "Aceitar", "Accepter"], "Red": ["Rojo", "Vermelho", "Rouge"], "Green": ["Verde", "Verde", "Vert"], "⚔️ Mode: teams": ["⚔️ Modo: equipos", "⚔️ Modo: equipes", "⚔️ Mode : équipes"], "🔥 Mode: everyone for themselves": ["🔥 Modo: todos contra todos", "🔥 Modo: cada um por si", "🔥 Mode : chacun pour soi"], "My team: {t} (tap to switch)": ["Mi equipo: {t} (toca para cambiar)", "Meu time: {t} (toque para trocar)", "Mon équipe : {t} (touchez pour changer)"], "{t} team wins": ["Gana el equipo {t}", "O time {t} venceu", "L’équipe {t} gagne"], "Tap to watch another player":["Toca para ver a otro", "Toque para ver outro", "Touche pour changer"],"Watching {n}":["Viendo a {n}", "Assistindo {n}", "Tu regardes {n}"],"Get {m} for each new friend who joins (up to {n} a day)":["Gana {m} por cada amigo nuevo que entre (hasta {n} al día)", "Ganhe {m} por cada amigo novo que entrar (até {n} por dia)", "Gagne {m} par nouvel ami qui rejoint (jusqu’à {n} par jour)"],"🎁 Your friend joined! +{m}":["🎁 ¡Tu amigo entró! +{m}", "🎁 Seu amigo entrou! +{m}", "🎁 Ton ami est là ! +{m}"],"Steer: arrows or A/D • Nitro W • Shield S":["Gira: flechas o A/D • Nitro W • Escudo S", "Vire: setas ou A/D • Nitro W • Escudo S", "Tourne : flèches ou A/D • Nitro W • Bouclier S"],"EDGE!":["¡BORDE!", "BORDA!", "BORD !"],"Gym opens in {t}":["El gimnasio abre en {t}", "A academia abre em {t}", "La salle ouvre dans {t}"], "kg": ["kg", "kg", "kg"],
+    const XT = {"No": ["No", "Não", "Non"], "{v} invites you to play": ["{v} te invita a jugar", "{v} convidou você para jogar", "{v} vous invite à jouer"], "Join": ["Entrar", "Entrar", "Rejoindre"], "✔ Invite sent": ["✔ Invitación enviada", "✔ Convite enviado", "✔ Invitation envoyée"], "Your friend does not have the game open": ["Tu amigo no tiene el juego abierto", "Seu amigo não está com o jogo aberto", "Votre ami n’a pas le jeu ouvert"], "Play once with a friend using a code, tap ➕ next to his name, then invite him from here": ["Juega una vez con un amigo con código, toca ➕ junto a su nombre y luego invítalo desde aquí", "Jogue uma vez com um amigo usando código, toque ➕ ao lado do nome e depois convide por aqui", "Jouez une fois avec un ami via un code, touchez ➕ à côté de son nom, puis invitez-le d’ici"], "My friends": ["Mis amigos", "Meus amigos", "Mes amis"], "Invite": ["Invitar", "Convidar", "Inviter"], "Remove": ["Quitar", "Remover", "Retirer"], "Add": ["Añadir", "Adicionar", "Ajouter"], "✔ Friend request sent": ["✔ Solicitud enviada", "✔ Pedido enviado", "✔ Demande envoyée"], "{v} wants to be your friend": ["{v} quiere ser tu amigo", "{v} quer ser seu amigo", "{v} veut être votre ami"], "Accept": ["Aceptar", "Aceitar", "Accepter"], "Red": ["Rojo", "Vermelho", "Rouge"], "Green": ["Verde", "Verde", "Vert"], "⚔️ Mode: teams": ["⚔️ Modo: equipos", "⚔️ Modo: equipes", "⚔️ Mode : équipes"], "🔥 Mode: everyone for themselves": ["🔥 Modo: todos contra todos", "🔥 Modo: cada um por si", "🔥 Mode : chacun pour soi"], "My team: {t} (tap to switch)": ["Mi equipo: {t} (toca para cambiar)", "Meu time: {t} (toque para trocar)", "Mon équipe : {t} (touchez pour changer)"], "{t} team wins": ["Gana el equipo {t}", "O time {t} venceu", "L’équipe {t} gagne"], "Tap to watch another player":["Toca para ver a otro", "Toque para ver outro", "Touche pour changer"],"Watching {n}":["Viendo a {n}", "Assistindo {n}", "Tu regardes {n}"],"Get {m} for each new friend who joins (up to {n} a day)":["Gana {m} por cada amigo nuevo que entre (hasta {n} al día)", "Ganhe {m} por cada amigo novo que entrar (até {n} por dia)", "Gagne {m} par nouvel ami qui rejoint (jusqu’à {n} par jour)"],"🎁 Your friend joined! +{m}":["🎁 ¡Tu amigo entró! +{m}", "🎁 Seu amigo entrou! +{m}", "🎁 Ton ami est là ! +{m}"],"Steer: ← → or A/D • Nitro: SPACE • Shockwave: SHIFT • Shield: E":["Gira: ← → o A/D • Nitro: SPACE • Onda: SHIFT • Escudo: E", "Vire: ← → ou A/D • Nitro: SPACE • Onda: SHIFT • Escudo: E", "Tourne : ← → ou A/D • Nitro : SPACE • Onde : SHIFT • Bouclier : E"],"EDGE!":["¡BORDE!", "BORDA!", "BORD !"],"Gym opens in {t}":["El gimnasio abre en {t}", "A academia abre em {t}", "La salle ouvre dans {t}"], "kg": ["kg", "kg", "kg"],
         "s (0-100)": ["s (0-100)", "s (0-100)", "s (0-100)"],
         "km/h": ["km/h", "km/h", "km/h"],
         "HP": ["CV", "cv", "ch"],
@@ -1061,7 +1073,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     let startCD = 0, startCDPrev = 0, goFlashT = 0;
     const RUSH = 15, maxPicks = () => !party && !gym && run.time < RUSH ? 7 : 2;
     let rushDone = false;
-    let camMode = 2, showSpeedo = 1, carStyle = 'sedan', ownedCars = ['sedan'], garageTab = 'cars';
+    let camMode = 2, showSpeedo = 1, carStyle = 'azure', ownedCars = ['sedan'], garageTab = 'cars';
     const PAINT = ['#29e7ff', '#ff2e88', '#7cff6b', '#ff8a3d', '#ffd23f', '#e8ecff', '#111827', '#e11d48', '#7c3aed'], PCOST = [0, 100, 150, 200, 300, 500, 350, 450, 600];
     const DEFAULT_MOD = { tint: 0, spoil: 0, bumper: 0, hood: 0, exhaust: 0, roof: 0, neon: 0, rim: 0, rimCol: 0, stance: 0, finish: 0, spd: 0, acc: 0 };
     let carMod = Object.assign({}, DEFAULT_MOD);
@@ -1188,6 +1200,9 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
                 if (!ownedCars.includes(o.carStyle))
                     ownedCars.push(o.carStyle);
             }
+            try { // show the cover car once to players who already have a save
+                if (!localStorage.getItem('tdc_cover')) { carStyle = 'azure'; localStorage.setItem('tdc_cover', '1'); }
+            } catch (e) { }
             if (o.carMod && typeof o.carMod === 'object')
                 for (const k in DEFAULT_MOD)
                     if (typeof o.carMod[k] === 'number')
@@ -1585,6 +1600,9 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         if (e.target.tagName === 'INPUT')
             return;
         audio();
+        // menus: let Space / Enter press the button that has the keyboard focus
+        if (state !== 'play' && (e.code === 'Space' || e.code === 'Enter') && e.target.tagName === 'BUTTON')
+            return;
         keys[e.code] = true;
         if (/Arrow|Space/.test(e.code))
             e.preventDefault();
@@ -1607,7 +1625,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         }
         if (e.code === 'Space') {
             if (state === 'menu') {
-                if (!party)
+                if (!party && page === 'menu')
                     play();
             }
             else
@@ -1617,8 +1635,10 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             skill(1);
         if (e.code === 'KeyE')
             skill(2);
-        if (e.code === 'Enter' && state === 'menu' && !party)
+        if (e.code === 'Enter' && state === 'menu' && !party && page === 'menu') {
+            e.preventDefault();
             play();
+        }
         if (e.code === 'KeyP' || e.code === 'Escape') {
             if (state === 'play' && !over)
                 act('pause');
@@ -1626,7 +1646,11 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
                 act('resume');
         }
     });
-    addEventListener('keyup', e => keys[e.code] = false);
+    addEventListener('keyup', e => {
+        keys[e.code] = false;
+        if (e.code === 'Space' && state === 'play')
+            e.preventDefault(); // a focused HUD button must not also be clicked
+    });
     addEventListener('blur', () => { for (const k in keys)
         keys[k] = false; touch = null; held.l = held.r = 0; });
     let garDrag = null, garPauseT = 0;
@@ -2812,6 +2836,8 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         grand: { body: [[-1.2, .27], [1.24, .27], [1.28, .5], [1.1, .64], [.3, .72], [-.95, .74], [-1.2, .6]], bw: [.66, .6], glass: [[-.8, .73], [.26, .71], [-.06, 1.04], [-.5, 1.07]], gw: [.54, .42], roof: [[-.54, 1.02], [-.04, 1.0], [-.16, 1.11], [-.46, 1.12]], rw: [.44, .38], wheel: [.78, .32, .3] },
         royal: { body: [[-1.34, .29], [1.3, .29], [1.34, .66], [1.18, .76], [-1.12, .78], [-1.34, .7]], bw: [.66, .62], glass: [[-.98, .77], [.6, .76], [.36, 1.17], [-.86, 1.19]], gw: [.58, .5], roof: [[-.9, 1.15], [.4, 1.14], [.3, 1.27], [-.82, 1.28]], rw: [.54, .48], wheel: [.86, .32, .3] },
         gold: { body: [[-1.16, .22], [1.24, .19], [1.28, .32], [.56, .6], [-.34, .72], [-1.16, .68]], bw: [.72, .6], glass: [[-.6, .68], [.56, .58], [.06, .98], [-.34, 1.0]], gw: [.5, .34], roof: [[-.36, .98], [.07, .97], [.0, 1.04], [-.32, 1.05]], rw: [.36, .3], wheel: [.74, .3, .32] },
+        azure: { body: [[-1.24, .27], [1.26, .22], [1.32, .38], [1.08, .53], [.34, .64], [-.92, .8], [-1.24, .76]], bw: [.72, .63], glass: [[-.95, .75], [.38, .64], [-.06, 1.0], [-.48, 1.02]], gw: [.55, .4], roof: [[-.5, .99], [-.02, .97], [-.13, 1.06], [-.44, 1.07]], rw: [.43, .36], wheel: [.82, .35, .36] },
+        viper: { body: [[-1.24, .27], [1.26, .22], [1.32, .38], [1.08, .53], [.34, .64], [-.92, .8], [-1.24, .76]], bw: [.72, .63], glass: [[-.95, .75], [.38, .64], [-.06, 1.0], [-.48, 1.02]], gw: [.55, .4], roof: [[-.5, .99], [-.02, .97], [-.13, 1.06], [-.44, 1.07]], rw: [.43, .36], wheel: [.82, .35, .36] },
         hyper: { body: [[-1.12, .24], [1.18, .2], [1.2, .34], [.5, .62], [-.3, .7], [-1.12, .66]], bw: [.64, .56], glass: [[-.62, .66], [.52, .6], [.04, .96], [-.34, .98]], gw: [.48, .34], roof: [[-.36, .96], [.05, .95], [-.02, 1.01], [-.32, 1.02]], rw: [.36, .3], wheel: [.7, .27, .28] },
         suv: { body: [[-1.1, .3], [1.12, .3], [1.14, .66], [1.0, .76], [-1.1, .78]], bw: [.66, .62], glass: [[-1.04, .76], [.54, .76], [.32, 1.22], [-1.0, 1.24]], gw: [.6, .52], roof: [[-1.04, 1.2], [.36, 1.2], [.28, 1.33], [-1.0, 1.34]], rw: [.55, .5], wheel: [.7, .33, .33] },
         muscle: { body: [[-1.18, .28], [1.18, .28], [1.2, .58], [.9, .66], [-1.0, .72], [-1.18, .68]], bw: [.66, .6], glass: [[-.82, .7], [.24, .66], [-.04, 1.03], [-.44, 1.05]], gw: [.54, .42], roof: [[-.48, 1.0], [-.02, .99], [-.12, 1.09], [-.42, 1.1]], rw: [.44, .4], wheel: [.74, .31, .31] },
@@ -2824,6 +2850,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         lambo: { body: [[-1.22, .21], [1.26, .18], [1.26, .3], [.54, .58], [-.32, .66], [-1.22, .62]], bw: [.69, .58], glass: [[-.62, .6], [-.04, .94], [.54, .56]], gw: [.52, .36], roof: [[-.4, .92], [.02, .92], [-.08, .99], [-.38, .99]], rw: [.38, .32], wheel: [.76, .28, .33] },
         bugatti: { body: [[-1.2, .23], [1.22, .22], [1.26, .38], [.66, .62], [-.28, .68], [-1.2, .62]], bw: [.68, .6], glass: [[-.56, .64], [.54, .59], [.1, .96], [-.36, .97]], gw: [.52, .38], roof: [[-.38, .95], [.12, .94], [.02, 1.02], [-.32, 1.02]], rw: [.4, .34], wheel: [.74, .29, .34] }
     };
+    for (const k in BASE) MODELS[k] = MODELS[BASE[k]];
     function bodyYAt(pts, x) {
         let y = 0;
         for (let i = 0; i < pts.length; i++) {
@@ -2838,11 +2865,15 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         return y || .55;
     }
     function car(c) {
-        const r = rad(c), st = c.style || 'hyper', d = MODELS[st] || MODELS.hyper, md = (c === me ? carMod : (c.mod || DEFAULT_MOD));
+        const r = rad(c), sid = c.style || 'hyper', st = BASE[sid] || sid, d = MODELS[st] || MODELS.hyper, md = (c === me ? carMod : (c.mod || DEFAULT_MOD));
         const fin = FINISH_OPTS[md.finish | 0] || FINISH_OPTS[0];
         const LUX_COL = { gold: '#ffc61a', royal: '#171a26', grand: '#7a1024' };
-        const basePaint = LUX_COL[st] && !(c === me && (paint !== 0 || trophy >= 0)) ? LUX_COL[st] : (st === 'cyber' && c === me && paint === 0 && trophy < 0) ? '#cbd5e1' : c.col;
-        const col = shade(basePaint, fin.k), bSpec = fin.s, tt = c.twoTone || '#f8fafc';
+        const COVER = { azure: '#1ee6ff', viper: '#9b3bff' };
+        const basePaint = COVER[st] && c === me && paint === 0 && trophy < 0 ? COVER[st] : LUX_COL[st] && !(c === me && (paint !== 0 || trophy >= 0)) ? LUX_COL[st] : (st === 'cyber' && c === me && paint === 0 && trophy < 0) ? '#cbd5e1' : c.col;
+        const OWN = { italia: '#e10f1f', silver: '#cfd8e3', ronin: '#f4f4f5', nile: '#2563eb', runner: '#f59e0b', rusty: '#b0774a', clunker: '#9db39a', scrap: '#9aa0a6' };
+        const junk = sid === 'rusty' || sid === 'clunker' || sid === 'scrap';
+        const ownPaint = OWN[sid] && (junk || c === me) && !(c === me && (paint !== 0 || trophy >= 0)) ? OWN[sid] : basePaint;
+        const col = shade(ownPaint, COVER[st] ? Math.max(1, fin.k) : fin.k), bSpec = junk ? .08 : fin.s, tt = c.twoTone || '#f8fafc';
         const tintO = TINT_OPTS[md.tint | 0] || TINT_OPTS[0];
         const stO = STANCE_OPTS[md.stance | 0] || STANCE_OPTS[0];
         const neonC = (NEON_OPTS[md.neon | 0] || NEON_OPTS[0]).c;
@@ -2872,7 +2903,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             put(M.disk, TS(c.x, 1.45, c.y, r * 1.38, 1, r * 1.04), neonC, .44, 1);
             put(M.ring, TS(c.x, 1.62, c.y, r * 1.52, 1, r * 1.08), neonC, .82, 1);
         }
-        const base = mm(mm(mm(TS(c.x, h, c.y, 1, 1, 1), RY(-c.a)), RZ(roll)), TS(0, 0, 0, r * (1 - bm * .16), r * (1 + bm * .2 * Math.cos((1 - bm) * 14)), r * (1 + bm * .14)));
+        const base = mm(mm(mm(TS(c.x, h, c.y, 1, 1, 1), RY(-c.a - (isGar ? 2.45 : 0))), RZ(roll)), TS(0, 0, 0, r * (1 - bm * .16), r * (1 + bm * .2 * Math.cos((1 - bm) * 14)), r * (1 + bm * .14)));
         const bMat = mm(base, TS(0, bDrop, 0, 1, 1, 1));
         const part = (x, y, z, sx, sy, sz, cl, glow, spec) => put(M.box, mm(bMat, TS(x, y, z, sx, sy, sz)), cl, al, glow, spec);
         const shape = (n, p, w, cl, glow, mat, spec) => put(solid(st + n, p, w[0], w[1]), mat || bMat, cl, al, glow, spec);
@@ -2991,6 +3022,74 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             }
         }
         // Model-specific iconic trim
+        if (st === 'azure' || st === 'viper') {
+            const az = st === 'azure', hwB = d.bw[0], wx = d.wheel[0], wr = d.wheel[1];
+            const mark = az ? '#ff7a00' : '#ffffff', dark = '#0b0d14', deep = shade(col, .72);
+            for (const sz of [-1, 1]) {
+                for (const x of [-wx, wx]) { // flared wide-body arches
+                    part(x, wr * 2 + .03, sz * (hwB + .05), wr * 1.55, .11, .2, col, 0, bSpec);
+                    part(x - wr * .98, wr * 1.62, sz * (hwB + .05), .13, .3, .18, col, 0, bSpec);
+                    part(x + wr * .98, wr * 1.62, sz * (hwB + .05), .13, .3, .18, col, 0, bSpec);
+                }
+                part(0, .29, sz * (hwB + .03), wx * 1.05, .11, .1, dark, 0, .6); // side skirt
+                part(-.04, .46, sz * (hwB + .012), .92, .12, .018, mark, .75); // door stripe
+                part(-.5, .57, sz * (hwB + .014), .14, .16, .03, dark, 0, .5); // side intake
+                part(-1.12, .9, sz * .42, .09, .28, .07, dark); // spoiler posts
+                part(-1.2, 1.06, sz * .82, .34, .2, .05, mark, .25); // wing end plates
+                part(-1.255, .62, sz * .4, .03, .1, .36, '#ff2a2a', .95); // tail lamps
+                part(1.3, .4, sz * .43, .03, .07, .26, '#fff6c8', 1); // headlights
+                part(-1.26, .34, sz * .28, .09, .1, .1, '#cbd5e1', 0, 1); // exhausts
+            }
+            part(-1.18, 1.06, 0, .34, .06, 1.64, dark, 0, .8); // big rear wing
+            part(-1.31, 1.09, 0, .07, .05, 1.64, mark, .3);
+            part(1.27, .22, 0, .2, .06, 1.42, dark); // front splitter
+            part(1.31, .31, 0, .03, .12, .56, dark); // grille
+            part(.66, bodyYAt(d.body, .66) + .05, 0, .42, .09, .34, deep, 0, bSpec); // hood scoop
+            part(.88, bodyYAt(d.body, .66) + .05, 0, .03, .06, .28, dark);
+            for (const sz of [-.3, .3]) { // twin racing stripes over hood, roof and tail
+                for (let x = -1.2; x <= 1.24; x += .06)
+                    if (x < -.93 || x > .4)
+                        part(x, bodyYAt(d.body, x) + .016, sz, .09, .032, .2, mark, .8);
+                part(-.29, 1.08, sz * .72, .34, .032, .14, mark, .8);
+            }
+        }
+        {
+            const hw = d.bw[0], F = d.body[1][0], B = d.body[0][0], top = x => bodyYAt(d.body, x);
+            if (sid === 'italia' || sid === 'silver' || sid === 'ronin') {
+                const mark = sid === 'italia' ? '#ffd23f' : sid === 'silver' ? '#ef2b3a' : '#e11d2e';
+                for (const sz of [-1, 1]) {
+                    part(0, .44, sz * (hw + .014), 1.3, .07, .018, mark, .6); // side flash
+                    part(0, .27, sz * (hw + .03), 1.3, .09, .09, '#0b0d14');
+                    if (sid !== 'silver') part(B + .14, top(B + .14) + .1, sz * .4, .09, .22, .07, '#0b0d14');
+                }
+                if (sid !== 'silver') part(B + .08, top(B + .14) + .23, 0, .3, .05, 1.42, sid === 'ronin' ? mark : '#0b0d14', .2);
+                else part(B + .06, top(B + .1) + .03, 0, .2, .05, 1.0, '#0b0d14');
+                if (sid === 'ronin') for (let x = .45; x <= F - .08; x += .07) part(x, top(x) + .015, 0, .09, .03, .26, mark, .6);
+                part(F + .03, .2, 0, .14, .05, 1.3, '#0b0d14');
+            }
+            if (junk) {
+                const rust = '#e0691f', brown = '#6b3814';
+                for (const sz of [-1, 1]) { // rust patches
+                    part(.5 * sz * .6 + .2, .4, sz * (hw + .014), .34, .2, .02, rust);
+                    part(-.6, .52, sz * (hw + .016), .22, .14, .02, brown);
+                    part(-.2 + sz * .2, .33, sz * (hw + .018), .14, .1, .02, brown);
+                }
+                part(-.02, .5, hw + .022, .46, .26, .02, sid === 'rusty' ? '#3b6ea5' : '#b8b09a'); // odd door
+                part(F - .22, top(F - .22) + .016, -.2, .3, .024, .34, rust);
+                part(B - .03, .48, -.3, .02, .2, .34, rust); // rear rust
+                part(B - .034, .4, -.16, .02, .12, .2, brown);
+                part(d.roof[0][0] + .18, d.roof[2][1] + .012, .14, .26, .03, .3, rust); // roof rust
+                part(d.roof[0][0] + .34, d.roof[2][1] + .016, -.18, .16, .03, .18, brown);
+                part(F - .42, top(F - .42) + .018, .22, .18, .024, .2, brown);
+                put(M.box, mm(bMat, mm(mm(TS(F + .07, .24, .1, 1, 1, 1), RX(.22)), TS(0, 0, 0, .08, .08, hw * 1.8))), '#6b5a4a', al, 0, .1); // hanging bumper
+                part(F + .045, .46, .36, .03, .14, .2, '#14100c'); // broken headlight
+                part(-.45, top(-.45) + .02, 0, .08, .03, hw * 1.7, '#9a9a8c'); // taped seam
+                if (!c.dead) for (let i = 0; i < 4; i++) { // smoking engine
+                    const k = (clock * .8 + i * .25) % 1;
+                    const z = .07 + k * .17; put(M.ball, mm(bMat, TS(F - .3 - k * .5, top(F - .3) + .1 + k * .9, Math.sin((clock + i) * 3) * .12, z, z, z)), '#c3c8d2', al * .75 * (1 - k), .35);
+                }
+            }
+        }
         { // real-car details on every model: side mirrors, door seam and handle
             const hwB = d.bw[0], mx_ = d.glass[1][0] - .04, my_ = d.glass[0][1] + .08;
             for (const sz of [-1, 1]) {
@@ -3290,6 +3389,8 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         concept: ['#3512a8', '#1a0760', '#7cffcb', '#ff5cf4', '#b8a6ff', 3, 4, 4, 3, 1],
         formula: ['#15171c', '#070809', '#ff1e1e', '#ffe600', '#d0d0d0', 2, 2, 3, 4, 2],
         lambo: ['#ffc400', '#141414', '#ffe14a', '#ff6a00', '#2a2a2a', 2, 4, 1, 3, 2],
+        azure: ['#0f4f58', '#06262b', '#ff8a1f', '#ffffff', '#1a1a1a', 1, 3, 3, 0, 2],
+        viper: ['#3b1470', '#1c0838', '#ffffff', '#ffcc00', '#1a1a1a', 1, 3, 3, 0, 2],
         grand: ['#3b0d17', '#1c060b', '#f5d0a0', '#ffffff', '#f3e8d8', 2, 1, 4, 4, 1],
         royal: ['#0b0b10', '#050507', '#ffd23f', '#ffffff', '#efe6d2', 2, 1, 4, 4, 1],
         gold: ['#d4a017', '#7a5200', '#fff2b0', '#ffffff', '#fde68a', 2, 1, 4, 4, 1],
@@ -3298,6 +3399,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     };
     const CDROP = .04; // cabin sits higher so the wheel and screen are visible
     let dashSpd = 0, dashRpm = 0, dashSteer = 0, odo = 0;
+    for (const k in BASE) CAB[k] = CAB[BASE[k]];
     const cab = () => CAB[me.style] || CAB.sedan;
     function cockpit3D() {
         const D = 100, hh = D * Math.tan(FOV_IN / 2), hw = hh * W / H, n = 1, f = 600, k = 1 / Math.tan(FOV_IN / 2), col = me.col || '#29e7ff';
@@ -5133,11 +5235,11 @@ function arenaWorld(A){
         locked: ['Locked', 'مقفولة', 'Bloqueada', 'Bloqueada', 'Verrouillée'],
         unlocked: ['Unlocked', 'مفتوح', 'Desbloqueado', 'Desbloqueado', 'Débloqué'],
         citiesHint: ['Finish Top 3 to unlock the next city!', 'اطلع من أول 3 عشان تفتح المدينة اللي عليها الدور — الباقي مقفول 🔒', '¡Termina Top 3 para desbloquear la siguiente!', 'Fique no Top 3 para desbloquear a próxima!', 'Finissez Top 3 pour débloquer la suite !'],
-        h: ['◀ ▶ or drag: steer & drift (release = boost)<br>🛡 E Shield · ⚡ SHIFT Shockwave · 🔥 SPACE Nitro<br>📷 Camera button (or V / C): High · Low · Right behind · Inside<br>📦 Grab the gold box to grow · Blue pads = speed boost · Pink rings = hazard bumpers!',
-            '◀ ▶ أو اسحب: توجيه ودريفت (سيب = دفعة)<br>🛡 E درع · ⚡ SHIFT موجة تطير اللي حواليك · 🔥 SPACE نيترو<br>📷 زر الكاميرا فوق (أو V / C): عالية · واطية · ورا العربية بالظبط · جوه العربية<br>📦 الحق المربع الدهبي عشان تكبر · البادز الزرقاء = سرعة فائقة · الدوائر الوردية = مطبّات انفجارية!',
-            '◀ ▶ o arrastra: girar y derrapar (suelta = impulso)<br>🛡 E Escudo · ⚡ SHIFT Onda de choque · 🔥 SPACE Nitro<br>📷 Botón de cámara (o V / C): alta · baja · justo detrás · interior<br>📦 Toma la caja dorada para crecer · Círculos azules = velocidad · Círculos rosas = parachoques',
-            '◀ ▶ ou arraste: virar e derrapar (solte = impulso)<br>🛡 E Escudo · ⚡ SHIFT Onda de choque · 🔥 SPACE Nitro<br>📷 Botão da câmera (ou V / C): alta · baixa · logo atrás · interior<br>📦 Pegue a caixa dourada para crescer · Círculos azuis = velocidade · Círculos rosas = obstáculos',
-            '◀ ▶ ou glissez : tourner et déraper (relâchez = boost)<br>🛡 E Bouclier · ⚡ SHIFT Onde de choc · 🔥 SPACE Nitro<br>📷 Bouton caméra (ou V / C) : haute · basse · juste derrière · intérieur<br>📦 Prenez la boîte dorée pour grandir · Cercles bleus = vitesse · Cercles roses = obstacles']
+        h: ['⌨ ← → or A / D: steer & drift (release = boost) · P: pause · M: mute<br>🛡 E / S / ↓ Shield · ⚡ SHIFT / Q Shockwave · 🔥 SPACE / W / ↑ Nitro<br>📷 Camera button (or V / C): High · Low · Right behind · Inside<br>📦 Grab the gold box to grow · Blue pads = speed boost · Pink rings = hazard bumpers!',
+            '⌨ ← → أو A / D: توجيه ودريفت (سيب = دفعة) · P: إيقاف · M: كتم الصوت<br>🛡 E / S / ↓ درع · ⚡ SHIFT / Q موجة تطير اللي حواليك · 🔥 SPACE / W / ↑ نيترو<br>📷 زر الكاميرا فوق (أو V / C): عالية · واطية · ورا العربية بالظبط · جوه العربية<br>📦 الحق المربع الدهبي عشان تكبر · البادز الزرقاء = سرعة فائقة · الدوائر الوردية = مطبّات انفجارية!',
+            '⌨ ← → o A / D: girar y derrapar (suelta = impulso) · P: pausa · M: silencio<br>🛡 E / S / ↓ Escudo · ⚡ SHIFT / Q Onda de choque · 🔥 SPACE / W / ↑ Nitro<br>📷 Botón de cámara (o V / C): alta · baja · justo detrás · interior<br>📦 Toma la caja dorada para crecer · Círculos azules = velocidad · Círculos rosas = parachoques',
+            '⌨ ← → ou A / D: virar e derrapar (solte = impulso) · P: pausa · M: mudo<br>🛡 E / S / ↓ Escudo · ⚡ SHIFT / Q Onda de choque · 🔥 SPACE / W / ↑ Nitro<br>📷 Botão da câmera (ou V / C): alta · baixa · logo atrás · interior<br>📦 Pegue a caixa dourada para crescer · Círculos azuis = velocidade · Círculos rosas = obstáculos',
+            '⌨ ← → ou A / D : tourner et déraper (relâchez = boost) · P : pause · M : muet<br>🛡 E / S / ↓ Bouclier · ⚡ SHIFT / Q Onde de choc · 🔥 SPACE / W / ↑ Nitro<br>📷 Bouton caméra (ou V / C) : haute · basse · juste derrière · intérieur<br>📦 Prenez la boîte dorée pour grandir · Cercles bleus = vitesse · Cercles roses = obstacles']
     };
     const t = k => TX[k][Math.max(0, LN.indexOf(lang))];
     const ui = document.getElementById('ui');
@@ -5307,7 +5409,7 @@ function arenaWorld(A){
         tutDone = !!localStorage.getItem('tdc_tut');
     }
     catch (e) { }
-    const TUT = () => [matchMedia('(pointer:fine)').matches ? P2('لِف بالأسهم أو A/D • نيترو W • درع S', 'Steer: arrows or A/D • Nitro W • Shield S') : P2('لِف بالأزرار ◀ ▶', 'Turn with ◀ ▶'), P2('فضّل لافف عشان تعمل دريفت، وبعدين سيب', 'Hold a turn to drift, then let go'), P2('دوس دلوقتي على زرار النيترو 🔥', 'Now press the Nitro button 🔥')];
+    const TUT = () => [matchMedia('(pointer:fine)').matches ? P2('لِف: ← → أو A/D • نيترو: SPACE • موجة: SHIFT • درع: E', 'Steer: ← → or A/D • Nitro: SPACE • Shockwave: SHIFT • Shield: E') : P2('لِف بالأزرار ◀ ▶', 'Turn with ◀ ▶'), P2('فضّل لافف عشان تعمل دريفت، وبعدين سيب', 'Hold a turn to drift, then let go'), P2('دوس دلوقتي على زرار النيترو 🔥', 'Now press the Nitro button 🔥')];
     const tutHtml = () => tut ? `<div id="tut"><b>${tut}/3</b><span>${TUT()[tut - 1]}</span><button data-a="tutSkip">${P2('تخطي', 'Skip')}</button></div>` : '';
     function tutShow() { const e = document.getElementById('tut'); if (e)
         e.remove(); const h = document.getElementById('hud'); if (h && tut)
@@ -5470,11 +5572,11 @@ function arenaWorld(A){
                 return `<button data-a="mod_${cat}_${i}" class="gchip ${on ? 'sel' : ''}" style="opacity:${ow ? 1 : can ? .96 : .62};border-color:${on ? '#29e7ff' : can ? '#ffd23f' : 'rgba(148,163,184,.25)'}">${sw || ''}<span>${mName(o)}</span><small style="color:${ow ? (on ? '#34d399' : '#94a3b8') : can ? '#ffd23f' : '#94a3b8'}">${ow ? (on ? '★ ✔' : '✔') : money(o.p)}</small></button>`;
             };
             const tabs = `<div class="gtabs"><button data-a="gtab_cars" class="${garageTab === 'cars' ? 'sel' : ''}">🚗 ${P2('العربيات', 'Cars')}</button><button data-a="gtab_tune" class="${garageTab === 'tune' ? 'sel' : ''}">🔧 ${P2('تعديل وتطوير', 'Tune & Mods')}</button></div>`;
-            const SPEC = { grand: [635, 2150], royal: [600, 2700], gold: [1100, 1500], sedan: [90, 1050], beetle: [60, 840], hatch: [105, 920], wagon: [120, 1350], pickup: [140, 1600], van: [95, 1500], vintage: [45, 900], brass: [24, 750], roadster: [85, 1000], muscle: [425, 1700], wedge: [320, 1250], suv: [380, 2300], police: [370, 1950], ev: [350, 1850], tesla: [670, 2160], gclass: [585, 2500], cyber: [845, 3100], concept: [900, 1600], formula: [1000, 800], lambo: [770, 1575], bugatti: [1500, 1995], hyper: [1600, 1400] };
+            const SPEC = { italia: [650, 1400], silver: [520, 1450], ronin: [440, 1500], nile: [130, 1250], runner: [100, 950], rusty: [55, 1100], clunker: [40, 800], scrap: [70, 1600], azure: [420, 1400], viper: [480, 1450], grand: [635, 2150], royal: [600, 2700], gold: [1100, 1500], sedan: [90, 1050], beetle: [60, 840], hatch: [105, 920], wagon: [120, 1350], pickup: [140, 1600], van: [95, 1500], vintage: [45, 900], brass: [24, 750], roadster: [85, 1000], muscle: [425, 1700], wedge: [320, 1250], suv: [380, 2300], police: [370, 1950], ev: [350, 1850], tesla: [670, 2160], gclass: [585, 2500], cyber: [845, 3100], concept: [900, 1600], formula: [1000, 800], lambo: [770, 1575], bugatti: [1500, 1995], hyper: [1600, 1400] };
             const [bhp, kg] = SPEC[carStyle] || SPEC.sedan, hp = Math.round(bhp * (1 + (carMod.spd | 0) * .06 + (carMod.acc | 0) * .04)), vmax = Math.round(Math.min(480, 62 * Math.pow(hp, .29))), zero = Math.max(1.9, 9.5 * Math.pow(kg / hp / 8, .6)).toFixed(1);
             const spec = `<div class="card" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:10px;gap:4px">${[['🐎', hp, P2('حصان', 'HP')], ['🏁', vmax, P2('كم/س', 'km/h')], ['⏱', zero, P2('ث (0-100)', 's (0-100)')], ['⚖️', kg, P2('كجم', 'kg')]].map(x => `<div>${x[0]}<br><b style="font-size:15px;color:#ffd23f">${x[1]}</b><br>${x[2]}</div>`).join('')}</div>`;
             const stats = spec + `<div class="card gstats">${statBar(P2('السرعة', 'Speed'), cs.spd)}${statBar(P2('التسارع', 'Accel'), cs.acc)}${statBar(P2('الثبات', 'Grip'), cs.grp)}${statBar(P2('القوة', 'Armor'), cs.arm)}</div>`;
-            const carsHtml = `${[['old', 'قديمة', 'Old'], ['mid', 'متوسطة', 'Classic'], ['new', 'حديثة وكهرباء', 'Modern & EV'], ['lux', 'فخمة للأغنيا 👑', 'Luxury VIP 👑']].map(([e, ar, en]) => `<small style="text-align:center;color:#ffd23f">${P2(ar, en)}</small><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px">${ERAS[e].map(s => { const ow = isCarOwned(s), pr = CAR_PRICE[s] || 0, can = !ow && coins >= pr; return `<button data-a="style_${s}" class="${carStyle === s ? 'sel' : ''}" style="padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:${ow ? 1 : can ? .95 : .62};border-color:${carStyle === s ? '#38bdf8' : can ? '#ffd23f' : ow ? 'rgba(56,189,248,.35)' : 'rgba(148,163,184,.28)'}"><span style="font-size:17px">${STYLE_META[s].icon}</span><small style="font-size:9.5px;line-height:1.25">${STYLE_META[s][lang] || STYLE_META[s].en}</small><small style="font-size:9px;font-weight:900;color:${ow ? '#34d399' : can ? '#ffd23f' : '#94a3b8'}">${ow ? (carStyle === s ? '★ ✔' : '✔') : '🔒 ' + money(pr)}</small></button>`; }).join('')}</div>`).join('')}
+            const carsHtml = `${[['turbo', 'عربيات الغلاف 🏁', 'Cover cars 🏁'], ['world', 'عربيات عالمية 🌍', 'World stars 🌍'], ['old', 'قديمة', 'Old'], ['mid', 'متوسطة', 'Classic'], ['new', 'حديثة وكهرباء', 'Modern & EV'], ['lux', 'فخمة للأغنيا 👑', 'Luxury VIP 👑'], ['junk', 'خربانة خالص 🛠️', 'Total junk 🛠️']].map(([e, ar, en]) => `<small style="text-align:center;color:#ffd23f">${P2(ar, en)}</small><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px">${ERAS[e].map(s => { const ow = isCarOwned(s), pr = CAR_PRICE[s] || 0, can = !ow && coins >= pr; return `<button data-a="style_${s}" class="${carStyle === s ? 'sel' : ''}" style="padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:${ow ? 1 : can ? .95 : .62};border-color:${carStyle === s ? '#38bdf8' : can ? '#ffd23f' : ow ? 'rgba(56,189,248,.35)' : 'rgba(148,163,184,.28)'}"><span style="font-size:17px">${STYLE_META[s].icon}</span><small style="font-size:9.5px;line-height:1.25">${STYLE_META[s][lang] || STYLE_META[s].en}</small><small style="font-size:9px;font-weight:900;color:${ow ? '#34d399' : can ? '#ffd23f' : '#94a3b8'}">${ow ? (carStyle === s ? '★ ✔' : '✔') : '🔒 ' + money(pr)}</small></button>`; }).join('')}</div>`).join('')}
     <small style="text-align:center;color:#ffd23f">👹 ${P2('جوايز الوحش', 'Beast prizes')} ${Math.min(10, beasts.length)}/10</small>
     <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px">${TROPHY.map((q, i) => `<button data-a="trophy${i}" class="${trophy === i ? 'sel' : ''}" ${i < beasts.length ? '' : 'disabled'} style="padding:6px 2px"><span style="font-size:17px">${i < beasts.length ? STYLE_META[q[0]].icon : '🔒'}</span><small style="color:${q[2]};font-size:9px">${P2('مدينة {n}', 'City {n}', { n: i * 10 + 10 })}</small></button>`).join('')}</div>`;
             const spLv = carMod.spd | 0, acLv = carMod.acc | 0, spC = tuneCost('spd'), acC = tuneCost('acc');

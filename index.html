@@ -6532,6 +6532,21 @@ function arenaWorld(A){
     else if (b.dataset.s && e.detail === 0)
         skill(+b.dataset.s); });
     ui.addEventListener('contextmenu', e => e.preventDefault());
+    // garage: some phones swallow the tap's click, so open it on finger-up too; show any error on screen
+    let garTap = null;
+    ui.addEventListener('pointerdown', e => { garTap = e.target.closest('[data-a="garage"]') ? { x: e.clientX, y: e.clientY } : null; });
+    const garEnd = e => {
+        const g0 = garTap;
+        garTap = null;
+        if (!g0 || Math.hypot(e.clientX - g0.x, e.clientY - g0.y) > 30) return;
+        setTimeout(() => {
+            if (page !== 'menu') return;
+            try { act('garage'); }
+            catch (err) { showToast('Garage: ' + err.message); }
+        }, 250);
+    };
+    ui.addEventListener('pointerup', garEnd);
+    addEventListener('error', e => showToast('⚠ ' + e.message + ' @' + e.lineno));
     ui.addEventListener('input', e => { if (e.target.dataset.f === 'name') {
         pName = e.target.value;
         try {

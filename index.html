@@ -5856,7 +5856,7 @@ function arenaWorld(A){
     let kept = '';
     const seen = {};
     function render() {
-        const key = page + '|' + (page === 'garage' ? garageTab : '');
+        const key = page; // switching garage tabs keeps the same scroll position
         const scrollers = () => [...ui.querySelectorAll('*')].filter(e => e.id !== 'alive-list');
         // save where the screen on display is scrolled to, under its own name
         if (kept) seen[kept] = scrollers().map((e, i) => [i, e.scrollTop, e.className]).filter(x => x[1] > 0);
@@ -5975,7 +5975,7 @@ function arenaWorld(A){
     <small style="text-align:center;color:#ffd23f">👹 ${P2('جوايز الوحش', 'Beast prizes')} ${Math.min(10, beasts.length)}/10</small>
     <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px">${TROPHY.map((q, i) => `<button data-a="trophy${i}" class="${trophy === i ? 'sel' : ''}" ${i < beasts.length ? '' : 'disabled'} style="padding:6px 2px"><span style="font-size:17px">${i < beasts.length ? STYLE_META[q[0]].icon : '🔒'}</span><small style="color:${q[2]};font-size:9px">${P2('مدينة {n}', 'City {n}', { n: i * 10 + 10 })}</small></button>`).join('')}</div>`;
             const vipHtml = `<div class="card" style="text-align:center;border:1px solid #f6c45388;background:radial-gradient(ellipse at 50% 0%,#554018 0%,#282044 42%,#10172c 100%);padding:10px"><div style="font-size:24px;letter-spacing:2px">👑 💎 VIP MOTOR CLUB</div><b style="color:#ffe08a;font-size:14px">${P2('مش مجرد عربية… دي هيبتك في الحلبة!', 'More than a car… own the arena!')}</b><div style="font-size:10px;color:#d8d5e4;margin-top:4px">${P2('أربع إصدارات حصرية بتصميم ومزايا مختلفة. استعراضها متاح الآن، والشراء يظل اختياريًا.', 'Four exclusive editions with distinct looks and perks. Preview them now; purchases remain optional.')}</div></div>
-            ${CG_VIP_OFFERS.map(o => { const configured = !!CG_IAP_ITEMS[o.id]; const ready = !!(cgReady && cgSDK && cgSDK.store && cgSDK.store.isAvailable === true && typeof cgSDK.store.buyItem === 'function' && configured); const isCar = !!o.style; return `<div class="card" style="display:grid;grid-template-columns:${isCar ? 'minmax(110px,34%) 1fr' : '42px 1fr auto'};gap:8px;align-items:center;border:1px solid ${isCar ? '#e9bd5a88' : '#d6b45b55'};background:${isCar ? 'linear-gradient(125deg,#202746,#11172b 58%,#30213b)' : 'linear-gradient(120deg,#18213f,#10172c)'};padding:9px;overflow:hidden">${isCar ? `<div style="min-width:0;text-align:center;background:radial-gradient(ellipse,#34415c 0%,#11182b 70%);border-radius:12px;padding:3px">${vipCarArt(o.id)}<small style="display:block;color:${o.id === 'golden' ? '#ffe08a' : '#8cecff'};font-size:8px;letter-spacing:1px">${lang === 'ar' ? o.arTag : o.tag}</small></div>` : `<div style="font-size:30px;text-align:center">${o.icon}</div>`}<div style="min-width:0"><b style="color:#ffe08a;font-size:12px">${lang === 'ar' ? o.ar : o.name}</b>${isCar && hasVip(o.id) ? btn('vip_use_' + o.id, vipCar === o.id && carStyle === o.style ? '✔' : P2('🚗 سوق دي', '🚗 Drive')) : ''}<div style="font-size:10px;color:#d5dbea;margin-top:3px;line-height:1.4">${lang === 'ar' ? (o.desc || '') : (o.enDesc || o.desc || '')}</div>${isCar ? `<small style="display:inline-block;margin-top:5px;padding:3px 7px;border-radius:20px;background:#f6c45320;color:#ffe08a;font-weight:900">⚡ ${lang === 'ar' ? o.arPower : o.power}</small>` : ''}<div><small style="color:${ready ? '#34d399' : '#fbbf24'}">${ready ? P2('متاح للشراء', 'Available') : P2('بانتظار تفعيل المتجر', 'Store activation pending')}</small></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px"><b style="color:#ffd66b;font-size:14px">${o.price}</b><button data-a="vip_buy_${o.id}" style="padding:7px 12px;font-size:10px;white-space:nowrap">${P2('شراء', 'Buy')}</button></div></div></div>`; }).join('')}
+            ${CG_VIP_OFFERS.map(o => { const configured = !!CG_IAP_ITEMS[o.id]; const ready = !!(configured && cgStoreReady()); const isCar = !!o.style; return `<div class="card" style="display:grid;grid-template-columns:${isCar ? 'minmax(110px,34%) 1fr' : '42px 1fr auto'};gap:8px;align-items:center;border:1px solid ${isCar ? '#e9bd5a88' : '#d6b45b55'};background:${isCar ? 'linear-gradient(125deg,#202746,#11172b 58%,#30213b)' : 'linear-gradient(120deg,#18213f,#10172c)'};padding:9px;overflow:hidden">${isCar ? `<div style="min-width:0;text-align:center;background:radial-gradient(ellipse,#34415c 0%,#11182b 70%);border-radius:12px;padding:3px">${vipCarArt(o.id)}<small style="display:block;color:${o.id === 'golden' ? '#ffe08a' : '#8cecff'};font-size:8px;letter-spacing:1px">${lang === 'ar' ? o.arTag : o.tag}</small></div>` : `<div style="font-size:30px;text-align:center">${o.icon}</div>`}<div style="min-width:0"><b style="color:#ffe08a;font-size:12px">${lang === 'ar' ? o.ar : o.name}</b>${isCar && hasVip(o.id) ? btn('vip_use_' + o.id, vipCar === o.id && carStyle === o.style ? '✔' : P2('🚗 سوق دي', '🚗 Drive')) : ''}<div style="font-size:10px;color:#d5dbea;margin-top:3px;line-height:1.4">${lang === 'ar' ? (o.desc || '') : (o.enDesc || o.desc || '')}</div>${isCar ? `<small style="display:inline-block;margin-top:5px;padding:3px 7px;border-radius:20px;background:#f6c45320;color:#ffe08a;font-weight:900">⚡ ${lang === 'ar' ? o.arPower : o.power}</small>` : ''}<div><small style="color:${ready ? '#34d399' : '#fbbf24'}">${ready ? P2('متاح للشراء', 'Available') : P2('بانتظار تفعيل المتجر', 'Store activation pending')}</small></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px"><b style="color:#ffd66b;font-size:14px">${o.price}</b><button data-a="vip_buy_${o.id}" style="padding:7px 12px;font-size:10px;white-space:nowrap">${P2('شراء', 'Buy')}</button></div></div></div>`; }).join('')}
             <div class="card" style="font-size:10px;color:#cbd5e1;text-align:center">${P2('معاينات السيارات جزء من معرض VIP. تفعيل الشراء وفتح المزايا سيتم فقط بعد قبول CrazyGames وربط المنتجات والتحقق من ملكية المشتريات.', 'VIP car previews are part of the showcase. Purchases and perks activate only after CrazyGames approval, product setup and verified ownership.')}</div>`;
             const spLv = carMod.spd | 0, acLv = carMod.acc | 0, spC = tuneCost('spd'), acC = tuneCost('acc');
             const freeUp = ADS_ON && cgReady ? [['spd', spLv, P2('ترقية سرعة مجانية', 'Free speed upgrade')], ['acc', acLv, P2('ترقية تسارع مجانية', 'Free accel upgrade')]].filter(x => x[1] < 5).map(x => btn('ad_up_' + x[0], '🎬 ' + x[2])).join('') : '';
@@ -6546,7 +6546,6 @@ function arenaWorld(A){
         }, 250);
     };
     ui.addEventListener('pointerup', garEnd);
-    addEventListener('error', e => showToast('⚠ ' + e.message + ' @' + e.lineno));
     ui.addEventListener('input', e => { if (e.target.dataset.f === 'name') {
         pName = e.target.value;
         try {
@@ -6754,6 +6753,7 @@ function arenaWorld(A){
         saveX();
         render();
     }
+    function cgStoreReady() { try { return !!(cgReady && cgSDK && cgSDK.store && cgSDK.store.isAvailable === true && typeof cgSDK.store.buyItem === 'function'); } catch (_) { return false; } }
     async function cgBuyIAP(id) {
         const sku = CG_IAP_ITEMS[id];
         if (cgPurchaseBusy) return;
@@ -6996,6 +6996,9 @@ function arenaWorld(A){
                 }
                 if (window.CrazyGames && window.CrazyGames.SDK && window.CrazyGames.SDK.init) {
                     await window.CrazyGames.SDK.init();
+                    // outside CrazyGames (e.g. GitHub Pages) the SDK is "disabled" and throws on every use: ignore it
+                    if (window.CrazyGames.SDK.environment === 'disabled')
+                        return null;
                     cgSDK = window.CrazyGames.SDK;
                     cgReady = true;
                 }

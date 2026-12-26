@@ -652,6 +652,14 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
 /* every menu sits exactly in the middle of the screen */
 #ui .screen.screen.screen:not(.home):not(.garage){justify-content:safe center!important;align-content:safe center!important}
 </style>
+<style>
+#ui #skills button{position:relative}
+#ui #skills button::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(rgba(0,0,0,.62) calc(var(--cd,0)*360deg),transparent 0)}
+#ui #skills b{position:relative;z-index:1}
+#ui #skills button.ready{animation:skReady 1.3s ease-in-out infinite}
+#ui #skills button:active{transform:scale(.9)}
+@keyframes skReady{50%{filter:brightness(1.35) drop-shadow(0 0 9px #fff8)}}
+</style>
 <div id="ui"></div>
 <div id="rotate-lock" dir="rtl" role="dialog" aria-label="Rotate phone to landscape">
   <div class="ph-icon">
@@ -773,7 +781,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     }
     catch (e) { }
     let coins = 0, up = [0, 0, 0, 0], texts = [], skids = [], btns = [], clock = 0, theme = 0, king = null, kingT = 45, muted = false, ac = null;
-    let koAlert = null, roundPodium = [], qualified = false, myPlace = 15, city = 0, maxCity = 0, elimSeq = 0, shrinkWarnStep = 0;
+    let lastAlive = 0, koAlert = null, roundPodium = [], qualified = false, myPlace = 15, city = 0, maxCity = 0, elimSeq = 0, shrinkWarnStep = 0;
     const UP = [['⚡', 'Engine'], ['🛞', 'Grip'], ['🛡', 'Bumper'], ['🚀', 'Nitro']];
     // ---------- 100 Unique Named Cities (City 1 = Exact Classic Screenshot Arena!) ----------
     function hsl2hex(h, s, l) {
@@ -1977,7 +1985,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             if (h && !(c.chasePick && Math.hypot(c.chasePick.x - c.x, c.chasePick.y - c.y) < 180)) { c.target = h; c.chasePick = null; }
         }
         const t = c.target, pk = c.chasePick, fx = c.x + c.vx * .5, fy = c.y + c.vy * .5;
-        let want = c.a, danger = Math.hypot(fx, fy) > edge * .78;
+        let want = c.a, danger = Math.hypot(fx, fy) > edge * .78 || Math.hypot(c.x + c.vx * .35, c.y + c.vy * .35) > edge * .84;
         if (run.time < 3 && !gym && !danger) { const a0 = Math.atan2(c.y, c.x) + .9; c.spread = Math.atan2(Math.sin(a0) * edge * .5 - c.y, Math.cos(a0) * edge * .5 - c.x); }
         if (danger)
             want = Math.atan2(-c.y, -c.x);
@@ -2323,6 +2331,10 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
                 kickV = 1;
             }
             const k = c.hitT > 0 ? c.hitBy : null, wasKing = c === king;
+            if (c.out && c !== me && !c.boss) {
+                msg = P2('💥 خرج {n}!', '{n} ELIMINATED!', { n: String(c.name).toUpperCase() });
+                msgT = 1.6;
+            }
             if (wasKing) {
                 king = null;
                 kingT = 75;
@@ -2340,7 +2352,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
                     buzz(40);
                     save();
                     texts.push({ x: c.x * .85, y: c.y * .85, s: `+${pts}  +${money(got)}`, t: 1.2 });
-                    msg = wasKing ? '👑 ' + L[lang].jack : L[lang].smash[Math.min(k.kills, 5) - 1];
+                    msg = (wasKing ? '👑 ' + L[lang].jack : P2('ضربة حلوة!', 'NICE HIT!')) + ' +' + money(got);
                     msgT = 1.3;
                     shake = 16;
                     const f = 392 * Math.pow(1.06, Math.min(k.kills, 8));
@@ -2562,6 +2574,21 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         } // no human left: don't make everyone watch bots
         const was = Math.ceil(timeLeft * (timeLeft <= 3.5 ? 4 : 2));
         timeLeft -= dt;
+        if (timeLeft <= 30 && timeLeft + dt > 30) {
+            msg = P2('⏱ آخر 30 ثانية!', 'FINAL 30 SECONDS!');
+            msgT = 2.4;
+            sfxChime([659.25, 523.25, 659.25], 90, .25, .1);
+        }
+        {
+            const alive = cars.filter(o => !o.boss && !o.out).length;
+            if (alive === 2 && lastAlive > 2 && !me.out) {
+                msg = P2('🏆 المواجهة الأخيرة!', 'FINAL DUEL!');
+                msgT = 2.4;
+                shake = 14;
+                sfxChime([392, 523.25, 783.99], 90, .28, .11);
+            }
+            lastAlive = alive;
+        }
         if (timeLeft <= 0) {
             timeLeft = 0;
             if (!party && !gym) {
@@ -2798,6 +2825,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             box_.appendChild(b);
         }
     }
+    let nitroZoom = 0;
     function camera(dt) {
         if (camA === null) {
             camA = me.a;
@@ -2853,7 +2881,9 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             const D = garage ? 86 : show ? 520 : (camMode === 3 ? 135 * big : camMode === 0 ? 225 : 400);
             const Hcam = garage ? 34 : show ? 350 : (camMode === 3 ? 88 * big : camMode === 0 ? 128 : 330);
             const look = show ? 0 : (camMode === 3 ? 125 : camMode === 0 ? 120 : 65);
-            eye = [camX - c * D * big + jx, Hcam * big + jy, camY - s * D * big];
+            nitroZoom += ((state === 'play' && me.dash > 0 ? 1 : 0) - nitroZoom) * (1 - Math.exp(-dt * 6));
+            const nz = 1 + nitroZoom * .14;
+            eye = [camX - c * D * big * nz + jx, Hcam * big * nz + jy, camY - s * D * big * nz];
             at = [camX + c * look + jx, (garage ? 17 : show ? 0 : (camMode === 3 ? 10 : camMode === 0 ? 14 : 0)) + jy, camY + s * look];
             const asp = W / H;
             fov = (garage ? .86 : (asp < 1 ? 1.15 : .92)) + (show ? 0 : kickV * .05);
@@ -5001,9 +5031,14 @@ function arenaWorld(A){
             box(p.x, y, p.y, 22 * ps, 22 * ps, 22 * ps, PK[p.k], 1, .82, clock * 3);
             box(p.x, y, p.y, 28 * ps, 7, 7, '#ffffff', 1, 1, -clock * 2);
             put(M.ring, TS(p.x, 2.2, p.y, 33 * ps, 1, 33 * ps), PK[p.k], .95, 1);
+            const pulse = (clock * .9 + p.x * .01) % 1;
+            put(M.ring, TS(p.x, 2.4, p.y, (33 + 22 * pulse) * ps, 1, (33 + 22 * pulse) * ps), PK[p.k], .7 * (1 - pulse), 1);
         }
         // tall light beam so the box is visible from anywhere
         gl.depthMask(false);
+        if (state !== 'menu') { // warning line just inside the drop
+            put(M.ring, TS(0, 2.8, 0, edge * .985, 1, edge * .985), '#ff2848', .55 + .35 * Math.sin(clock * 4), 1);
+        }
         for (const p of picks) {
             put(M.wall, TS(p.x, 330, p.y, 13, 330, 13), '#ffd23f', picks.length > 2 ? .16 : .3, 1);
             put(M.ring, TS(p.x, 2.6, p.y, 60 + 22 * Math.sin(clock * 6), 1, 60 + 22 * Math.sin(clock * 6)), '#fff3a0', .8, 1);
@@ -5699,7 +5734,26 @@ function arenaWorld(A){
         ];
         return L_.join('<br>');
     }
+    let kept = '';
+    const seen = {};
     function render() {
+        const key = page + '|' + (page === 'garage' ? garageTab : '');
+        const scrollers = () => [...ui.querySelectorAll('*')].filter(e => e.id !== 'alive-list');
+        // save where the screen on display is scrolled to, under its own name
+        if (kept) seen[kept] = scrollers().map((e, i) => [i, e.scrollTop, e.className]).filter(x => x[1] > 0);
+        const was = seen[key] || [];
+        kept = key;
+        renderNow();
+        if (was.length) {
+            const now = scrollers();
+            for (const [i, top, cls] of was) {
+                // content above may have grown or shrunk, so match the container by its class
+                const el = now.find(e => e.className === cls && e.scrollHeight > e.clientHeight) || now[i];
+                if (el) el.scrollTop = top;
+            }
+        }
+    }
+    function renderNow() {
         ui.dir = lang === 'ar' ? 'rtl' : 'ltr';
         const rl = document.getElementById('rotate-lock'), rlT = document.getElementById('rl-title'), rlS = document.getElementById('rl-sub'), rlB = document.getElementById('rl-btn');
         if (rl)
@@ -5762,11 +5816,11 @@ function arenaWorld(A){
     ${ADS_ON && cgReady && !party ? btn('ad_boost', boostNext ? '🛡️ ✔' : '🎬 ' + P2('درع + نيترو للجولة الجاية', 'Shield + nitro next round'), '', boostNext) : ''}
     ${cupButton()}
     <button data-a="gym" class="big" style="background:linear-gradient(180deg,#ff6ad5,#c4147e);color:#fff;border-color:#ffc2ee">🏋️ ${P2('الجيم', 'THE GYM')}<small>${P2('تحدي ٣ دقايق • لحد {m}', '3 minute challenge • up to {m}', { m: money(7000) })}</small></button>
-    <div class="row">${btn('langsMenu', '🌐 ' + curLangMeta.name)}${btn('daily', '🎁 ' + t('daily') + ' +' + money(100), '', daily === today())}${weekBtn}</div>${ADS_ON && cgReady ? `<div class="row">${btn('ad_box', '🎬 ' + P2('صندوق فلوس', 'Cash box') + ' +' + money(500))}${btn('ad_daily', '🎬 ' + P2('الهدية ×3', 'Gift ×3'), '', daily === today())}</div>` : ''}</div>
+    <div class="row">${btn('langsMenu', '🌐 ' + curLangMeta.name)}${btn('daily', '🎁 ' + t('daily') + ' +' + money(100), '', daily === today())}${weekBtn}${btn('invite_side', '📨 +' + money(INVITE))}</div>${ADS_ON && cgReady ? `<div class="row">${btn('ad_box', '🎬 ' + P2('صندوق فلوس', 'Cash box') + ' +' + money(500))}${btn('ad_daily', '🎬 ' + P2('الهدية ×3', 'Gift ×3'), '', daily === today())}</div>` : ''}</div>
     <div class="col">${btn('mode' + (mode + 1) % 3, '🎮 ' + t('m' + mode) + ' ▾')}
     ${btn('cities', `${WORLDS[Math.floor((arena < 0 ? city : arena) / 10)].i} ${t('cityWord')} ${(arena < 0 ? city : arena) + 1}/100 • ${cityName(arena < 0 ? city : arena)}<small>${worldLabel(Math.floor((arena < 0 ? city : arena) / 10))} • ${t('unlocked')} ${maxCity + 1}/100</small>`)}
     <button data-a="play" class="big" style="font-size:min(30px,13vh)!important;padding:min(20px,5.5vh) 8px!important">${L[lang].play}</button>
-    ${inviteBtn()}
+    <button data-a="rooms" class="big">👥 ${P2('العب مع أصحابك', 'Play with friends')}</button>
     <div class="menu-grid">${item('garage', 'garage')}${item('missions', 'missions')}${item('settings', 'settings')}${item('help', 'help')}</div>
 </div>`;
         }
@@ -5878,6 +5932,7 @@ function arenaWorld(A){
     ${cup || gym || party ? '' : btn('play', '↻ ' + t('restart'))}
     
     ${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound'))}
+    <div class="row">${btn('vib', '📳 ' + t('vib') + (vib ? ' ✔' : ' ✖'))}${btn('camshake', '💥 ' + P2('هزة الكاميرا', 'Camera shake') + (camShake ? ' ✔' : ' ✖'))}${btn('ctrl', '🕹 ' + t('ctrl') + (ctrl ? ' ✔' : ' ✖'))}</div>
     ${btn('menu', '🏠 ' + t('home'))}<div class="sp"></div>`;
         if (page === 'cities') {
             const cur = arena < 0 ? city : arena, w = worldSel < 0 ? Math.floor(cur / 10) : worldSel, openW = Math.floor(maxCity / 10);
@@ -5901,12 +5956,16 @@ function arenaWorld(A){
             const cupHead = cup ? (myPlace === 1 ? P2('🏆 كسبت البطولة! +{m}', '🏆 CUP WINNER! +{m}', { m: money(CUP_PRIZE) }) : P2('المركز #{p} من {n} • مفيش جايزة', '#{p} of {n} • no prize', { p: myPlace, n: daily8 ? DAY_CARS : CUP_CARS })) : null;
             const extra = (qualified ? `<div style="text-align:center;font-size:40px;color:#ffd23f;letter-spacing:6px">${starStr(newStars)}</div>` : '') + (newPrize ? `<div class="card" style="text-align:center;color:#ffd23f">${P2('🏆 كسبت عربية جديدة! شوفها في الجراج', '🏆 New car unlocked! Check the garage')}</div>` : '') + (beastCity() && !bossBeaten ? `<div class="card" style="text-align:center">👹 ${P2('وقّعه عشان تعدي المدينة!', 'Knock out the beast to pass the city!')}</div>` : '');
             const rewardAdBtn = ADS_ON && !cgRewardClaimed && run.coins > 0 && !cgAdBusy && Date.now() - cgLastRewarded >= CG_AD_COOLDOWN ? btn('ad_double_cash', P2('📺 ضاعف فلوس الجولة ×2 بإعلان اختياري', '📺 Double round cash ×2 • Watch ad')) : '';
-            h = `<div class="sp"></div><h1>${beastCity() && !bossBeaten && !me.out ? P2('الوحش لسه واقف!', 'The beast is still standing!') : cupHead || headTxt}</h1>${extra}${podHtml}<div class="card" style="text-align:center;font-size:17px">★ ${me.score} &nbsp; 💥 ${me.kills} &nbsp; 💵 +${money(run.coins)} &nbsp; ⏱ ${Math.floor(run.time)}s</div>${rewardAdBtn}${qualified ? btn('nextCity', P2('🔓 افتح المدينة {i}/100: {c}', '🔓 Next City {i}/100: {c}', { i: nextIdx + 1, c: cityName(nextIdx) }), 'big') : btn('play', L[lang].play, 'big')}<div class="row">${qualified ? btn('play', '↻ ' + P2('إعادة', 'Retry')) : ''}${btn('garage', '🚗 ' + t('garage'))}</div>${btn('menu', '🏠 ' + t('home'))}<div class="sp"></div>`;
+            h = `<div class="sp"></div><h1>${beastCity() && !bossBeaten && !me.out ? P2('الوحش لسه واقف!', 'The beast is still standing!') : cupHead || (!me.out && cars.every(o => o === me || o.boss || o.out) ? P2('👑 آخر عربية واقفة!', 'LAST CAR STANDING!') : headTxt)}</h1>${extra}${podHtml}<div class="card" style="text-align:center;font-size:17px">★ ${me.score} &nbsp; 💥 ${me.kills} &nbsp; 💵 +${money(run.coins)} &nbsp; ⏱ ${Math.floor(run.time)}s</div>${rewardAdBtn}${qualified ? btn('nextCity', P2('🔓 افتح المدينة {i}/100: {c}', '🔓 Next City {i}/100: {c}', { i: nextIdx + 1, c: cityName(nextIdx) }), 'big') : btn('play', L[lang].play, 'big')}<div class="row">${qualified ? btn('play', '↻ ' + P2('إعادة', 'Retry')) : ''}${btn('garage', '🚗 ' + t('garage'))}</div>${btn('menu', '🏠 ' + t('home'))}<div class="sp"></div>`;
         }
         if (page === 'revive')
             h = `<div class="sp"></div><h1>${P2('وقعت! تكمل؟', 'You fell! Continue?')}</h1>${btn('ad_revive', '🎬 ' + P2('فرصة تانية بإعلان', 'Second chance • Watch ad'), 'big')}${btn('no_revive', P2('لأ، اخرج', 'No thanks'))}<div class="sp"></div>`;
         if (page === 'pause' && party)
-            h = `<div class="sp"></div>${btn('resume', '▶ ' + t('resume'), 'big')}${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound'))}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}<div class="sp"></div>`;
+            h = `<div class="sp"></div>${party.code ? `<div style="text-align:center;font-weight:900;color:#ffd23f">🔑 ${P2('كود الغرفة', 'Room code')}: <b dir="ltr" style="letter-spacing:3px">${party.code}</b></div>` : ''}${btn('resume', '▶ ' + t('resume'), 'big')}
+    <div class="row">${btn('pt_share', '📨 ' + P2('ادعي صاحبك', 'Invite a friend'))}${btn('pt_leave', '🚪 ' + P2('خروج من الغرفة', 'Leave room'))}</div>
+    <div class="row">${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound') + (muted ? ' ✖' : ' ✔'))}${btn('vib', '📳 ' + t('vib') + (vib ? ' ✔' : ' ✖'))}</div>
+    <div class="row">${btn('cam', '📷 ' + camName())}${btn('camshake', '💥 ' + P2('هزة الكاميرا', 'Camera shake') + (camShake ? ' ✔' : ' ✖'))}</div>
+    <div class="row">${btn('speedo', '🏎 ' + t('speedo') + (showSpeedo ? ' ✔' : ' ✖'))}${btn('ctrl', '🕹 ' + t('ctrl') + (ctrl ? ' ✔' : ' ✖'))}</div><div class="sp"></div>`;
         ui.innerHTML = `<div class="${cls}">${h}</div>`;
     }
     function hud() {
@@ -5919,7 +5978,7 @@ function arenaWorld(A){
         const cn = q('cn');
         if (cn)
             cn.textContent = money(coins);
-        const sec = Math.ceil(timeLeft), tm = q('tm'), red = sec <= 10;
+        const sec = Math.ceil(timeLeft), tm = q('tm'), red = sec <= 30;
         tm.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
         tm.style.color = red ? '#ff2e88' : '#ffffff';
         const fill = q('energy-fill');
@@ -5961,6 +6020,11 @@ function arenaWorld(A){
             const v = cd[idx] > 0 ? String(Math.ceil(cd[idx])) : '';
             if (b.textContent !== v)
                 b.textContent = v;
+            const el = b.parentElement;
+            if (cd[idx] > (el._last || 0) + .01) el._max = cd[idx];
+            el._last = cd[idx];
+            el.style.setProperty('--cd', cd[idx] > 0 ? Math.min(1, cd[idx] / (el._max || cd[idx])) : 0);
+            el.classList.toggle('ready', !(cd[idx] > 0));
         });
     }
     function act(a) {
@@ -6124,6 +6188,17 @@ function arenaWorld(A){
                 msg = '🏋️ ' + P2('وقّع الـ{n} قبل ما الوقت يخلص!', 'Knock out all {n} before time runs out!', { n: gym });
                 msgT = 3;
             });
+        }
+        if (a === 'rooms')
+            return go('party');
+        if (a === 'invite_side') { // share only, stay on the main screen
+            let code = '';
+            try { code = localStorage.getItem('tdc_room') || ''; } catch (e) { }
+            if (!/^[A-Z0-9]{6}$/.test(code))
+                code = Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random() * 31 | 0]).join('');
+            try { localStorage.setItem('tdc_room', code); } catch (e) { }
+            share(code);
+            return showToast(P2('بعد ما تبعت، ادخل "العب مع أصحابك" واعمل الغرفة', 'After sending, open "Play with friends" and create the room'));
         }
         if (a === 'play')
             return page === 'pause' && !party ? play() : playOnline();
@@ -6359,7 +6434,7 @@ function arenaWorld(A){
         if (!sw || e.pointerId !== sw.id)
             return;
         if (!sw.on) {
-            if (Math.abs(e.clientY - sw.y) < 8)
+            if (Math.abs(e.clientY - sw.y) < 18 || sw.el.scrollHeight <= sw.el.clientHeight + 2)
                 return;
             sw.on = true;
         }

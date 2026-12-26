@@ -662,13 +662,28 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
 @keyframes skReady{50%{filter:brightness(1.35) drop-shadow(0 0 9px #fff8)}}
 </style>
 <div id="ui"></div>
-<div id="rotate-lock" dir="rtl" role="dialog" aria-label="Rotate phone to landscape">
+<style>
+#ui #mirbar{position:fixed;display:none;flex-direction:column;gap:3px;z-index:6}
+body.in-cockpit #ui #mirbar{display:flex}
+#ui #mirbar button{pointer-events:auto;width:30px!important;height:22px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;font:800 12px system-ui,sans-serif!important;line-height:1!important;color:#fff;background:rgba(8,14,30,.7)!important;border:1px solid #7de9ff66!important;border-radius:7px!important;box-shadow:none!important}
+#ui #mirbar.off button{display:none}
+#ui #mirbar.off button:first-child{display:block;width:80px!important}
+</style>
+<style>
+#ui .screen.home .events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#ui .screen.home .events .card{grid-column:1/-1;order:2}
+#ui .screen.home .events button,#ui .screen.home .events #cup-btn.big{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:min(84px,22vh)!important;padding:6px 5px!important;font-size:min(12px,5.2vh)!important;background:linear-gradient(180deg,#2a3566e6,#121833f2)!important;color:#fff!important;border:1px solid #ffffff2e!important;border-radius:14px!important;box-shadow:inset 0 1px 0 #ffffff26!important}
+#ui .screen.home .events button.big,#ui .screen.home .events #cup-btn.big{border-color:#ffd23f99!important}
+#ui .screen.home .events small{color:#aab8e0!important;font-size:min(9.5px,4.2vh)!important}
+#ui .screen.home button.alt{border-color:#29e7ff99!important;padding-top:min(11px,3vh)!important;padding-bottom:min(11px,3vh)!important;font-size:min(16px,7vh)!important}
+</style>
+<div id="rotate-lock" dir="ltr" role="dialog" aria-label="Rotate phone to landscape">
   <div class="ph-icon">
     <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M12 18h.01"></path></svg>
   </div>
-  <h2 id="rl-title">لف التليفون بالعرض!</h2>
-  <p id="rl-sub">اللعبة دي بتتلعب بالعرض فقط عشان تستمتع بالكاميرا واللعب كامل</p>
-  <button id="rl-btn" type="button">↻ العب بالعرض</button>
+  <h2 id="rl-title">Rotate Your Phone!</h2>
+  <p id="rl-sub">This game plays in landscape mode only for the best 3D camera &amp; controls.</p>
+  <button id="rl-btn" type="button">↻ Landscape Mode</button>
 </div>
 <script>
 (() => {
@@ -1594,6 +1609,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         picks = [{ x: -Math.min(edge * .3, 195), y: 0, k: 0 }, { x: Math.min(edge * .3, 195), y: 0, k: 0 }];
         barrels.push({ x: 240, y: -150 }, { x: -260, y: 160 });
         rushDone = false;
+        try { rookieOn = !localStorage.getItem('tdc_played') && !xp; } catch (e) { rookieOn = false; }
         if (mode === 2) {
             for (const c of cars)
                 if (c.bot) {
@@ -1602,6 +1618,8 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
                 }
         }
     }
+    let rookieOn = false;
+    const rookie = () => rookieOn && !cup && !daily8 && !gym && !party && mode !== 2;
     const rad = c => c.boss ? 54 : 18 + Math.min(c.grow, 10) * 2.1;
     // Two golden grow boxes kept far apart in the arena at all times
     function spawnBoxAway(existing, fx, fy) {
@@ -1820,7 +1838,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             f.Q.value = .9;
             f.frequency.setValueAtTime(520 + k * 1100, t);
             f.frequency.exponentialRampToValueAtTime(190, t + .18 + k * .1);
-            const v = .1 + k * .15;
+            const v = .15 + k * .2;
             g_.gain.setValueAtTime(.001, t);
             g_.gain.linearRampToValueAtTime(v, t + .008);
             g_.gain.exponentialRampToValueAtTime(.001, t + .18 + k * .1);
@@ -1828,7 +1846,8 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             n.start(t);
             n.stop(t + .32);
         }
-        tone(135 + k * 35, 40, .19 + k * .08, 'sine', .11 + k * .09);
+        tone(135 + k * 35, 40, .21 + k * .1, 'sine', .15 + k * .12);
+        tone(310 + k * 90, 110, .07 + k * .05, 'sawtooth', .09 + k * .09); // metal crunch
     }
     // explosion: fireball, smoke, flying debris and a deep boom
     function boom(x, y, col, size, mine) {
@@ -1886,7 +1905,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         if (!mine)
             return;
         if (p > .15)
-            shake = Math.max(shake, 8 + p * 24);
+            shake = Math.max(shake, 11 + p * 28);
         if (p > .45) {
             tone(70, 28, .38, 'sine', .14 + p * .12);
             flashV = Math.max(flashV, p * .5);
@@ -1907,39 +1926,48 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     } }
     // there is always a rival coming for YOU: 1 on the easy cities, 2 elsewhere
     let huntT = 0, huntN = 0;
+    // exactly one rival sticks to each player until one of the two is out; then a new one takes over
     function pickHunters(dt) {
-        if (party || startCD > 0 || run.time < (beastCity() ? 5 : 1.4))
+        if (startCD > 0 || (party && party.duel) || run.time < (beastCity() ? 5 : 1.4))
             return;
         const alive = c => c.bot && !c.boss && !c.dead && !c.out;
+        const humans = party ? cars.filter(c => !c.bot && !c.spec) : [me];
+        const hunted = h => !h.dead && !h.out;
         for (const c of cars)
-            if (c.hunter && !alive(c))
+            if (c.hunter && (!alive(c) || !c.prey || !hunted(c.prey) || !cars.includes(c.prey))) {
                 c.hunter = false;
-        const have = cars.filter(c => c.hunter).length, want = me.dead || cupEasy ? 0 : 1; // one rival on your tail; another takes over when he is out
-        if (have < huntN)
-            huntT = .4; // short breather so your knockout message shows first
-        huntN = have;
+                c.prey = null;
+                huntT = Math.max(huntT, .4); // short breather so your knockout message shows first
+            }
         huntT -= dt;
-        if (have >= want || huntT > 0)
+        if (huntT > 0 || (!party && (cupEasy || rookie())))
             return;
-        let pool = cars.filter(c => alive(c) && !c.hunter && !c.hunted);
-        if (!pool.length) {
-            for (const c of cars)
-                c.hunted = false;
-            pool = cars.filter(c => alive(c) && !c.hunter);
+        for (const h of humans) {
+            if (!hunted(h) || cars.some(c => c.hunter && c.prey === h))
+                continue;
+            const free = c => alive(c) && !c.hunter && !mates(c, h);
+            let pool = cars.filter(c => free(c) && !c.hunted);
+            if (!pool.length) {
+                for (const c of cars)
+                    c.hunted = false;
+                pool = cars.filter(free);
+            }
+            // every city has its own challenger order
+            const key = c => ((c.id - 1 - theme * 5) % BOTS + BOTS) % BOTS || 0;
+            pool.sort((a, b) => key(a) - key(b));
+            const c = pool[0];
+            if (!c)
+                continue;
+            c.hunter = c.hunted = true;
+            c.prey = h;
+            c.think = 0;
+            delete c.doomAt;
+            if (h === me) {
+                msg = '⚔️ ' + P2('{v} بيتحداك!', '{v} is after you!', { v: nm(c.name) });
+                msgT = 1.6;
+                tone(493.88, 369.99, .18, 'triangle', .065);
+            }
         }
-        // every city has its own challenger order
-        const key = c => ((c.id - 1 - theme * 5) % BOTS + BOTS) % BOTS;
-        pool.sort((a, b) => key(a) - key(b));
-        const c = pool[0];
-        if (!c)
-            return;
-        c.hunter = c.hunted = true;
-        c.think = 0;
-        delete c.doomAt; // stays until somebody knocks it out
-        huntN++;
-        msg = '⚔️ ' + P2('{v} بيتحداك!', '{v} is after you!', { v: nm(c.name) });
-        msgT = 1.6;
-        tone(493.88, 369.99, .18, 'triangle', .065);
     }
     function think(c, dt) {
         if (c.doomAt && mode !== 1 && (isEasyCity() || cupEasy) && run.time >= c.doomAt) { // loses control and flies off
@@ -1968,7 +1996,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             const hotStart = run.time < 30;
             let t = null, bd = 1e9;
             for (const o of cars)
-                if (o !== c && !o.dead && !mates(c, o)) {
+                if (o !== c && !o.dead && !mates(c, o) && (gym || o.bot)) {
                     const d = Math.hypot(o.x - c.x, o.y - c.y);
                     if (d < bd) {
                         bd = d;
@@ -1984,13 +2012,9 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             c.target = me;
             c.chasePick = null;
         }
-        if (c.hunter && !me.dead) {
-            c.target = me;
+        if (c.hunter && c.prey && !c.prey.dead) {
+            c.target = c.prey;
             c.chasePick = null;
-        }
-        if (party && c.nem && run.time > 3) {
-            const h = cars.find(o => o.pid === c.nem && !o.dead);
-            if (h && !(c.chasePick && Math.hypot(c.chasePick.x - c.x, c.chasePick.y - c.y) < 180)) { c.target = h; c.chasePick = null; }
         }
         const t = c.target, pk = c.chasePick, fx = c.x + c.vx * .5, fy = c.y + c.vy * .5;
         let want = c.a, danger = Math.hypot(fx, fy) > edge * .78 || Math.hypot(c.x + c.vx * .35, c.y + c.vy * .35) > edge * .84;
@@ -2012,7 +2036,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         const easy = isEasyCity(), hotStart = run.time < 30;
         const rushPick = pk && picks.includes(pk) && Math.abs(d) < .28 && Math.hypot(pk.x - c.x, pk.y - c.y) < 360;
         const rushCar = t && !t.dead && Math.abs(d) < .22 && Math.hypot(t.x - c.x, t.y - c.y) < 290;
-        if (!danger && (rushPick || rushCar) && c.charge > (hotStart ? .24 : easy ? .38 : .28) && Math.random() < (hotStart ? Math.max(c.skill, .62) : c.skill) * dt * (hotStart ? 7.5 : easy ? 3.5 : 6.2))
+        if (!danger && (rushPick || rushCar) && !(rookie() && t === me) && c.charge > (hotStart ? .24 : easy ? .38 : .28) && Math.random() < (hotStart ? Math.max(c.skill, .62) : c.skill) * dt * (hotStart ? 7.5 : easy ? 3.5 : 6.2))
             release(c);
         c.charge = Math.min(1, c.charge + dt * (hotStart ? .34 : easy ? .18 : .24) * Math.max(c.skill, hotStart ? .55 : 0));
     }
@@ -2220,7 +2244,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             const top = c.boss ? 150 : (c.bot ? (hot ? (easy || cupEasy ? 198 + c.skill * 42 : cup ? 255 + c.skill * 34 : 228 + c.skill * 48) : (easy || cupEasy ? 160 + c.skill * 38 : cup ? 222 + c.skill * 30 : 190 + c.skill * 45)) : party ? 252 : (easy ? 262 : 245) + up[0] * 8 + tier * 8 + mBoost) - Math.min(c.grow, 10) * 4;
             const accK = c === me && !party ? (3 + (carMod.acc | 0) * .65) : 3;
             // gym chaser never gets left behind: he speeds up when you pull away
-            const chase = !party && c.hunter ? (Math.hypot(me.x - c.x, me.y - c.y) > 160 ? 1.3 : 1.08) : 1;
+            const chase = c.hunter && c.prey ? (Math.hypot(c.prey.x - c.x, c.prey.y - c.y) > 160 ? 1.3 : 1.08) : 1;
             f += (top * chase - f) * Math.min(1, dt * (f > top * chase ? 2.2 : accK));
             const gBonus = c === me && !party ? ((carMod.stance | 0) * .35 + (carMod.spoil >= 2 ? .25 : 0)) : 0;
             l *= Math.exp(-dt * ((Math.abs(c.steer) > .45 ? TH[theme].dg : TH[theme].grip) + gBonus));
@@ -2284,10 +2308,11 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
                 const pa = a.shield > 0 ? 0 : imp / ma * (b === me && vipOn('titan') ? 1.6 : 1) * (b.dash > 0 ? 1.7 : 1) * (a.dash > 0 ? .3 : 1) * (gym ? (a === me ? 1 : 1.05) : cupEasy ? (a === me ? .2 : 2) : easy ? (a === me ? .45 : 1.5) : 1);
                 const pb = b.shield > 0 ? 0 : imp / mb * (a === me && vipOn('titan') ? 1.6 : 1) * (a.dash > 0 ? 1.7 : 1) * (b.dash > 0 ? .3 : 1) * (gym ? (b === me ? 1 : 1.05) : cupEasy ? (b === me ? .2 : 2) : easy ? (b === me ? .45 : 1.5) : 1);
                 const soft = mates(a, b) ? .25 : 1;
-                a.vx -= dx * pa * soft;
-                a.vy -= dy * pa * soft;
-                b.vx += dx * pb * soft;
-                b.vy += dy * pb * soft;
+                const newA = rookie() ? (a === me ? .4 : b === me ? 1.5 : 1) : 1, newB = rookie() ? (b === me ? .4 : a === me ? 1.5 : 1) : 1;
+                a.vx -= dx * pa * soft * newA;
+                a.vy -= dy * pa * soft * newA;
+                b.vx += dx * pb * soft * newB;
+                b.vy += dy * pb * soft * newB;
                 if (soft === 1) {
                     a.hitBy = b;
                     b.hitBy = a;
@@ -2304,6 +2329,14 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
                     impact(a.x + dx * rad(a), a.y + dy * rad(a), p, (a === me ? b : a).col, mine);
                 }
             }
+        if (rookie() && run.time < 45 && !me.dead) { // first 45 seconds: a soft rail keeps a new player in
+            const d = Math.hypot(me.x, me.y);
+            if (d > edge * .9) {
+                const nx = me.x / d, ny = me.y / d, out = Math.max(0, me.vx * nx + me.vy * ny);
+                me.x = nx * edge * .9; me.y = ny * edge * .9;
+                me.vx -= nx * (out * 1.3 + 50); me.vy -= ny * (out * 1.3 + 50);
+            }
+        }
         if (gym) for (const c of cars) { // a gym rival never falls on its own
             if (c === me || c.dead || c.out) continue;
             if (c.meT > 0) { c.meT -= dt; continue; }
@@ -2336,6 +2369,15 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             burst(c.x, c.y, c.col, 30);
             waves.push({ x: c.x, y: c.y, t: 0, p: 1, col: c.col });
             boom(c.x, c.y, c.col, 1, c === me || (c.hitBy === me && c.hitT > 0));
+            if (c !== me && c.hitBy === me && c.hitT > 0) { // your knockout: spark shower + heavy slam
+                for (let i = 0, n = lowQ ? 30 : 70; i < n; i++) {
+                    const a = Math.random() * 6.2832, v = 220 + Math.random() * 520;
+                    parts.push({ x: c.x, y: c.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: .3 + Math.random() * .45, col: i % 3 ? '#ffd23f' : '#ffffff', spark: 1 });
+                }
+                crashAt = 0;
+                crashSfx(1);
+                tone(62, 24, .6, 'sine', .22);
+            }
             if (!party && c !== me && c.hitBy === me && c.hitT > 0) {
                 slowT = .22;
                 kickV = 1;
@@ -2364,7 +2406,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
                     texts.push({ x: c.x * .85, y: c.y * .85, s: `+${pts}  +${money(got)}`, t: 1.2 });
                     msg = (wasKing ? '👑 ' + L[lang].jack : P2('ضربة حلوة!', 'NICE HIT!')) + ' +' + money(got);
                     msgT = 1.3;
-                    shake = 16;
+                    shake = 26;
                     const f = 392 * Math.pow(1.06, Math.min(k.kills, 8));
                     sfxChime([f, f * 1.25, f * 1.5], 40, .22, .085);
                 }
@@ -2448,6 +2490,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         });
     }
     function finish() {
+        try { localStorage.setItem('tdc_played', '1'); } catch (e) { }
         if (over)
             return;
         over = true;
@@ -2902,6 +2945,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             const e = Math.pow(1 - clock / 2.6, 3);
             eye = [eye[0] - c * 420 * e, eye[1] + 430 * e, eye[2] - s * 420 * e];
         }
+        mirEye = eye;
         if (loc.camP)
             gl.uniform3f(loc.camP, eye[0], eye[1], eye[2]);
         const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], norm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
@@ -3951,7 +3995,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             let x = W / 2 + Math.sin(t.a) * (W / 2 - 34), y = H / 2 - Math.cos(t.a) * (H / 2 - 30);
             if (Math.abs(x - W / 2) > W * .2)
                 y = Math.min(y, H - (H < 460 ? 170 : 200)); // stay clear of the thumbs
-            const near = 1 - Math.min(1, t.d / 230), k = .85 + near * .55 + Math.sin(clock * 14) * .08;
+            const near = 1 - Math.min(1, t.d / 230), k = (.85 + near * .55 + Math.sin(clock * 14) * .08) * (camMode === 1 ? 1.45 : 1);
             g.save();
             g.translate(x, y);
             g.rotate(t.a);
@@ -4868,6 +4912,64 @@ function arenaWorld(A){
             }
         }
     }
+    // ===== rear-view mirror (inside-car view): can be hidden, resized and moved; remembered on this device =====
+    let msgTop = 62, fireShown = false;
+    let mir = { on: 1, size: 1, low: 0 }, mirEye = null;
+    try { Object.assign(mir, JSON.parse(localStorage.getItem('tdc_mirror') || '{}')); } catch (e) { }
+    function mirrorAct(a) {
+        if (a === 'mir_toggle') mir.on = mir.on ? 0 : 1;
+        if (a === 'mir_size') mir.size = (mir.size + 1) % 3;
+        if (a === 'mir_pos') mir.low = mir.low ? 0 : 1;
+        try { localStorage.setItem('tdc_mirror', JSON.stringify(mir)); } catch (e) { }
+    }
+    function mirrorBar(x, y) {
+        const bar = document.getElementById('mirbar');
+        if (!bar) return;
+        bar.style.left = Math.round(x) + 'px';
+        bar.style.top = Math.round(y) + 'px';
+        bar.classList.toggle('off', !mir.on);
+        const t = bar.firstElementChild, mark = mir.on ? '▲' : '▼ Mirror';
+        if (t.textContent !== mark) t.textContent = mark;
+    }
+    // draws the view behind the car; returns the lowest pixel used (0 = no mirror here)
+    function mirror(show) {
+        if (!show || page !== 'hud') return 0;
+        const top = document.getElementById('top-center');
+        const y = (top ? top.getBoundingClientRect().bottom : 48) + 5 + (mir.low ? H * .07 : 0);
+        const w = Math.round(W * [.24, .31, .39][mir.size] || W * .31), h = Math.round(Math.min(w / 3.4, H * [.13, .165, .21][mir.size] || H * .165));
+        const x = Math.round((W - w) / 2);
+        if (!mir.on) {
+            mirrorBar(W / 2 - 40, y);
+            return y + 22;
+        }
+        mirrorBar(x + w + 8, y);
+        const r = rad(me), c = Math.cos(camA), s = Math.sin(camA);
+        const eye = [me.x, Math.max(46, r * 2.6), me.y], at = [me.x - c * 200, 4, me.y - s * 200];
+        const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], norm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
+        const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        const az = norm(sub(eye, at)), ax = norm(cr([0, 1, 0], az)), ay = cr(az, ax);
+        const view = [ax[0], ay[0], az[0], 0, ax[1], ay[1], az[1], 0, ax[2], ay[2], az[2], 0, -dot(ax, eye), -dot(ay, eye), -dot(az, eye), 1];
+        const asp = w / h, fov = 2 * Math.atan(Math.tan(.96) / asp), f = 1 / Math.tan(fov / 2), n = 4, fr = 5000;
+        const main = VP, k = gv.width / W;
+        // negative x scale = flipped like a real mirror
+        VP = mm([-f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (fr + n) / (n - fr), -1, 0, 0, 2 * fr * n / (n - fr), 0], view);
+        if (loc.camP) gl.uniform3f(loc.camP, eye[0], eye[1], eye[2]);
+        scene([Math.round(x * k), Math.round(gv.height - (y + h) * k), Math.round(w * k), Math.round(h * k)]);
+        gl.disable(gl.SCISSOR_TEST);
+        gl.viewport(0, 0, gv.width, gv.height);
+        VP = main;
+        if (loc.camP && mirEye) gl.uniform3f(loc.camP, ...mirEye);
+        g.save();
+        g.clearRect(x, y, w, h);
+        g.lineWidth = 7;
+        g.strokeStyle = '#0b1022';
+        g.strokeRect(x - 2, y - 2, w + 4, h + 4);
+        g.lineWidth = 1.5;
+        g.strokeStyle = '#7de9ff';
+        g.strokeRect(x - 5, y - 5, w + 10, h + 10);
+        g.restore();
+        return y + h;
+    }
     function scene(rc) {
         const A_ = partyArena(), th = A_ ? { fog: A_.sky[4], rim: A_.c, e: shade(A_.a, .42), top1: A_.a, top2: A_.b, f: A_.f, c: A_.c, l: A_.a } : TH[theme] || TH[0], wObj = WORLDS[Math.floor(theme / 10)] || WORLDS[0], isBoss = theme % 10 === 9;
         if (rc) {
@@ -4878,7 +4980,7 @@ function arenaWorld(A){
         else
             gl.viewport(0, 0, gv.width, gv.height);
         const sky = rgb(th.fog || '#080c1b');
-        gl.clearColor(0, 0, 0, 0);
+        gl.clearColor(...(rc ? [...sky, 1] : [0, 0, 0, 0]));
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.uniform3f(loc.fog, ...sky);
         gl.uniformMatrix4fv(loc.vp, false, VP);
@@ -5169,7 +5271,7 @@ function arenaWorld(A){
         for (const c of cars) {
             if (c.dead)
                 continue;
-            g.fillStyle = c === me ? '#ffffff' : isFriend(c) ? '#39ff88' : c.hunter ? '#ff1e4d' : c === king ? '#ffd23f' : c.col;
+            g.fillStyle = c === me ? '#ffffff' : isFriend(c) ? '#39ff88' : c.hunter && (!party || c.prey === me) ? '#ff1e4d' : c === king ? '#ffd23f' : c.col;
             g.beginPath();
             g.arc(c.x * k, c.y * k, c === me ? 4.2 : c.boss ? 5 : isFriend(c) ? 4 : 2.8, 0, 7);
             g.fill();
@@ -5247,10 +5349,10 @@ function arenaWorld(A){
         if (age < 1.8 && !over) {
             const pop = 1 + Math.max(0, .3 - age) * 2.2;
             g.globalAlpha = Math.min(1, (1.8 - age) * 2.5);
-            text([P2('📦 مطر صناديق! اخطف واكبر', '📦 BOX RAIN! Grab & grow'), P2('💥 خبطهم برّه الحلبة!', '💥 Smash them off!'), P2('⏱ اصمد وخد {m}', '⏱ Survive for {m}', { m: money(100) })][ph], W / 2, H * .37, Math.min(W * .055, H * .085) * pop, '#ffffff');
+            text([P2('📦 مطر صناديق! اخطف واكبر', '📦 BOX RAIN! Grab & grow'), P2('💥 خبطهم برّه الحلبة!', '💥 Smash them off!'), P2('⏱ اصمد وخد {m}', '⏱ Survive for {m}', { m: money(100) })][ph], W / 2, msgTop + 18, Math.min(W * .028, H * .044) * pop, '#ffffff');
             g.globalAlpha = 1;
         }
-        text('🔥 ' + P2('بداية نار', 'FIRE START') + ' ' + Math.ceil(15 - fireT), W / 2, Math.max(56, H * .165), Math.max(13, H * .05), '#ffb21a');
+        text('🔥 ' + P2('بداية نار', 'FIRE START') + ' ' + Math.ceil(15 - fireT), W / 2, msgTop, Math.max(11, H * .034), '#ffb21a');
     }
     let koSeen = 0;
     function koPopup() {
@@ -5317,10 +5419,10 @@ function arenaWorld(A){
             driftT = 0;
         }
         if (driftT > .8)
-            text('DRIFT x' + Math.min(5, 1 + Math.floor(driftT)), W / 2, H * .3, Math.max(16, H * .065), '#ffd23f');
+            text('DRIFT x' + Math.min(5, 1 + Math.floor(driftT)), W * .3, H * .3, Math.max(13, H * .045), '#ffd23f');
         if (driftPop > 0) {
             driftPop -= dt;
-            text('+' + money(driftWon), W / 2, H * .37, Math.max(15, H * .06), '#34d399');
+            text('+' + money(driftWon), W * .3, H * .37, Math.max(13, H * .042), '#34d399');
         }
     }
     function draw() {
@@ -5349,6 +5451,9 @@ function arenaWorld(A){
             cockpit3D();
             drawRealisticCockpit();
         }
+        const mirBottom = mirror(inCockpit);
+        msgTop = mirBottom ? mirBottom + 14 : Math.max(62, H * .16);
+        fireShown = page === 'hud' && fireT > 0 && fireT < 15 && !gym;
         extraFx(dt);
         koPopup();
         if (state === 'play' && !over && !me.dead)
@@ -5374,9 +5479,9 @@ function arenaWorld(A){
                 continue;
             if (c.boss)
                 label('🚛', c.x, rad(c) * 2, c.y, 30);
-            if (c.hunter && state === 'play' && !over)
+            if (c.hunter && (!party || c.prey === me) && state === 'play' && !over)
                 label('⚔️', c.x, rad(c) * 2.4, c.y, 24);
-            if (party && c.nem === party.myId && !c.dead && state === 'play' && !over)
+            if (party && !party.host && c.nem === party.myId && !c.dead && state === 'play' && !over)
                 label('⚔️', c.x, rad(c) * 2.4, c.y, 24);
             if (party && party.rt) {
                 if (state === 'play' && !over && c !== me && !c.isBot)
@@ -5410,7 +5515,7 @@ function arenaWorld(A){
             text(P2('دوس علشان تشوف لاعب تاني', 'Tap to watch another player'), W / 2, H * .77, Math.max(11, H * .032), '#ffffff'); } }
         btns = [];
         if (msgT > 0 && state === 'play' && !over)
-            text(msg, W / 2, Math.max(84, H * .27), 19, '#ffd23f');
+            text(msg, W / 2, msgTop + (fireShown ? 37 : 4), Math.max(12, Math.min(15, H * .038)), '#ffd23f');
         const ended = !!(over && fx && state === 'play');
         const hudEl = document.getElementById('hud');
         if (hudEl)
@@ -5812,6 +5917,7 @@ function arenaWorld(A){
         <button data-s="1" aria-label="${P2('موجة صدمة', 'Shockwave')}">${SVG_BOLT}<span>SHIFT</span><b></b></button>
         <button data-s="0" aria-label="${P2('نيترو', 'Nitro')}">${SVG_FLAME}<span>SPACE</span><b></b></button>
       </div>
+      <div id="mirbar"><button data-a="mir_toggle" aria-label="Hide or show mirror">▲</button><button data-a="mir_size" aria-label="Mirror size">⤢</button><button data-a="mir_pos" aria-label="Mirror height">↕</button></div>
       ${tutHtml()}
     </div>`;
             hud();
@@ -5826,15 +5932,14 @@ function arenaWorld(A){
             const lg = league(), weekBtn = weekClaimed() ? '' : btn('week_reward', lg[1] + ' ' + P2('جايزة الأسبوع', 'Weekly prize') + ' +' + money(lg[4]));
             const item = (a, k) => btn(a, ICON[a] + '<span>' + t(k) + '</span>');
             h = `<div class="col"><h1 dir="ltr">TURBO DRIFT<br>CLASH 3D</h1><small style="text-align:center">${lg[1]} ${P2(lg[2], lg[3])}${lg[5] ? ' • ' + lg[5] : ''}</small>${wallet}
-    ${champCard()}
     ${ADS_ON && cgReady && !party ? btn('ad_boost', boostNext ? '🛡️ ✔' : '🎬 ' + P2('درع + نيترو للجولة الجاية', 'Shield + nitro next round'), '', boostNext) : ''}
-    ${cupButton()}
-    <button data-a="gym" class="big" style="background:linear-gradient(180deg,#ff6ad5,#c4147e);color:#fff;border-color:#ffc2ee">🏋️ ${P2('الجيم', 'THE GYM')}<small>${P2('تحدي ٣ دقايق • لحد {m}', '3 minute challenge • up to {m}', { m: money(7000) })}</small></button>
+    
+    <div class="events">${champCard()}${cupButton()}<button data-a="gym">🏋️ ${P2('الجيم', 'THE GYM')}<small>${P2('تحدي ٣ دقايق • لحد {m}', '3 minute challenge • up to {m}', { m: money(7000) })}</small></button></div>
     <div class="row">${btn('langsMenu', '🌐 ' + curLangMeta.name)}${btn('daily', '🎁 ' + t('daily') + ' +' + money(100), '', daily === today())}${weekBtn}${btn('invite_side', '📨 +' + money(INVITE))}</div>${ADS_ON && cgReady ? `<div class="row">${btn('ad_box', '🎬 ' + P2('صندوق فلوس', 'Cash box') + ' +' + money(500))}${btn('ad_daily', '🎬 ' + P2('الهدية ×3', 'Gift ×3'), '', daily === today())}</div>` : ''}</div>
     <div class="col">${btn('mode' + (mode + 1) % 3, '🎮 ' + t('m' + mode) + ' ▾')}
     ${btn('cities', `${WORLDS[Math.floor((arena < 0 ? city : arena) / 10)].i} ${t('cityWord')} ${(arena < 0 ? city : arena) + 1}/100 • ${cityName(arena < 0 ? city : arena)}<small>${worldLabel(Math.floor((arena < 0 ? city : arena) / 10))} • ${t('unlocked')} ${maxCity + 1}/100</small>`)}
     <button data-a="play" class="big" style="font-size:min(30px,13vh)!important;padding:min(20px,5.5vh) 8px!important">${L[lang].play}</button>
-    <button data-a="rooms" class="big">👥 ${P2('العب مع أصحابك', 'Play with friends')}</button>
+    <button data-a="rooms" class="alt">👥 ${P2('العب مع أصحابك', 'Play with friends')}</button>
     <div class="menu-grid">${item('garage', 'garage')}${item('missions', 'missions')}${item('settings', 'settings')}${item('help', 'help')}</div>
 </div>`;
         }
@@ -6148,6 +6253,8 @@ function arenaWorld(A){
             return downloadGameHtml();
         if (a === 'rotate')
             return enterLandscape();
+        if (a.startsWith('mir_'))
+            return mirrorAct(a);
         if (a === 'camHud')
             return cycleCam();
         if (a === 'cam') {
@@ -6215,7 +6322,7 @@ function arenaWorld(A){
             return showToast(P2('بعد ما تبعت، ادخل "العب مع أصحابك" واعمل الغرفة', 'After sending, open "Play with friends" and create the room'));
         }
         if (a === 'play')
-            return page === 'pause' && !party ? play() : playOnline();
+            return (page === 'pause' && !party) || (rookieOn && !party) ? play() : playOnline();
         if (a === 'pt_solo') {
             leaveRoom();
             return play();
@@ -7837,6 +7944,8 @@ function arenaWorld(A){
             castSkill(c, 2);
         if (c.cd[1] <= 0 && (near.length >= 3 || (near.length && out > .6)) && Math.random() < react * .7)
             castSkill(c, 1);
+        if (c.hunter && c.prey && !c.prey.dead)
+            return; // think() keeps him on his player
         let want = null;
         if (out > .78)
             want = Math.atan2(-c.y, -c.x);

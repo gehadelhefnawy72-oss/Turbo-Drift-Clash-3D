@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="ar"><head>
+<html translate="no" lang="en"><head>
+<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
@@ -655,7 +656,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
 <style>
 #ui #skills button{position:relative}
 #ui #skills button::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(rgba(0,0,0,.62) calc(var(--cd,0)*360deg),transparent 0)}
-#ui #skills b{position:relative;z-index:1}
+#ui #skills b{background:transparent;text-shadow:0 2px 5px #000}
 #ui #skills button.ready{animation:skReady 1.3s ease-in-out infinite}
 #ui #skills button:active{transform:scale(.9)}
 @keyframes skReady{50%{filter:brightness(1.35) drop-shadow(0 0 9px #fff8)}}
@@ -1032,10 +1033,9 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     let boss = null, bossT = 90, barrels = [], mines = [];
     const PADS = [[260, -40], [-280, 20], [180, 260], [-140, -270]];
     const MINE_POS = [[165, 155], [-210, -135], [225, -190], [-185, 220], [95, -215]];
-    const LN = ['en', 'ar', 'es', 'pt', 'fr'];
+    const LN = ['en'];
     const LANG_META = [
         { code: 'en', flag: '🇬🇧', name: 'English', sub: 'DEFAULT' },
-        { code: 'ar', flag: '🇸🇦', name: 'العربية', sub: 'ARABIC' },
         { code: 'es', flag: '🇪🇸', name: 'Español', sub: 'SPANISH' },
         { code: 'pt', flag: '🇧🇷', name: 'Português', sub: 'PORTUGUESE' },
         { code: 'fr', flag: '🇫🇷', name: 'Français', sub: 'FRENCH' }
@@ -1084,7 +1084,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
     const carTier = i => P2(['متسابق الشوارع', 'المطارد المدرع', 'الوحش السيبراني', 'حوامة البلازما'][i], CARS[i][0]);
     let lang = 'en', langReturn = 'menu';
     try {
-        const v = localStorage.getItem('tdc_lang_v2');
+        const v = 'en'; // English only
         if (LN.includes(v))
             lang = v;
     }
@@ -1511,7 +1511,15 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             [r[k], r[j]] = [r[j], r[k]];
         } return r; };
         const RIM_COLS = ['#dfe6f2', '#ffd23f', '#38bdf8', '#f43f5e', '#34d399', '#c084fc', '#f59e0b', '#1e293b'];
-        const allNames = NAMES.slice(1);
+        // rival names follow the game language
+        const BOT_NAMES = {
+            ar: 'أحمد,محمود,مصطفى,كريم,يوسف,عمر,علي,حسن,خالد,طارق,زياد,مروان,سيف,آدم,ياسين,حمزة,إسلام,هشام,وليد,سامح,رامي,فارس,بلال,مازن',
+            es: 'Mateo,Santiago,Diego,Lucas,Hugo,Pablo,Javier,Carlos,Andrés,Miguel,Sergio,Álvaro,Lucía,Sofía,Martina,Valeria,Leo,Bruno,Iván,Marcos,Adrián,Rubén,Elena,Nico',
+            pt: 'Miguel,Arthur,Gabriel,Lucas,Pedro,Matheus,Rafael,Gustavo,Felipe,João,Enzo,Davi,Bruno,Thiago,Ana,Júlia,Beatriz,Larissa,Caio,Vitor,Leandro,Diego,Camila,Igor',
+            fr: 'Lucas,Hugo,Louis,Gabriel,Jules,Arthur,Nathan,Théo,Enzo,Léo,Raphaël,Paul,Emma,Chloé,Manon,Léa,Camille,Antoine,Maxime,Julien,Nicolas,Sarah,Mathis,Tom',
+            en: 'Jack,Oliver,Harry,Noah,Liam,James,Ethan,Mason,Logan,Ryan,Tyler,Jake,Emma,Olivia,Ava,Mia,Lucas,Henry,Owen,Dylan,Luke,Chloe,Max,Sam'
+        };
+        const allNames = (BOT_NAMES[lang] || BOT_NAMES.en).split(',');
         // Prioritize rivals NOT seen in the previous match so every retry feels brand new!
         const freshNames = shuf(allNames.filter(n => !lastRivals.has(n)));
         const oldNames = shuf(allNames.filter(n => lastRivals.has(n)));
@@ -1906,9 +1914,9 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         for (const c of cars)
             if (c.hunter && !alive(c))
                 c.hunter = false;
-        const have = cars.filter(c => c.hunter).length, want = me.dead || cupEasy ? 0 : (isEasyCity() ? 1 : 2);
+        const have = cars.filter(c => c.hunter).length, want = me.dead || cupEasy ? 0 : 1; // one rival on your tail; another takes over when he is out
         if (have < huntN)
-            huntT = 1.5; // short breather so your knockout message shows first
+            huntT = .4; // short breather so your knockout message shows first
         huntN = have;
         huntT -= dt;
         if (have >= want || huntT > 0)
@@ -1976,7 +1984,7 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             c.target = me;
             c.chasePick = null;
         }
-        if (c.hunter && !me.dead && !(c.chasePick && Math.hypot(c.chasePick.x - c.x, c.chasePick.y - c.y) < 180)) {
+        if (c.hunter && !me.dead) {
             c.target = me;
             c.chasePick = null;
         }
@@ -1989,12 +1997,12 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
         if (run.time < 3 && !gym && !danger) { const a0 = Math.atan2(c.y, c.x) + .9; c.spread = Math.atan2(Math.sin(a0) * edge * .5 - c.y, Math.cos(a0) * edge * .5 - c.x); }
         if (danger)
             want = Math.atan2(-c.y, -c.x);
-        else if (pk && picks.includes(pk)) {
+        else if (pk && picks.includes(pk) && !c.hunter) { // the hunter ignores boxes
             want = Math.atan2(pk.y - c.y, pk.x - c.x);
         }
         else if (t && !t.dead) {
             want = Math.atan2(t.y + (cupPro() || run.time < 30 ? t.vy * .22 : 0) - c.y, t.x + (cupPro() || run.time < 30 ? t.vx * .22 : 0) - c.x); // lead target for crisp clashes
-        if (run.time < 3 && !gym && !danger && c.spread !== undefined) want = c.spread;
+        if (run.time < 3 && !gym && !danger && !c.hunter && c.spread !== undefined) want = c.spread;
             if (!c.hunter && run.time >= 30 && c.aggr < .18 && Math.hypot(t.x - c.x, t.y - c.y) < 180)
                 want += Math.PI;
         }
@@ -2211,7 +2219,9 @@ body.spec #steer,body.spec #skills{visibility:hidden!important}
             const mBoost = c === me && !party ? ((carMod.spd | 0) * 18 + (carMod.exhaust >= 2 ? 6 : 0)) : 0;
             const top = c.boss ? 150 : (c.bot ? (hot ? (easy || cupEasy ? 198 + c.skill * 42 : cup ? 255 + c.skill * 34 : 228 + c.skill * 48) : (easy || cupEasy ? 160 + c.skill * 38 : cup ? 222 + c.skill * 30 : 190 + c.skill * 45)) : party ? 252 : (easy ? 262 : 245) + up[0] * 8 + tier * 8 + mBoost) - Math.min(c.grow, 10) * 4;
             const accK = c === me && !party ? (3 + (carMod.acc | 0) * .65) : 3;
-            f += (top - f) * Math.min(1, dt * (f > top ? 2.2 : accK));
+            // gym chaser never gets left behind: he speeds up when you pull away
+            const chase = !party && c.hunter ? (Math.hypot(me.x - c.x, me.y - c.y) > 160 ? 1.3 : 1.08) : 1;
+            f += (top * chase - f) * Math.min(1, dt * (f > top * chase ? 2.2 : accK));
             const gBonus = c === me && !party ? ((carMod.stance | 0) * .35 + (carMod.spoil >= 2 ? .25 : 0)) : 0;
             l *= Math.exp(-dt * ((Math.abs(c.steer) > .45 ? TH[theme].dg : TH[theme].grip) + gBonus));
             if (Math.abs(l) > 55) {
@@ -5514,14 +5524,17 @@ function arenaWorld(A){
     let daily8 = false, daily8Next = false, champs = [];
     try { champs = JSON.parse(localStorage.getItem('tdc_champs') || '[]'); } catch (e) { }
     const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-    const champOpen = () => { const h = new Date().getHours(); let used = ''; try { used = localStorage.getItem('tdc_day_try'); } catch (e) { } return h >= DAY_OPEN && h < DAY_CLOSE && used !== dayKey(); };
+    // once every hour; a winner's name stays up for half an hour
+    const hourKey = () => String(Math.floor(Date.now() / 36e5)), CHAMP_SHOW = 18e5;
+    const fresh = r => r && r.n && Date.now() - r.t < CHAMP_SHOW;
+    const champOpen = () => { let used = ''; try { used = localStorage.getItem('tdc_day_try'); } catch (e) { } return used !== hourKey(); };
     function champCard() {
-        const open = champOpen(), list = champs.slice(0, 5).map((c, i) => `${['👑', '🥈', '🥉', '4', '5'][i]} ${clean(c.n)}`).join(' &nbsp; ');
-        return `<button data-a="daily8" class="${open ? 'big' : ''}" ${open ? '' : 'disabled'}>🏆 ${open ? P2('البطولة اليومية مفتوحة!', 'Daily Championship is open!') : P2('البطولة اليومية: من 8 لـ 10 بالليل', 'Daily Championship: 8–10 PM')}</button>${list ? `<div class="card" style="text-align:center;color:#ffd23f;font-weight:900">${P2('أبطال اللعبة', 'Champions')}: ${list}</div>` : ''}`;
+        const open = champOpen(), list = champs.filter(fresh).slice(0, 5).map((c, i) => `${['👑', '🥈', '🥉', '4', '5'][i]} ${clean(c.n)}`).join(' &nbsp; ');
+        return `<button data-a="daily8" class="${open ? 'big' : ''}" ${open ? '' : 'disabled'}>🏆 ${open ? P2('بطولة الساعة مفتوحة!', 'Hourly Championship is open!') : P2('البطولة الجاية بعد {m} دقيقة', 'Next championship in {m} min', { m: Math.ceil((36e5 - Date.now() % 36e5) / 6e4) })}</button>${list ? `<div class="card" style="text-align:center;color:#ffd23f;font-weight:900">${P2('أبطال اللعبة', 'Champions')}: ${list}</div>` : ''}`;
     }
     function addChamps(rows) {
         const seen = new Set();
-        champs = rows.filter(r => r && r.n && !seen.has(clean(r.n)) && seen.add(clean(r.n))).slice(0, 5);
+        champs = rows.filter(r => fresh(r) && !seen.has(clean(r.n)) && seen.add(clean(r.n))).slice(0, 5);
         try { localStorage.setItem('tdc_champs', JSON.stringify(champs)); } catch (e) { }
     }
     function loadChamps() {
@@ -5529,14 +5542,15 @@ function arenaWorld(A){
         fetch(CHAMP_DB + '/champs.json?orderBy="$key"&limitToLast=20').then(r => r.json()).then(o => { if (o && !o.error) { addChamps(Object.values(o).reverse()); if (state === 'menu' && page === 'menu') render(); } }).catch(() => { });
     }
     function winChamp() {
-        const row = { n: clean(pName || 'Player'), d: dayKey() };
+        const row = { n: clean(pName || 'Player'), t: Date.now() };
         addChamps([row, ...champs]);
         if (CHAMP_DB) fetch(CHAMP_DB + '/champs.json', { method: 'POST', body: JSON.stringify(row) }).then(loadChamps).catch(() => { });
     }
     setTimeout(loadChamps, 800);
+    setInterval(() => { loadChamps(); if (state === 'menu' && page === 'menu') render(); }, 6e4);
     function joinDaily() {
         if (!champOpen()) return render();
-        try { localStorage.setItem('tdc_day_try', dayKey()); } catch (e) { }
+        try { localStorage.setItem('tdc_day_try', hourKey()); } catch (e) { }
         daily8Next = true;
         cupNext = true;
         play();
@@ -6006,7 +6020,7 @@ function arenaWorld(A){
             const list = q('alive-list');
             if (list) {
                 const rk = rankedCars();
-                const html = rk.map((c, i) => `<div class="arow ${i < 3 ? 'r' + (i + 1) : ''} ${c.kills > 0 ? 'killer' : ''} ${c === me ? 'me' : ''} ${(mode === 1 ? c.dead : c.out) ? 'dead' : ''}"><span class="ark">${i + 1}</span><span class="adot" style="background:${c === me ? '#fff' : c.col};color:${c === me ? '#fff' : c.col}"></span>${party && party.rt ? (c.isBot ? '' : REAL_DOT) : party && !c.isBot ? `<span title="${P2('مشارك في السباق الحالي', 'Active in this race')}" style="font-size:10px;line-height:1;color:#39ff88">🟢</span>` : ''}<span class="aname">${nm(c.name)}</span>${c.kills > 0 ? `<span class="ak">🔥★${c.kills}</span>` : ''}</div>`).join('');
+                const html = rk.map((c, i) => `<div class="arow ${i < 3 ? 'r' + (i + 1) : ''} ${c.kills > 0 ? 'killer' : ''} ${c === me ? 'me' : ''} ${(mode === 1 ? c.dead : c.out) ? 'dead' : ''}"><span class="ark">${i + 1}</span><span class="adot" style="background:#00ff00;color:#00ff00"></span><span class="aname">${nm(c.name)}</span>${c.kills > 0 ? `<span class="ak">🔥★${c.kills}</span>` : ''}</div>`).join('');
                 if (list._h !== html) {
                     const y = list.scrollTop;
                     list.innerHTML = html;
@@ -7749,6 +7763,7 @@ function arenaWorld(A){
         return; o.out = true; o.dead = 2.5; o.fall = 2; o.deathT = run.time; o.elimAt = ++elimSeq; if (cars.filter(c => !c.out).length <= 1)
         finish(); }
     function setupRound(m) {
+        party.champRound = !!m.champ;
         over = true;
         run.coins = 0;
         roomTheme = null;
@@ -7857,7 +7872,13 @@ function arenaWorld(A){
         enterLandscape();
         let players;
         const humans = roster(), coop = party.teams && humans.every(p => p.team === humans[0].team);
-        if (party.duel) {
+        if (party.champ) {
+            const pros = botRoster(6);
+            for (const h of humans) h.team = 0;
+            for (const p of pros) { p.team = 1; p.lv = 2; }
+            players = humans.concat(pros);
+        }
+        else if (party.duel) {
             const line = duelLine(), by = id => humans.find(p => p.id === id);
             const fighters = line.slice(0, 2).map(by);
             if (fighters.length < 2) fighters.push(...botRoster(1));
@@ -7865,8 +7886,8 @@ function arenaWorld(A){
         }
         else // friends on one side: exactly one enemy for each friend
             players = humans.concat(botRoster(coop ? humans.length : (party.rt ? RT_MAX : MAX_P) - party.players.length));
-        const m = { t: 'start', theme: 12, look: nextLook(), teams: !!party.teams && !party.duel, duel: !!party.duel, players };
-        if (m.teams) { // bots even out the two sides
+        const m = { t: 'start', theme: 12, look: nextLook(), teams: !!party.champ || (!!party.teams && !party.duel), duel: !!party.duel, champ: !!party.champ, players };
+        if (m.teams && !m.champ) { // bots even out the two sides
             const n = [0, 0];
             for (const p of m.players) if (!p.bot) n[p.team | 0]++;
             for (const p of m.players) if (p.bot) { p.team = n[0] <= n[1] ? 0 : 1; n[p.team]++; }
@@ -7923,6 +7944,7 @@ function arenaWorld(A){
         const pot = crew.reduce((n, r) => n + (r.kills | 0) * KO_PAY, 0) + (won ? WIN_PAY * crew.length : 0);
         const share = Math.floor(pot / crew.length);
         party.reward = { share, pot, n: crew.length };
+        if (party.champRound && won) winChamp();
         if (share > 0) { coins += share; save(); showToast('💰 +' + money(share)); }
     }
     function partyEnd(list) { if (me && me.spec) { party.reward = null; fx = null; return; } partyPay(list); const i = list.findIndex(x => x.id === party.myId), mine = list[i]; endRound(mine && mine.win != null ? mine.team === mine.win : i === 0 || (i > 0 && i < 3 && list.length > 3), list.slice(0, 3).map(x => x.name)); }
@@ -8182,7 +8204,7 @@ function arenaWorld(A){
     function teamButtons() {
         if (!party) return '';
         const mine = party.players.find(p => p.id === party.myId);
-        return (party.host ? btn('pt_mode', party.duel ? P2('🥊 اللعب: تحدي ١ ضد ١', '🥊 Mode: 1 vs 1 duel') : party.teams ? P2('⚔️ اللعب: فرق (أصحاب ضد أعداء)', '⚔️ Mode: teams') : P2('🔥 اللعب: كل واحد لنفسه', '🔥 Mode: everyone for themselves')) : '')
+        return (party.host ? btn('pt_mode', party.champ ? P2('🏆 اللعب: البطولة (إنت وصاحبك ضد ٦ محترفين)', '🏆 Mode: Championship (friends vs 6 pros)') : party.duel ? P2('🥊 اللعب: تحدي ١ ضد ١', '🥊 Mode: 1 vs 1 duel') : party.teams ? P2('⚔️ اللعب: فرق (أصحاب ضد أعداء)', '⚔️ Mode: teams') : P2('🔥 اللعب: كل واحد لنفسه', '🔥 Mode: everyone for themselves')) : '')
             + (party.teams && mine ? `<button data-a="pt_team" style="border-color:${TEAM_COL[mine.team | 0]};color:${TEAM_COL[mine.team | 0]}">● ${P2('فريقي: {t} (دوس للتغيير)', 'My team: {t} (tap to switch)', { t: teamName(mine.team) })}</button>` : '');
     }
     function toggleTeam(p) { p.team = p.team ? 0 : 1; lobbyChanged(); }
@@ -8474,7 +8496,8 @@ ${apps.map((a, i) => `<a data-i="${i}" href="${a[2]}" target="_blank" rel="noope
         }
         if (a === 'pt_mode') {
             if (party && party.host && !party.inRound) {
-                if (party.duel) party.duel = false;
+                if (party.champ) party.champ = false;
+                else if (party.duel) { party.duel = false; party.champ = !party.public; }
                 else if (party.teams) { party.teams = false; party.duel = true; }
                 else party.teams = true;
                 lobbyChanged();

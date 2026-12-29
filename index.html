@@ -726,6 +726,7 @@ body.in-cockpit #ui #mirbar{display:flex}
   <p id="rl-sub">This game plays in landscape mode only for the best 3D camera &amp; controls.</p>
   <button id="rl-btn" type="button">↻ Landscape Mode</button>
 </div>
+<script>addEventListener('keydown', e => { if (/^(Arrow|Space|Page|Home|End)/.test(e.code) && !/^(INPUT|TEXTAREA|BUTTON|SELECT)$/.test(e.target.tagName)) e.preventDefault(); }, { passive: false });</script>
 <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 <script>
 /* CrazyGames SDK v3 init + cloud save (SDK.data). The game starts after this finishes. */
@@ -966,6 +967,7 @@ window.tdBoot.then(() => {
         };
     });
     const CN = { "NEON GRID": ["ARENA NEÓN", "ARENA NEON", "ARÈNE NÉON"], "CAIRO": ["EL CAIRO", "CAIRO", "LE CAIRE"], "DUBAI": ["DUBÁI", "DUBAI", "DUBAÏ"], "TOKYO": ["TOKIO", "TÓQUIO", "TOKYO"], "RIYADH": ["RIAD", "RIADE", "RIYAD"], "ALEXANDRIA": ["ALEJANDRÍA", "ALEXANDRIA", "ALEXANDRIE"], "NEW YORK": ["NUEVA YORK", "NOVA YORK", "NEW YORK"], "PARIS": ["PARÍS", "PARIS", "PARIS"], "LONDON": ["LONDRES", "LONDRES", "LONDRES"], "MONACO": ["MÓNACO", "MÔNACO", "MONACO"], "SINGAPORE": ["SINGAPUR", "SINGAPURA", "SINGAPOUR"], "SEOUL": ["SEÚL", "SEUL", "SÉOUL"], "BERLIN": ["BERLÍN", "BERLIM", "BERLIN"], "ROME": ["ROMA", "ROMA", "ROME"], "ISTANBUL": ["ESTAMBUL", "ISTAMBUL", "ISTANBUL"], "SYDNEY": ["SÍDNEY", "SYDNEY", "SYDNEY"], "RIO": ["RÍO", "RIO", "RIO"], "ABU DHABI": ["ABU DABI", "ABU DHABI", "ABOU DABI"], "DOHA": ["DOHA", "DOHA", "DOHA"], "CASABLANCA": ["CASABLANCA", "CASABLANCA", "CASABLANCA"], "BARCELONA": ["BARCELONA", "BARCELONA", "BARCELONE"], "AMSTERDAM": ["ÁMSTERDAM", "AMSTERDÃ", "AMSTERDAM"], "MOSCOW": ["MOSCÚ", "MOSCOU", "MOSCOU"], "VIENNA": ["VIENA", "VIENA", "VIENNE"], "PRAGUE": ["PRAGA", "PRAGA", "PRAGUE"], "ATHENS": ["ATENAS", "ATENAS", "ATHÈNES"], "LISBON": ["LISBOA", "LISBOA", "LISBONNE"], "ZURICH": ["ZÚRICH", "ZURIQUE", "ZURICH"], "MILAN": ["MILÁN", "MILÃO", "MILAN"], "MUNICH": ["MÚNICH", "MUNIQUE", "MUNICH"], "MUMBAI": ["BOMBAY", "MUMBAI", "BOMBAY"], "MANILA": ["MANILA", "MANILA", "MANILLE"], "CAPE TOWN": ["CIUDAD DEL CABO", "CIDADE DO CABO", "LE CAP"], "MARRAKECH": ["MARRAKECH", "MARRAQUEXE", "MARRAKECH"], "TUNIS": ["TÚNEZ", "TÚNIS", "TUNIS"], "JEDDAH": ["YEDA", "JEDÁ", "DJEDDAH"], "KUWAIT": ["KUWAIT", "KUWAIT", "KOWEÏT"], "MUSCAT": ["MASCATE", "MASCATE", "MASCATE"], "AMMAN": ["AMÁN", "AMÃ", "AMMAN"], "BEIRUT": ["BEIRUT", "BEIRUTE", "BEYROUTH"], "LUXOR": ["LÚXOR", "LUXOR", "LOUXOR"], "ASWAN": ["ASUÁN", "ASSUÃ", "ASSOUAN"], "HURGHADA": ["HURGADA", "HURGHADA", "HOURGHADA"], "VENICE": ["VENECIA", "VENEZA", "VENISE"], "FLORENCE": ["FLORENCIA", "FLORENÇA", "FLORENCE"], "NAPLES": ["NÁPOLES", "NÁPOLES", "NAPLES"], "MARSEILLE": ["MARSELLA", "MARSELHA", "MARSEILLE"], "BRUSSELS": ["BRUSELAS", "BRUXELAS", "BRUXELLES"], "COPENHAGEN": ["COPENHAGUE", "COPENHAGUE", "COPENHAGUE"], "STOCKHOLM": ["ESTOCOLMO", "ESTOCOLMO", "STOCKHOLM"], "HELSINKI": ["HELSINKI", "HELSINQUE", "HELSINKI"], "DUBLIN": ["DUBLÍN", "DUBLIN", "DUBLIN"], "FRANKFURT": ["FRÁNCFORT", "FRANKFURT", "FRANCFORT"], "WARSAW": ["VARSOVIA", "VARSÓVIA", "VARSOVIE"], "BUDAPEST": ["BUDAPEST", "BUDAPESTE", "BUDAPEST"], "BUCHAREST": ["BUCAREST", "BUCARESTE", "BUCAREST"], "SOFIA": ["SOFÍA", "SÓFIA", "SOFIA"], "MEXICO CITY": ["CIUDAD DE MÉXICO", "CIDADE DO MÉXICO", "MEXICO"], "BOGOTA": ["BOGOTÁ", "BOGOTÁ", "BOGOTA"], "SANTIAGO": ["SANTIAGO", "SANTIAGO", "SANTIAGO"], "MONTREAL": ["MONTREAL", "MONTREAL", "MONTRÉAL"], "HONOLULU": ["HONOLULU", "HONOLULU", "HONOLULU"], "PERTH": ["PERTH", "PERTH", "PERTH"], "TAIPEI": ["TAIPÉI", "TAIPÉ", "TAIPEI"], "SHANGHAI": ["SHANGHÁI", "XANGAI", "SHANGHAI"], "BEIJING": ["PEKÍN", "PEQUIM", "PÉKIN"], "DELHI": ["DELHI", "DÉLI", "DELHI"], "SANTORINI": ["SANTORINI", "SANTORINI", "SANTORIN"], "ZANZIBAR": ["ZANZÍBAR", "ZANZIBAR", "ZANZIBAR"], "KYOTO": ["KIOTO", "QUIOTO", "KYOTO"], "ORBITAL ONE": ["ORBITAL UNO", "ORBITAL UM", "ORBITAL UN"], "CYBER X": ["CÍBER X", "CIBER X", "CYBER X"], "SHARM": ["SHARM", "SHARM", "CHARM"], "PETRA": ["PETRA", "PETRA", "PÉTRA"], "HONG KONG": ["HONG KONG", "HONG KONG", "HONG KONG"] };
+    for (const [en, v] of Object.entries({"NEON GRID":["NEON ARENA","НЕОНОВАЯ АРЕНА"],"CAIRO":["KAHİRE","КАИР"],"DUBAI":["DUBAI","ДУБАЙ"],"TOKYO":["TOKYO","ТОКИО"],"RIYADH":["RİYAD","ЭР-РИЯД"],"ALEXANDRIA":["İSKENDERİYE","АЛЕКСАНДРИЯ"],"NEW YORK":["NEW YORK","НЬЮ-ЙОРК"],"PARIS":["PARIS","ПАРИЖ"],"LONDON":["LONDRA","ЛОНДОН"],"MIAMI":["MIAMI","МАЙАМИ"],"MONACO":["MONAKO","МОНАКО"],"SINGAPORE":["SİNGAPUR","СИНГАПУР"],"SEOUL":["SEUL","СЕУЛ"],"BERLIN":["BERLIN","БЕРЛИН"],"ROME":["ROMA","РИМ"],"ISTANBUL":["İSTANBUL","СТАМБУЛ"],"LAS VEGAS":["LAS VEGAS","ЛАС-ВЕГАС"],"SYDNEY":["SİDNEY","СИДНЕЙ"],"RIO":["RIO","РИО"],"HONG KONG":["HONG KONG","ГОНКОНГ"],"ABU DHABI":["ABU DABİ","АБУ-ДАБИ"],"DOHA":["DOHA","ДОХА"],"CASABLANCA":["KAZABLANKA","КАСАБЛАНКА"],"BARCELONA":["BARSELONA","БАРСЕЛОНА"],"MADRID":["MADRID","МАДРИД"],"AMSTERDAM":["AMSTERDAM","АМСТЕРДАМ"],"TORONTO":["TORONTO","ТОРОНТО"],"CHICAGO":["ŞİKAGO","ЧИКАГО"],"LOS ANGELES":["LOS ANGELES","ЛОС-АНДЖЕЛЕС"],"MOSCOW":["MOSKOVA","МОСКВА"],"VIENNA":["VİYANA","ВЕНА"],"PRAGUE":["PRAG","ПРАГА"],"ATHENS":["ATİNA","АФИНЫ"],"LISBON":["LİZBON","ЛИССАБОН"],"ZURICH":["ZÜRİH","ЦЮРИХ"],"MILAN":["MİLANO","МИЛАН"],"MUNICH":["MÜNİH","МЮНХЕН"],"OSAKA":["OSAKA","ОСАКА"],"BANGKOK":["BANGKOK","БАНГКОК"],"KUALA LUMPUR":["KUALA LUMPUR","КУАЛА-ЛУМПУР"],"JAKARTA":["CAKARTA","ДЖАКАРТА"],"MUMBAI":["MUMBAI","МУМБАИ"],"MANILA":["MANILA","МАНИЛА"],"CAPE TOWN":["CAPE TOWN","КЕЙПТАУН"],"NAIROBI":["NAİROBİ","НАЙРОБИ"],"MARRAKECH":["MARAKEŞ","МАРРАКЕШ"],"TUNIS":["TUNUS","ТУНИС"],"JEDDAH":["CİDDE","ДЖИДДА"],"KUWAIT":["KUVEYT","КУВЕЙТ"],"MUSCAT":["MASKAT","МАСКАТ"],"AMMAN":["AMMAN","АММАН"],"BEIRUT":["BEYRUT","БЕЙРУТ"],"LUXOR":["LUXOR","ЛУКСОР"],"ASWAN":["ASVAN","АСУАН"],"SHARM":["ŞARM","ШАРМ"],"HURGHADA":["HURGADA","ХУРГАДА"],"PETRA":["PETRA","ПЕТРА"],"VENICE":["VENEDİK","ВЕНЕЦИЯ"],"FLORENCE":["FLORANSA","ФЛОРЕНЦИЯ"],"NAPLES":["NAPOLİ","НЕАПОЛЬ"],"MARSEILLE":["MARSİLYA","МАРСЕЛЬ"],"LYON":["LYON","ЛИОН"],"BRUSSELS":["BRÜKSEL","БРЮССЕЛЬ"],"COPENHAGEN":["KOPENHAG","КОПЕНГАГЕН"],"STOCKHOLM":["STOCKHOLM","СТОКГОЛЬМ"],"OSLO":["OSLO","ОСЛО"],"HELSINKI":["HELSINKI","ХЕЛЬСИНКИ"],"DUBLIN":["DUBLIN","ДУБЛИН"],"MANCHESTER":["MANCHESTER","МАНЧЕСТЕР"],"FRANKFURT":["FRANKFURT","ФРАНКФУРТ"],"WARSAW":["VARŞOVA","ВАРШАВА"],"BUDAPEST":["BUDAPEŞTE","БУДАПЕШТ"],"BUCHAREST":["BÜKREŞ","БУХАРЕСТ"],"SOFIA":["SOFYA","СОФИЯ"],"BUENOS AIRES":["BUENOS AIRES","БУЭНОС-АЙРЕС"],"MEXICO CITY":["MEKSİKO","МЕХИКО"],"LIMA":["LIMA","ЛИМА"],"BOGOTA":["BOGOTA","БОГОТА"],"SANTIAGO":["SANTIAGO","САНТЬЯГО"],"VANCOUVER":["VANCOUVER","ВАНКУВЕР"],"MONTREAL":["MONTREAL","МОНРЕАЛЬ"],"BOSTON":["BOSTON","БОСТОН"],"SEATTLE":["SEATTLE","СИЭТЛ"],"DALLAS":["DALLAS","ДАЛЛАС"],"ORLANDO":["ORLANDO","ОРЛАНДО"],"HONOLULU":["HONOLULU","ГОНОЛУЛУ"],"AUCKLAND":["AUCKLAND","ОКЛЕНД"],"MELBOURNE":["MELBOURNE","МЕЛЬБУРН"],"PERTH":["PERTH","ПЕРТ"],"TAIPEI":["TAIPEI","ТАЙБЭЙ"],"SHANGHAI":["ŞANGHAY","ШАНХАЙ"],"BEIJING":["PEKİN","ПЕКИН"],"SHENZHEN":["SHENZHEN","ШЭНЬЧЖЭНЬ"],"DELHI":["DELHI","ДЕЛИ"],"BALI":["BALI","БАЛИ"],"SANTORINI":["SANTORINI","САНТОРИНИ"],"ZANZIBAR":["ZANZİBAR","ЗАНЗИБАР"],"KYOTO":["KYOTO","КИОТО"],"ORBITAL ONE":["YÖRÜNGE BİR","ОРБИТА-1"],"CYBER X":["SİBER X","КИБЕР X"]})) CN[en] = (CN[en] || [en, en, en]).slice(0, 3).concat(v);
     const cityName = i => { const c = TH[((i % TH.length) + TH.length) % TH.length], k = LN.indexOf(lang); return k === 1 ? c.ar : k > 1 && CN[c.en] ? CN[c.en][k - 2] : c.en; };
     let edge = R;
     try {
@@ -1127,16 +1129,20 @@ window.tdBoot.then(() => {
     let boss = null, bossT = 90, barrels = [], mines = [];
     const PADS = [[260, -40], [-280, 20], [180, 260], [-140, -270]];
     const MINE_POS = [[165, 155], [-210, -135], [225, -190], [-185, 220], [95, -215]];
-    const LN = ['en', 'ar', 'es', 'pt', 'fr'];
+    const LN = ['en', 'ar', 'es', 'pt', 'fr', 'tr', 'ru'];
     const LANG_META = [
         { code: 'en', flag: '🇬🇧', name: 'English', sub: 'DEFAULT' },
         { code: 'ar', flag: '🇪🇬', name: 'العربية', sub: 'ARABIC' },
         { code: 'es', flag: '🇪🇸', name: 'Español', sub: 'SPANISH' },
         { code: 'pt', flag: '🇧🇷', name: 'Português', sub: 'PORTUGUESE' },
-        { code: 'fr', flag: '🇫🇷', name: 'Français', sub: 'FRENCH' }
+        { code: 'fr', flag: '🇫🇷', name: 'Français', sub: 'FRENCH' },
+        { code: 'tr', flag: '🇹🇷', name: 'Türkçe', sub: 'TURKISH' },
+        { code: 'ru', flag: '🇷🇺', name: 'Русский', sub: 'RUSSIAN' }
     ];
     const arNames = TH.map(c => c.ar), enNames = TH.map(c => c.en);
     const L = {
+        tr: { out: 'DIŞARI!', play: '▶ OYNA', smash: ['ÇARPTIN!', 'ÇİFT ÇARPMA!', 'SÜPÜRÜYORSUN!', 'DURDURULAMAZ!', 'EFSANE!'], th: enNames, up: ['Motor', 'Tutuş', 'Tampon', 'Nitro'], king: '👑 ALTIN KRAL!', boss: '🚛 DEV CANAVAR!', jack: 'BÜYÜK ÖDÜL!' },
+        ru: { out: 'ВЫЛЕТ!', play: '▶ ИГРАТЬ', smash: ['УДАР!', 'ДВОЙНОЙ УДАР!', 'РАЗНОС!', 'НЕУДЕРЖИМ!', 'БОЖЕСТВЕННО!'], th: enNames, up: ['Двигатель', 'Сцепление', 'Бампер', 'Нитро'], king: '👑 ЗОЛОТОЙ КОРОЛЬ!', boss: '🚛 ГРОМИЛА!', jack: 'ДЖЕКПОТ!' },
         en: { out: 'RING OUT!', play: '▶ PLAY', smash: ['SMASH!', 'DOUBLE SMASH!', 'RAMPAGE!', 'UNSTOPPABLE!', 'GODLIKE!'], th: enNames, up: ['Engine', 'Grip', 'Bumper', 'Nitro'], king: '👑 GOLDEN KING!', boss: '🚛 JUGGERNAUT!', jack: 'JACKPOT!' },
         ar: { out: 'طلعت برّه!', play: '▶ العب', smash: ['خبطة!', 'خبطتين!', 'اكتساح!', 'مفيش زيك!', 'أسطورة!'], th: arNames, up: ['الموتور', 'التماسك', 'الصدّام', 'النيترو'], king: '👑 الملك الدهبي!', boss: '🚛 الوحش وصل!', jack: 'جاكبوت!' },
         es: { out: '¡FUERA!', play: '▶ JUGAR', smash: ['¡GOLPE!', '¡DOBLE!', '¡ARRASANDO!', '¡IMPARABLE!', '¡DIVINO!'], th: enNames, up: ['Motor', 'Agarre', 'Defensa', 'Nitro'], king: '👑 ¡REY DORADO!', boss: '🚛 ¡COLOSO!', jack: '¡PREMIO!' },
@@ -1170,8 +1176,18 @@ window.tdBoot.then(() => {
         "✔ Invite link copied": ["✔ Enlace de invitación copiado", "✔ Link de convite copiado", "✔ Lien d’invitation copié"],
         "📤 Send invite link": ["📤 Enviar enlace de invitación", "📤 Enviar link de convite", "📤 Envoyer le lien d’invitation"] };
     // 1 coin = 1 US dollar; fixed approximate rates
-    const CUR = { en: ['$', 1, 0], ar: [' ج.م', 54, 1], es: [' €', .86, 1], pt: ['R$ ', 5.5, 0], fr: [' €', .86, 1] };
+    const CUR = { en: [' 🪙', 1, 1], ar: [' 🪙', 54, 1], es: [' 🪙', .86, 1], pt: [' 🪙', 5.5, 1], fr: [' 🪙', .86, 1], tr: [' 🪙', 43, 1], ru: [' 🪙', 80, 1] };
     function money(n) { const c = CUR[lang] || CUR.en, v = Math.round(n * c[1]).toLocaleString('en-US'); return c[2] ? v + c[0] : c[0] + v; }
+    Object.assign(XT, {"Classic Smoke": ["Humo clásico", "Fumaça clássica", "Fumée classique"], "Neon Cyan Flame": ["Llama cian neón", "Chama ciano neon", "Flamme cyan néon"], "Electric Purple Trail": ["Estela púrpura eléctrica", "Rastro roxo elétrico", "Traînée violette électrique"], "Rainbow Drift Smoke": ["Humo arcoíris", "Fumaça arco-íris", "Fumée arc-en-ciel"], "Toxic Green Plasma": ["Plasma verde tóxico", "Plasma verde tóxico", "Plasma vert toxique"], "Crimson Red Nitro": ["Nitro rojo carmesí", "Nitro vermelho carmesim", "Nitro rouge cramoisi"], "Starlight Sparkles": ["Destellos estelares", "Brilhos estelares", "Étincelles d’étoiles"], "Golden Dragon Fire": ["Fuego de dragón dorado", "Fogo do dragão dourado", "Feu du dragon doré"], "Free": ["Gratis", "Grátis", "Gratuit"], "Legendary": ["Legendario", "Lendário", "Légendaire"], "Epic": ["Épico", "Épico", "Épique"], "Rare": ["Raro", "Raro", "Rare"], "Equipped": ["Equipado", "Equipado", "Équipé"], "Equip": ["Equipar", "Equipar", "Équiper"], "Ad": ["Anuncio", "Anúncio", "Pub"], "Not enough money": ["Dinero insuficiente", "Dinheiro insuficiente", "Argent insuffisant"], "🎉 Effect unlocked and equipped!": ["🎉 ¡Efecto desbloqueado y equipado!", "🎉 Efeito liberado e equipado!", "🎉 Effet débloqué et équipé !"]});
+    // ===== Turkish, Russian and the missing translations =====
+    const I18N = {"ui":{"{n} ELIMINATED!":["¡{n} ELIMINADO!","{n} ELIMINADO!","{n} ÉLIMINÉ !","{n} ELENDİ!","{n} ВЫБЫЛ!"],"NICE HIT!":["¡BUEN GOLPE!","BELA BATIDA!","BEAU COUP !","GÜZEL VURUŞ!","ОТЛИЧНЫЙ УДАР!"],"FINAL 30 SECONDS!":["¡ÚLTIMOS 30 SEGUNDOS!","ÚLTIMOS 30 SEGUNDOS!","30 DERNIÈRES SECONDES !","SON 30 SANİYE!","ПОСЛЕДНИЕ 30 СЕКУНД!"],"FINAL DUEL!":["¡DUELO FINAL!","DUELO FINAL!","DUEL FINAL !","SON DÜELLO!","ФИНАЛЬНАЯ ДУЭЛЬ!"],"Outside":["Exterior","Fora","Extérieur","Dış","Снаружи"],"Inside":["Interior","Dentro","Intérieur","İç","Внутри"],"Lobby":["Sala","Sala","Salon","Lobi","Лобби"],"New race":["Nueva carrera","Nova corrida","Nouvelle course","Yeni yarış","Новая гонка"],"Knockout! +{m}":["¡Eliminado! +{m}","Nocaute! +{m}","K.-O. ! +{m}","Nakavt! +{m}","Нокаут! +{m}"],"Hourly Championship is open!":["¡Campeonato por hora abierto!","Campeonato da hora aberto!","Championnat horaire ouvert !","Saatlik şampiyona açık!","Часовой чемпионат открыт!"],"Next championship in {m} min":["Próximo campeonato en {m} min","Próximo campeonato em {m} min","Prochain championnat dans {m} min","Sonraki şampiyona {m} dk sonra","Следующий чемпионат через {m} мин"],"Champions":["Campeones","Campeões","Champions","Şampiyonlar","Чемпионы"],"Bigger car":["Coche más grande","Carro maior","Voiture plus grande","Daha büyük araba","Машина побольше"],"Endless nitro":["Nitro infinito","Nitro infinito","Nitro illimité","Sınırsız nitro","Бесконечное нитро"],"Mystery power-up":["Poder misterioso","Poder misterioso","Bonus mystère","Gizemli güç","Тайный бонус"],"Get +{m}":["Consigue +{m}","Ganhe +{m}","Obtenir +{m}","+{m} al","Получить +{m}"],"Events":["Eventos","Eventos","Événements","Etkinlikler","События"],"Friends Rank":["Ranking de amigos","Ranking de amigos","Classement amis","Arkadaş sırası","Рейтинг друзей"],"Enter the cup now, free":["Entra a la copa gratis","Entre na copa de graça","Entrez dans la coupe, gratuit","Kupaya ücretsiz katıl","В кубок бесплатно"],"Tune":["Mejorar","Melhorar","Améliorer","Geliştir","Тюнинг"],"Free test drive":["Prueba gratis","Test drive grátis","Essai gratuit","Ücretsiz deneme","Бесплатный тест-драйв"],"Try it (1 ad)":["Pruébalo (1 anuncio)","Testar (1 anúncio)","Essayer (1 pub)","Dene (1 reklam)","Попробовать (1 реклама)"],"Own it: ad":["Consíguelo: anuncio","Adquirir: anúncio","Obtenir : pub","Sahip ol: reklam","Получить: реклама"],"Tap a locked pro car to try it or own it with 2 ads":["Toca un coche pro bloqueado para probarlo o conseguirlo con 2 anuncios","Toque num carro pro bloqueado para testar ou ganhar com 2 anúncios","Touchez une voiture pro verrouillée pour l’essayer ou l’obtenir avec 2 pubs","Kilitli pro arabaya dokun: dene veya 2 reklamla al","Нажмите на закрытую про-машину: тест или 2 рекламы"],"No forced ads for 1 hour":["1 hora sin anuncios obligatorios","1 hora sem anúncios obrigatórios","1 h sans pubs imposées","1 saat zorunlu reklam yok","1 час без обязательной рекламы"],"Yours forever":["Tuyo para siempre","Seu para sempre","À vous pour toujours","Sonsuza dek senin","Ваше навсегда"],"{m} min left":["Quedan {m} min","Faltam {m} min","{m} min restantes","{m} dk kaldı","Осталось {m} мин"],"Use":["Usar","Usar","Utiliser","Kullan","Выбрать"],"Try it next race":["Pruébalo en la próxima","Teste na próxima","Essayer à la prochaine course","Sonraki yarışta dene","Попробовать в гонке"],"Unlock with ads":["Desbloquear con anuncios","Liberar com anúncios","Débloquer avec des pubs","Reklamla aç","Открыть за рекламу"],"Unlock for 1 hour":["Desbloquear 1 hora","Liberar por 1 hora","Débloquer 1 heure","1 saatliğine aç","Открыть на 1 час"],"Buy for {m}":["Comprar por {m}","Comprar por {m}","Acheter {m}","{m} ile al","Купить за {m}"],"Next":["Siguiente","Próximo","Suivant","İleri","Далее"],"Free speed upgrade":["Mejora de velocidad gratis","Upgrade de velocidade grátis","Vitesse améliorée gratis","Ücretsiz hız yükseltme","Бесплатно: скорость"],"Free accel upgrade":["Mejora de aceleración gratis","Upgrade de aceleração grátis","Accélération gratis","Ücretsiz hızlanma yükseltme","Бесплатно: разгон"],"Finish the hardest mission":["Completa la misión más difícil","Conclua a missão mais difícil","Terminer la mission la plus dure","En zor görevi bitir","Выполнить самую сложную миссию"],"Camera shake":["Vibración de cámara","Tremor da câmera","Secousse caméra","Kamera sarsıntısı","Тряска камеры"],"Keep your {n}-win streak":["Mantén tu racha de {n}","Mantenha sua sequência de {n}","Gardez votre série de {n}","{n} galibiyet serini koru","Сохранить серию из {n} побед"],"Win streak: {n}":["Racha: {n}","Sequência: {n}","Série : {n}","Galibiyet serisi: {n}","Серия побед: {n}"],"LAST CAR STANDING!":["¡ÚLTIMO EN PIE!","ÚLTIMO DE PÉ!","DERNIER DEBOUT !","AYAKTA KALAN SON ARABA!","ПОСЛЕДНИЙ НА АРЕНЕ!"],"You fell! Continue?":["¡Caíste! ¿Seguir?","Você caiu! Continuar?","Tombé ! Continuer ?","Düştün! Devam?","Вы упали! Продолжить?"],"Return with a shield • Watch ad":["Vuelve con escudo • Ver anuncio","Volte com escudo • Ver anúncio","Revenir avec bouclier • Voir pub","Kalkanla dön • Reklam izle","Вернуться со щитом • Реклама"],"You have 5 seconds":["Tienes 5 segundos","Você tem 5 segundos","Vous avez 5 secondes","5 saniyen var","У вас 5 секунд"],"No thanks":["No, gracias","Não, obrigado","Non merci","Hayır, teşekkürler","Нет, спасибо"],"Room code":["Código de sala","Código da sala","Code du salon","Oda kodu","Код комнаты"],"Long-press the box and choose Paste":["Mantén pulsado y elige Pegar","Segure e escolha Colar","Appui long puis Coller","Kutuya basılı tut, Yapıştır'ı seç","Удерживайте поле и выберите «Вставить»"],"After sending, open \"Play with friends\" and create the room":["Tras enviar, abre \"Jugar con amigos\" y crea la sala","Depois de enviar, abra \"Jogar com amigos\" e crie a sala","Après l’envoi, ouvrez « Jouer entre amis » et créez le salon","Gönderdikten sonra \"Arkadaşlarla oyna\"yı açıp oda kur","После отправки откройте «Играть с друзьями» и создайте комнату"],"🎉 The car is yours!":["🎉 ¡El coche es tuyo!","🎉 O carro é seu!","🎉 La voiture est à vous !","🎉 Araba senin!","🎉 Машина ваша!"],"No ad available right now, please try again":["No hay anuncios ahora, inténtalo de nuevo","Sem anúncio agora, tente de novo","Pas de pub disponible, réessayez","Şu an reklam yok, tekrar dene","Сейчас нет рекламы, попробуйте позже"],"No ad available right now":["No hay anuncios ahora","Nenhum anúncio disponível agora","Aucune pub disponible","Şu an reklam yok","Сейчас нет рекламы"],"Please wait before the next rewarded ad":["Espera antes del próximo anuncio","Aguarde antes do próximo anúncio","Patientez avant la prochaine pub","Sonraki reklam için bekle","Подождите перед следующей рекламой"],"🛡️ Shield ready for next round":["🛡️ Escudo listo para la próxima","🛡️ Escudo pronto para a próxima","🛡️ Bouclier prêt","🛡️ Kalkan sonraki tura hazır","🛡️ Щит готов к следующему раунду"],"🔥 Turbo start ready":["🔥 Salida turbo lista","🔥 Largada turbo pronta","🔥 Départ turbo prêt","🔥 Turbo başlangıç hazır","🔥 Турбостарт готов"],"🎬 Triple your cash ×3":["🎬 Triplica tu dinero ×3","🎬 Triplique seu dinheiro ×3","🎬 Triplez vos gains ×3","🎬 Paranı 3'e katla","🎬 Утроить деньги ×3"],"Next crate in {m} min":["Próxima caja en {m} min","Próxima caixa em {m} min","Prochaine caisse dans {m} min","Sonraki sandık {m} dk sonra","Следующий ящик через {m} мин"],"Mystery car crate":["Caja misteriosa de coches","Caixa surpresa de carros","Caisse mystère","Gizemli araba sandığı","Тайный ящик с машиной"],"🎉 Free upgrade done!":["🎉 ¡Mejora gratis lista!","🎉 Upgrade grátis feito!","🎉 Amélioration offerte !","🎉 Ücretsiz yükseltme yapıldı!","🎉 Бесплатное улучшение!"],"🎉 Cash tripled!":["🎉 ¡Dinero triplicado!","🎉 Dinheiro triplicado!","🎉 Gains triplés !","🎉 Para 3'e katlandı!","🎉 Деньги утроены!"],"Server unreachable — racing offline":["Sin servidor: carrera sin conexión","Sem servidor: corrida offline","Serveur injoignable : hors ligne","Sunucu yok — çevrim dışı yarış","Сервер недоступен — офлайн"],"⏱ {n}s • Ready {r}/12":["⏱ {n}s • Listos {r}/12","⏱ {n}s • Prontos {r}/12","⏱ {n}s • Prêts {r}/12","⏱ {n} sn • Hazır {r}/12","⏱ {n} с • Готовы {r}/12"],"👀 Watching.. your turn is next":["👀 Mirando... eres el siguiente","👀 Assistindo... você é o próximo","👀 Spectateur… bientôt à vous","👀 İzliyorsun.. sıra sende","👀 Смотрите.. вы следующий"],"🏆 Mode: Championship (friends vs 6 pros)":["🏆 Modo: Campeonato (amigos vs 6 pros)","🏆 Modo: Campeonato (amigos vs 6 pros)","🏆 Mode : Championnat (amis contre 6 pros)","🏆 Mod: Şampiyona (arkadaşlar - 6 pro)","🏆 Режим: чемпионат (друзья против 6 профи)"],"🥊 Mode: 1 vs 1 duel":["🥊 Modo: duelo 1 vs 1","🥊 Modo: duelo 1 vs 1","🥊 Mode : duel 1 contre 1","🥊 Mod: 1'e 1 düello","🥊 Режим: дуэль 1 на 1"],"Finding players…":["Buscando jugadores…","Procurando jogadores…","Recherche de joueurs…","Oyuncu aranıyor…","Ищем игроков…"],"Paste":["Pegar","Colar","Coller","Yapıştır","Вставить"],"Online":["En línea","Online","En ligne","Çevrim içi","Онлайн"],"🚗 Change your car":["🚗 Cambiar de coche","🚗 Trocar de carro","🚗 Changer de voiture","🚗 Arabanı değiştir","🚗 Сменить машину"],"Your reward":["Tu premio","Sua recompensa","Votre gain","Ödülün","Ваша награда"],"Team pot {p} split between {n}":["Bote {p} repartido entre {n}","Prêmio {p} dividido entre {n}","Cagnotte {p} partagée entre {n}","Takım ödülü {p}, {n} kişiye bölündü","Призовой фонд {p} на {n}"],"Next duel":["Próximo duelo","Próximo duelo","Prochain duel","Sonraki düello","Следующая дуэль"],"Winner stays, loser watches":["El ganador sigue, el perdedor mira","Vencedor fica, perdedor assiste","Le gagnant reste, le perdant regarde","Kazanan kalır, kaybeden izler","Победитель остаётся"],"Your next invite bonus is doubled":["Tu próximo bono de invitación es doble","Seu próximo bônus de convite é em dobro","Prochain bonus d’invitation doublé","Sonraki davet ödülün iki kat","Следующий бонус за друга удвоен"],"Double your invite bonus":["Duplica el bono de invitación","Dobre o bônus de convite","Doublez le bonus d’invitation","Davet ödülünü ikiye katla","Удвоить бонус за друга"],"You were Drift King last week! +{m}":["¡Fuiste el Rey del Drift! +{m}","Você foi o Rei do Drift! +{m}","Roi du drift la semaine dernière ! +{m}","Geçen hafta Drift Kralı'ydın! +{m}","Вы были королём дрифта! +{m}"],"You passed {v}! Challenge them":["¡Superaste a {v}! Rétalo","Você passou {v}! Desafie","Vous avez dépassé {v} ! Défiez-le","{v} geçildi! Meydan oku","Вы обогнали {v}! Бросьте вызов"],"Challenge":["Retar","Desafiar","Défier","Meydan oku","Вызов"],"Invite friends to see them here":["Invita amigos para verlos aquí","Convide amigos para vê-los aqui","Invitez des amis pour les voir ici","Arkadaşlarını davet et, burada görünsünler","Пригласите друзей, чтобы видеть их здесь"],"Wins count weekly • the leader earns 1,000":["Victorias semanales • el líder gana 1.000","Vitórias semanais • o líder ganha 1.000","Victoires hebdo • le premier gagne 1 000","Haftalık galibiyet • lider 1.000 kazanır","Победы за неделю • лидер получает 1000"],"Invite friends and compete":["Invita amigos y compite","Convide amigos e dispute","Invitez et affrontez vos amis","Arkadaşlarını davet et ve yarış","Зовите друзей и соревнуйтесь"],"EVOLVE":["EVOLUCIONAR","EVOLUIR","ÉVOLUER","GELİŞTİR","ЭВОЛЮЦИЯ"],"Matte-black GT, gold accents, twin wing • 15% stronger nitro and blue drift flames.":["GT negro mate, detalles dorados, doble alerón • nitro 15% más fuerte y llamas azules.","GT preto fosco, detalhes dourados, asa dupla • nitro 15% mais forte e chamas azuis.","GT noir mat, touches or, double aileron • nitro +15 % et flammes bleues.","Mat siyah GT, altın detaylar, çift kanat • %15 güçlü nitro ve mavi alevler.","Матовый чёрный GT с золотом и двойным крылом • нитро +15% и синее пламя."],"Armored 6×6 bruiser with red underglow • heavy smash power and a full start shield.":["Bestia blindada 6×6 con neón rojo • golpes fuertes y escudo al empezar.","Brutamontes 6×6 blindado com neon vermelho • pancada forte e escudo inicial.","Colosse blindé 6×6 à néon rouge • gros impacts et bouclier au départ.","Kırmızı neonlu zırhlı 6×6 • güçlü çarpma ve başlangıç kalkanı.","Бронированный 6×6 с красным неоном • мощный таран и щит на старте."],"Royal gold finish, chrome rims and player crown • +50% cash and golden drift smoke.":["Oro real, llantas cromadas y corona • +50% dinero y humo dorado.","Ouro real, rodas cromadas e coroa • +50% dinheiro e fumaça dourada.","Or royal, jantes chromées et couronne • +50 % d’argent et fumée dorée.","Kraliyet altını, krom jant ve taç • +%50 para ve altın duman.","Королевское золото, хром и корона • +50% денег и золотой дым."],"RGB future body and wing doors • top speed and handling with 25% faster Shockwave.":["Carrocería RGB y puertas de ala • máxima velocidad y onda 25% más rápida.","Carroceria RGB e portas asa • velocidade máxima e onda 25% mais rápida.","Carrosserie RGB et portes papillon • vitesse max et onde 25 % plus rapide.","RGB gövde ve kanat kapılar • yüksek hız ve %25 daha hızlı şok dalgası.","RGB-кузов и двери-крылья • макс. скорость и волна на 25% быстрее."],"Remove automatic interstitial ads while keeping optional rewarded ads.":["Quita los anuncios automáticos; los de recompensa siguen siendo opcionales.","Remove anúncios automáticos; os premiados continuam opcionais.","Supprime les pubs automatiques ; les pubs à récompense restent au choix.","Otomatik reklamları kaldırır; ödüllü reklamlar isteğe bağlı kalır.","Убирает автоматическую рекламу; за награду — по желанию."]},"add":{"No":["Hayır","Нет"],"{v} invites you to play":["{v} seni oyuna davet ediyor","{v} зовёт вас играть"],"Join":["Katıl","Войти"],"✔ Invite sent":["✔ Davet gönderildi","✔ Приглашение отправлено"],"Your friend does not have the game open":["Arkadaşının oyunu açık değil","У друга не открыта игра"],"Play once with a friend using a code, tap ➕ next to his name, then invite him from here":["Arkadaşınla kodla bir kez oyna, adının yanındaki ➕ tuşuna bas, sonra buradan davet et","Сыграйте с другом по коду, нажмите ➕ у его имени и приглашайте отсюда"],"My friends":["Arkadaşlarım","Мои друзья"],"Invite":["Davet et","Пригласить"],"Remove":["Sil","Удалить"],"Add":["Ekle","Добавить"],"✔ Friend request sent":["✔ Arkadaşlık isteği gönderildi","✔ Запрос в друзья отправлен"],"{v} wants to be your friend":["{v} arkadaşın olmak istiyor","{v} хочет дружить"],"Accept":["Kabul et","Принять"],"Red":["Kırmızı","Красные"],"Green":["Yeşil","Зелёные"],"⚔️ Mode: teams":["⚔️ Mod: takımlar","⚔️ Режим: команды"],"🔥 Mode: everyone for themselves":["🔥 Mod: herkes tek","🔥 Режим: каждый за себя"],"My team: {t} (tap to switch)":["Takımım: {t} (değiştirmek için dokun)","Моя команда: {t} (нажмите для смены)"],"{t} team wins":["{t} takım kazandı","Победа команды: {t}"],"Tap to watch another player":["Başka oyuncuyu izlemek için dokun","Нажмите, чтобы смотреть другого игрока"],"Watching {n}":["İzlenen: {n}","Смотрим: {n}"],"Get {m} for each new friend who joins (up to {n} a day)":["Katılan her yeni arkadaş için {m} kazan (günde en fazla {n})","{m} за каждого нового друга (до {n} в день)"],"🎁 Your friend joined! +{m}":["🎁 Arkadaşın katıldı! +{m}","🎁 Друг присоединился! +{m}"],"Steer: ← → or A/D • Nitro: SPACE • Shockwave: SHIFT • Shield: E":["Yön: ← → veya A/D • Nitro: SPACE • Şok dalgası: SHIFT • Kalkan: E","Руль: ← → или A/D • Нитро: SPACE • Ударная волна: SHIFT • Щит: E"],"EDGE!":["KENAR!","КРАЙ!"],"Gym opens in {t}":["Salon {t} sonra açılır","Зал откроется через {t}"],"kg":["kg","кг"],"s (0-100)":["sn (0-100)","с (0-100)"],"km/h":["km/s","км/ч"],"HP":["BG","л.с."],"Knock out all {n} before time runs out!":["Süre bitmeden {n} rakibin hepsini at!","Выбейте всех ({n}), пока есть время!"],"Not this time. Try again!":["Bu sefer olmadı. Tekrar dene!","Не в этот раз. Ещё раз!"],"🏆 Challenge won! +{m}":["🏆 Meydan okuma kazanıldı! +{m}","🏆 Испытание пройдено! +{m}"],"vs {n}":["{n} rakibe karşı","против {n}"],"Knock out every rival in 3 minutes":["3 dakikada tüm rakipleri at","Выбейте всех соперников за 3 минуты"],"3 minute challenge • up to {m}":["3 dakikalık meydan okuma • {m} kadar","Испытание 3 минуты • до {m}"],"THE GYM":["SPOR SALONU","ТРЕНИРОВОЧНЫЙ ЗАЛ"],"🏆 FINAL DUEL!":["🏆 SON DÜELLO!","🏆 ФИНАЛЬНАЯ ДУЭЛЬ!"],"⚡ Final 5! Go all in":["⚡ Son 5! Her şeyi ver","⚡ Осталось 5! Всё в бой"],"🔥 Top 10! Prize {m}":["🔥 İlk 10! Ödül {m}","🔥 Топ-10! Приз {m}"],"FIRST CUP • your chance to win!":["İLK KUPA • kazanma şansın!","ПЕРВЫЙ КУБОК • ваш шанс!"],"PRO CUP • one try":["PRO KUPA • tek hak","ПРО-КУБОК • одна попытка"],"You beat the fire! +{m}":["Ateşi yendin! +{m}","Вы победили огонь! +{m}"],"📦 BOX RAIN! Grab & grow":["📦 KUTU YAĞMURU! Topla ve büyü","📦 ДОЖДЬ ИЗ КОРОБОК! Хватай и расти"],"💥 Smash them off!":["💥 Çarpıp dışarı at!","💥 Выталкивай их!"],"⏱ Survive for {m}":["⏱ Hayatta kal: {m}","⏱ Выживи ради {m}"],"FIRE START":["ATEŞLİ BAŞLANGIÇ","ОГНЕННЫЙ СТАРТ"],"Cars":["Arabalar","Машины"],"Tune & Mods":["Geliştirme","Тюнинг"],"Speed":["Hız","Скорость"],"Accel":["Hızlanma","Разгон"],"Grip":["Tutuş","Сцепление"],"Armor":["Zırh","Броня"],"Speed, Turbo & Power":["Hız, Turbo ve Güç","Скорость, турбо и мощность"],"Turbo Speed":["Turbo Hız","Турбоскорость"],"Launch Accel":["Kalkış Hızlanması","Стартовый разгон"],"Window Tint":["Cam Filmi","Тонировка"],"Paint & Finish":["Boya ve Kaplama","Покраска"],"Rear Spoiler":["Arka Spoiler","Спойлер"],"Front Bumper":["Ön Tampon","Передний бампер"],"Hood & Blower":["Kaput ve Kompresör","Капот и нагнетатель"],"Exhaust":["Egzoz","Выхлоп"],"Roof Kit":["Tavan Kiti","Крыша"],"Underglow Neon":["Alt Neon","Неоновая подсветка"],"Rims & Stance":["Jant ve Yükseklik","Диски и посадка"],"Drag car to rotate 360°":["Arabayı döndürmek için sürükle","Проведите, чтобы вращать машину"],"Type your name":["Adını yaz","Введите имя"],"Save":["Kaydet","Сохранить"],"✔ Name saved":["✔ Ad kaydedildi","✔ Имя сохранено"],"✔ Equipped {x}":["✔ Takıldı: {x}","✔ Установлено: {x}"],"Need {m}":["{m} gerekli","Нужно {m}"],"Need {m} to buy {c}":["{c} için {m} gerekli","Нужно {m}, чтобы купить {c}"],"✔ Bought {c}!":["✔ {c} satın alındı!","✔ Куплено: {c}!"],"Alive:":["Kalan:","В игре:"],"Old":["Eski","Старые"],"Classic":["Klasik","Классика"],"Modern & EV":["Modern ve Elektrikli","Современные и электро"],"Clear":["Şeffaf","Прозрачный"],"Black":["Siyah","Чёрный"],"White":["Beyaz","Белый"],"Pink":["Pembe","Розовый"],"Cyan":["Turkuaz","Голубой"],"Lime":["Açık Yeşil","Лайм"],"Violet":["Mor","Фиолетовый"],"Gold":["Altın","Золотой"],"Silver":["Gümüş","Серебряный"],"Chrome":["Krom","Хром"],"Gloss":["Parlak","Глянец"],"Matte":["Mat","Матовый"],"Pearl":["Sedef","Перламутр"],"Off":["Kapalı","Выкл"],"Stock":["Orijinal","Сток"],"Clean":["Sade","Без всего"],"Single":["Tekli","Одиночный"],"Dual":["Çiftli","Двойной"],"Wide":["Geniş","Широкий"],"Lip":["Lip","Лип"],"Splitter":["Splitter","Сплиттер"],"Bullbar":["Koruma Demiri","Кенгурятник"],"Canards":["Kanatçık","Канарды"],"Smoke 35%":["Füme %35","Дымка 35%"],"Dark 70%":["Koyu %70","Тёмный 70%"],"Limo 95%":["Limo %95","Лимо 95%"],"Blue Mirror":["Mavi Ayna","Синее зеркало"],"Gold Mirror":["Altın Ayna","Золотое зеркало"],"Gold Mesh":["Altın File","Золотая сетка"],"GT Wing":["GT Kanat","GT-крыло"],"Drag Wing":["Drag Kanadı","Драг-крыло"],"Twin Blade":["Çift Bıçak","Двойное лезвие"],"Twin Scoop":["Çift Hava Girişi","Двойной воздухозаборник"],"Carbon Vent":["Karbon Havalandırma","Карбоновые жабры"],"Blower V8":["Kompresör V8","Нагнетатель V8"],"Quad Ti":["Dörtlü Titanyum","4 трубы титан"],"Side Pipes":["Yan Egzoz","Боковые трубы"],"Cargo Box":["Yük Kutusu","Багажный бокс"],"LED Bar":["LED Bar","LED-балка"],"Roof Scoop":["Tavan Girişi","Воздухозаборник"],"Neon Ring":["Neon Halka","Неоновое кольцо"],"5-Spoke":["5 Kollu","5 спиц"],"6-Spoke":["6 Kollu","6 спиц"],"Turbo Disc":["Turbo Disk","Турбодиск"],"Track Low":["Pist Alçak","Трековая посадка"],"Invite a friend":["Arkadaş davet et","Пригласить друга"],"Weekly prize":["Haftalık ödül","Приз недели"],"Bronze league":["Bronz lig","Бронзовая лига"],"Silver league":["Gümüş lig","Серебряная лига"],"Gold league":["Altın lig","Золотая лига"],"Legend league":["Efsane lig","Лига легенд"],"Send to your friend on":["Arkadaşına gönder","Отправить другу в"],"Copy link":["Bağlantıyı kopyala","Копировать ссылку"],"Quick race":["Hızlı yarış","Быстрая гонка"],"▶ Start solo now":["▶ Tek başına başla","▶ Начать одному"],"🟢 online player · others are computer racers":["🟢 çevrim içi oyuncu · diğerleri bilgisayar","🟢 игрок онлайн · остальные — боты"],"🌍 Public • starting in {n}s":["🌍 Herkese açık • {n} sn sonra","🌍 Открытая • старт через {n} с"],"Friends ranking":["Arkadaş sıralaması","Рейтинг друзей"],"Most knockouts":["En çok nakavt","Больше всех выбиваний"],"Survived longest":["En uzun hayatta kalan","Дольше всех продержался"],"Bots fill up to {n}":["Botlar {n} kişiye tamamlar","Боты добавятся до {n}"],"🌍 Open to public players":["🌍 Herkese açık","🌍 Открыто для всех"],"🌍 Public match":["🌍 Genel maç","🌍 Открытый матч"],"Cup opens in {n}s":["Kupa {n} sn sonra açılır","Кубок откроется через {n} с"],"The cup is open! Join now":["Kupa açıldı! Hemen katıl","Кубок открыт! Участвуйте"],"👈👉 Tap ◀ ▶ or drag your finger to steer":["👈👉 Dönmek için ◀ ▶ dokun veya parmağını sürükle","👈👉 Жмите ◀ ▶ или ведите пальцем, чтобы рулить"],"🌀 Hold a turn to drift, let go for a boost":["🌀 Drift için dönüşü tut, hız için bırak","🌀 Держите поворот для дрифта, отпустите для ускорения"],"🔥 Big button: Nitro • ⚡ Yellow: Shockwave • 🛡 Blue: Shield":["🔥 Büyük tuş: Nitro • ⚡ Sarı: Şok dalgası • 🛡 Mavi: Kalkan","🔥 Большая кнопка: нитро • ⚡ Жёлтая: волна • 🛡 Синяя: щит"],"📷 The camera button at the top changes the view":["📷 Üstteki kamera tuşu görüşü değiştirir","📷 Кнопка камеры сверху меняет вид"],"🔺 Red arrow: a rival is coming from the side or behind":["🔺 Kırmızı ok: rakip yandan veya arkadan geliyor","🔺 Красная стрелка: соперник сбоку или сзади"],"📦 Grab the gold box to grow":["📦 Büyümek için altın kutuyu al","📦 Берите золотой ящик, чтобы вырасти"],"World {n}":["Dünya {n}","Мир {n}"],"Turn with ◀ ▶":["◀ ▶ ile dön","Поворачивайте ◀ ▶"],"Hold a turn to drift, then let go":["Drift için dönüşü tut, sonra bırak","Держите поворот для дрифта и отпустите"],"Now press the Nitro button 🔥":["Şimdi Nitro tuşuna bas 🔥","Теперь жмите нитро 🔥"],"Skip":["Atla","Пропустить"],"Knock out the beast to pass the city!":["Şehri geçmek için canavarı at!","Выбейте зверя, чтобы пройти город!"],"The beast is still standing!":["Canavar hâlâ ayakta!","Зверь всё ещё на арене!"],"🏆 New car unlocked! Check the garage":["🏆 Yeni araba açıldı! Garaja bak","🏆 Открыта новая машина! Загляните в гараж"],"Beast prizes":["Canavar ödülleri","Призы за зверей"],"City {n}":["Şehir {n}","Город {n}"],"{v} is after you!":["{v} peşinde!","{v} охотится за вами!"],"KO {v}!":["{v} nakavt!","{v} выбит!"],"BIGGER! 💪":["DAHA BÜYÜK! 💪","БОЛЬШЕ! 💪"],"Rotate Your Phone!":["Telefonu çevir!","Поверните телефон!"],"This game plays in landscape mode only for the best 3D camera & controls.":["Bu oyun en iyi kamera ve kontrol için yalnızca yatay oynanır.","Игра работает только в горизонтальном режиме."],"Pause":["Duraklat","Пауза"],"Left":["Sol","Влево"],"Right":["Sağ","Вправо"],"Shield":["Kalkan","Щит"],"Shockwave":["Şok dalgası","Волна"],"Nitro":["Nitro","Нитро"],"JOIN THE CUP • one try":["KUPAYA KATIL • tek hak","В КУБОК • одна попытка"],"Next cup in {t}":["Sonraki kupa {t} sonra","Следующий кубок через {t}"],"Last try: #{p} • ":["Son deneme: #{p} • ","Прошлая попытка: #{p} • "],"{n} pros • only 1st wins {m} (game money)":["{n} profesyonel • yalnız 1. {m} kazanır (oyun parası)","{n} профи • только 1-е место берёт {m} (игровые деньги)"],"Play with friends":["Arkadaşlarla oyna","Играть с друзьями"],"🎉 QUALIFIED! #{p}":["🎉 TUR ATLADIN! #{p}","🎉 ПРОШЛИ! #{p}"],"TOP 3 QUALIFIED":["İLK 3 TUR ATLADI","ТОП-3 ПРОШЛИ"],"🏆 CUP WINNER! +{m}":["🏆 KUPA ŞAMPİYONU! +{m}","🏆 ПОБЕДИТЕЛЬ КУБКА! +{m}"],"#{p} of {n} • no prize":["{n} kişide #{p} • ödül yok","#{p} из {n} • без приза"],"🔓 Next City {i}/100: {c}":["🔓 Sonraki şehir {i}/100: {c}","🔓 Следующий город {i}/100: {c}"],"Retry":["Tekrar dene","Повторить"],"Leave room":["Odadan çık","Выйти из комнаты"],"🔒 Finish Top 3 to unlock!":["🔒 Açmak için ilk 3'e gir!","🔒 Займите топ-3, чтобы открыть!"],"Enter the 6-letter code":["6 haneli kodu gir","Введите код из 6 символов"],"No connection":["Bağlantı yok","Нет соединения"],"Connection failed. Check the code and retry":["Bağlanılamadı. Kodu kontrol edip tekrar dene","Не удалось подключиться. Проверьте код"],"The host left":["Oda sahibi ayrıldı","Хост вышел"],"Lost connection to the host":["Oda sahibiyle bağlantı koptu","Потеряна связь с хостом"],"Room is full":["Oda dolu","Комната заполнена"],"⏳ Connecting… up to 20 seconds":["⏳ Bağlanıyor… en fazla 20 sn","⏳ Подключение… до 20 секунд"],"Your name":["Adın","Ваше имя"],"➕ Create room":["➕ Oda kur","➕ Создать комнату"],"Friend code":["Arkadaş kodu","Код друга"],"🔑 Join":["🔑 Katıl","🔑 Войти"],"Waiting for a friend…":["Arkadaş bekleniyor…","Ждём друга…"],"▶ Start round":["▶ Turu başlat","▶ Начать раунд"],"Round in progress, you join the next one":["Tur sürüyor, sonrakine katılacaksın","Идёт раунд, вы войдёте в следующий"],"Waiting for the host to start…":["Oda sahibinin başlatması bekleniyor…","Ждём, когда хост начнёт…"],"Results":["Sonuçlar","Результаты"],"Room":["Oda","Комната"],"keep the game open during rounds":["tur boyunca oyunu açık tut","не закрывайте игру во время раундов"],"📤 Send code to friends":["📤 Kodu arkadaşlarına gönder","📤 Отправить код друзьям"],"Play Turbo Drift Clash with me! Room code: {c}":["Benimle Turbo Drift Clash oyna! Oda kodu: {c}","Сыграй со мной в Turbo Drift Clash! Код комнаты: {c}"],"✔ Copied":["✔ Kopyalandı","✔ Скопировано"],"🎉 YOU WIN!":["🎉 KAZANDIN!","🎉 ПОБЕДА!"],"😢 YOU LOST":["😢 KAYBETTİN","😢 ПОРАЖЕНИЕ"],"YOU":["SEN","ВЫ"],"Player":["Oyuncu","Игрок"],"Street Racer":["Sokak Yarışçısı","Уличный гонщик"],"Armored Interceptor":["Zırhlı Avcı","Бронеперехватчик"],"Cyber Juggernaut":["Siber Dev","Кибергромила"],"Plasma Hovercraft":["Plazma Hoverkraft","Плазменный ховеркрафт"],"WebGL is not available on this device":["Bu cihazda WebGL yok","WebGL недоступен на этом устройстве"],"Modern":["Modern","Современные"],"Download index.html":["index.html indir","Скачать index.html"],"✔ index.html downloaded":["✔ index.html indirildi","✔ index.html скачан"],"Return to room":["Odaya dön","Вернуться в комнату"],"Returning to room in {n}s":["{n} sn sonra odaya dönülüyor","Возврат в комнату через {n} с"],"GO!":["BAŞLA!","СТАРТ!"],"⏳ Connecting… {n}s":["⏳ Bağlanıyor… {n} sn","⏳ Подключение… {n} с"],"✔ Invite link copied":["✔ Davet bağlantısı kopyalandı","✔ Ссылка скопирована"],"📤 Send invite link":["📤 Davet bağlantısı gönder","📤 Отправить приглашение"],"Classic Smoke":["Klasik Duman","Классический дым"],"Neon Cyan Flame":["Neon Turkuaz Alev","Неоновое голубое пламя"],"Electric Purple Trail":["Elektrik Mor İz","Фиолетовый электрослед"],"Rainbow Drift Smoke":["Gökkuşağı Drift Dumanı","Радужный дрифт-дым"],"Toxic Green Plasma":["Zehirli Yeşil Plazma","Токсичная зелёная плазма"],"Crimson Red Nitro":["Kızıl Nitro","Багровое нитро"],"Starlight Sparkles":["Yıldız Parıltıları","Звёздные искры"],"Golden Dragon Fire":["Altın Ejderha Ateşi","Огонь золотого дракона"],"Free":["Ücretsiz","Бесплатно"],"Legendary":["Efsanevi","Легендарный"],"Epic":["Destansı","Эпический"],"Rare":["Nadir","Редкий"],"Equipped":["Takılı","Установлено"],"Equip":["Tak","Установить"],"Ad":["Reklam","Реклама"],"Not enough money":["Yetersiz para","Не хватает денег"],"🎉 Effect unlocked and equipped!":["🎉 Efekt açıldı ve takıldı!","🎉 Эффект открыт и установлен!"]},"name":{"Rosso Fulmine":["Kızıl Şimşek","Красная молния"],"Silver Arrow":["Gümüş Ok","Серебряная стрела"],"Tokyo Ronin":["Tokyo Ronini","Токийский ронин"],"Nile Cruiser":["Nil Gezgini","Нильский крейсер"],"City Runner":["Şehir Koşucusu","Городской бегун"],"Rusty Bucket":["Paslı Teneke","Ржавое корыто"],"Old Clunker":["Eski Külüstür","Старая развалюха"],"Scrap Hauler":["Hurda Kamyoneti","Мусоровоз"],"Azure Drifter":["Mavi Drifter","Лазурный дрифтер"],"Violet Viper":["Mor Engerek","Фиолетовая гадюка"],"Grand Coupe":["Büyük Kupe","Гранд-купе"],"Royal Limousine":["Kraliyet Limuzini","Королевский лимузин"],"Golden Supercar":["Altın Süper Araba","Золотой суперкар"],"Formula":["Formula","Формула"],"1920s Classic":["1920'ler Klasiği","Классика 1920-х"],"Camper Van":["Karavan","Кемпер"],"Police":["Polis","Полиция"],"Hypercar":["Hiper Araba","Гиперкар"],"Luxury SUV":["Lüks SUV","Люкс-внедорожник"],"Classic Muscle":["Klasik Kas Arabası","Маслкар"],"Vintage Pickup":["Klasik Pikap","Винтажный пикап"],"Old Beetle":["Eski Kaplumbağa","Старый «Жук»"],"Retro Coupe":["Retro Kupe","Ретро-купе"],"1900s Motorcar":["1900'ler Otomobili","Авто 1900-х"],"1930s Roadster":["1930'lar Roadster","Родстер 1930-х"],"70s Wagon":["70'ler Station","Универсал 70-х"],"80s Hatchback":["80'ler Hatchback","Хэтчбек 80-х"],"80s Sports":["80'ler Spor","Спорткар 80-х"],"Electric":["Elektrikli","Электро"],"Future Concept":["Gelecek Konsepti","Концепт будущего"],"Volt S":["Volt S","Volt S"],"Steel Wedge":["Çelik Kama","Стальной клин"],"Luxury 4x4":["Lüks 4x4","Люкс 4x4"],"V12 Exotic":["V12 Egzotik","V12 Экзотик"],"Hyper GT":["Hiper GT","Гипер GT"],"EASY START":["KOLAY BAŞLANGIÇ","ЛЁГКИЙ СТАРТ"],"Icons":["Simgeler","Иконы"],"Grand":["Büyük","Великие"],"Skyline":["Ufuk","Горизонт"],"Crown":["Taç","Корона"],"Oasis":["Vaha","Оазис"],"Wonders":["Harikalar","Чудеса"],"Nordic":["Kuzey","Север"],"Summit":["Zirve","Вершина"],"Coast":["Sahil","Побережье"],"Future":["Gelecek","Будущее"]},"tx":{"help":["Nasıl oynanır","Как играть"],"daily":["Günlük hediye","Подарок дня"],"back":["Geri","Назад"],"home":["Ana sayfa","Главная"],"resume":["Devam et","Продолжить"],"restart":["Baştan başla","Заново"],"pause":["Duraklatıldı","Пауза"],"m0":["Klasik","Классика"],"m1":["Zamana karşı","На время"],"m2":["Zor ×2","Сложно ×2"],"auto":["Dönen arena","Сменная арена"],"q0":["Arabaları at","Выбейте машины"],"q1":["Kutu topla","Соберите бонусы"],"q2":["Hayatta kal (sn)","Продержитесь (с)"],"sound":["Ses","Звук"],"vib":["Titreşim","Вибрация"],"ctrl":["Yön tuşları","Кнопки руля"],"cam":["Kamera","Камера"],"cam0":["Alçak görüş","Низкий вид"],"cam3":["Tam arkadan","Прямо сзади"],"cam1":["Araç içi","Из салона"],"cam2":["Yüksek görüş","Вид сверху"],"speedo":["Hız göstergesi","Спидометр"],"rot":["↻ Yatay mod","↻ Горизонтально"],"lv":["Seviye","Уровень"],"langTitle":["Dil seç","Выберите язык"],"langSub":["Desteklenen diller","Доступные языки"],"cityWord":["ŞEHİR","ГОРОД"],"locked":["Kilitli","Закрыто"],"unlocked":["Açık","Открыто"],"citiesHint":["Sonraki şehri açmak için ilk 3'e gir!","Займите топ-3, чтобы открыть следующий город!"],"h":["⌨ ← → veya A / D: dön ve drift (bırak = hız) · P: duraklat · M: sessiz<br>🛡 E / S / ↓ Kalkan · ⚡ SHIFT / Q Şok dalgası · 🔥 SPACE / W / ↑ Nitro<br>📷 Kamera tuşu (veya V / C): yüksek · alçak · tam arkadan · araç içi<br>📦 Büyümek için altın kutuyu al · Mavi alanlar = hız · Pembe halkalar = tehlikeli tamponlar!","⌨ ← → или A / D: руль и дрифт (отпустить = рывок) · P: пауза · M: звук<br>🛡 E / S / ↓ Щит · ⚡ SHIFT / Q Ударная волна · 🔥 SPACE / W / ↑ Нитро<br>📷 Кнопка камеры (или V / C): сверху · низко · сзади · из салона<br>📦 Берите золотой ящик, чтобы расти · Синие зоны = ускорение · Розовые кольца = отбойники!"]}};
+    Object.assign(XT, I18N.ui);
+    for (const [en, v] of Object.entries(I18N.add)) if (XT[en]) XT[en] = XT[en].slice(0, 3).concat(v);
+    for (const [en, v] of Object.entries(I18N.name)) XT[en] = XT[en] || [en, en, en].concat(v);
+    for (const o of [...Object.values(STYLE_META), ...WORLDS]) {
+        const x = XT[o.en] || [];
+        ['es', 'pt', 'fr', 'tr', 'ru'].forEach((l, i) => o[l] = o[l] || x[i] || o.en);
+    }
     function P2(ar, en, v) { const k = LN.indexOf(lang); let s = k === 1 ? ar : k > 1 && XT[en] ? XT[en][k - 2] : en; if (v)
         for (const n in v)
             s = s.split('{' + n + '}').join(v[n]); return s; }
@@ -1191,7 +1207,7 @@ window.tdBoot.then(() => {
     catch (e) { } }
     const CARS = [['Street Racer', '#29e7ff'], ['Armored Interceptor', '#9dff5c'], ['Cyber Juggernaut', '#c48bff'], ['Plasma Hovercraft', '#ffffff']];
     const NEED = 20;
-    const EV = { en: 'EVOLVE', ar: 'طوّر العربية', es: 'EVOLUCIONAR', pt: 'EVOLUIR', fr: 'ÉVOLUER' };
+    const EV = { en: 'EVOLVE', ar: 'طوّر العربية', es: 'EVOLUCIONAR', pt: 'EVOLUIR', fr: 'ÉVOLUER', tr: 'GELİŞTİR', ru: 'ЭВОЛЮЦИЯ' };
     const total = () => gym ? 180 : cup ? 150 : mode === 1 ? 60 : 90;
     // Clean Settings state: camMode (0=behind 3D, 1=cockpit, 2=overhead), showSpeedo (1/0)
     let tier = 0, state = 'menu', mode = 0, arena = -1, timeLeft = 90, cd = [0, 0, 0], picks = [], pickT = 4, xp = 0, paint = 0, owned = [1, 0, 0, 0, 0, 0];
@@ -1200,6 +1216,62 @@ window.tdBoot.then(() => {
     const RUSH = 15, maxPicks = () => !party && !gym && run.time < RUSH ? 7 : 2;
     let rushDone = false;
     let camMode = 2, showSpeedo = 1, carStyle = 'azure', ownedCars = ['sedan'], garageTab = 'cars';
+    // ===== Exhaust & Drift Trails =====
+    const TRAILS = [
+        { ar: 'دخان كلاسيك', en: 'Classic Smoke', p: 0, ads: 0, c: ['#f4f7fb', '#cfd8e6'], k: 'smoke' },
+        { ar: 'لهب نيون سماوي', en: 'Neon Cyan Flame', p: 15000, ads: 2, c: ['#29e7ff', '#d9fbff', '#0a84ff'], k: 'flame' },
+        { ar: 'أثر كهربائي بنفسجي', en: 'Electric Purple Trail', p: 25000, ads: 2, c: ['#b14bff', '#f0d9ff', '#6a1bff'], k: 'electric' },
+        { ar: 'دخان دريفت قوس قزح', en: 'Rainbow Drift Smoke', p: 40000, ads: 3, c: ['#ff3b5c', '#ff9f1c', '#ffe81a', '#2ee66b', '#1ec8ff', '#8b5cf6'], k: 'rainbow' },
+        { ar: 'بلازما خضرا سامة', en: 'Toxic Green Plasma', p: 50000, ads: 3, c: ['#39ff14', '#d7ff8a', '#00b86b'], k: 'plasma' },
+        { ar: 'نيترو أحمر ناري', en: 'Crimson Red Nitro', p: 65000, ads: 3, c: ['#ff1f2d', '#ff7a18', '#a3001b'], k: 'flame' },
+        { ar: 'لمعان النجوم', en: 'Starlight Sparkles', p: 80000, ads: 4, c: ['#ffffff', '#ffe98a', '#9fd8ff'], k: 'stars' },
+        { ar: 'نار التنين الذهبي', en: 'Golden Dragon Fire', p: 100000, ads: 4, c: ['#ffc21a', '#fff3b0', '#ff8a00'], k: 'dragon' }
+    ];
+    let trailSave = { own: [0], sel: 0, ads: {} };
+    try { const d = JSON.parse(tdStore.getItem('tdc_trails')); if (d && Array.isArray(d.own)) trailSave = { own: d.own, sel: TRAILS[d.sel] ? d.sel : 0, ads: d.ads || {} }; } catch (e) { }
+    const trailOf = c => TRAILS[c === me ? trailSave.sel : c.tr | 0] ? (c === me ? trailSave.sel : c.tr | 0) : 0;
+    const trailCol = (t, i) => t.c[((i % t.c.length) + t.c.length) % t.c.length];
+    const trailBoost = c => c.dash > 0 || c.smash > 0 || c.bump > 0;
+    // one puff / flame / star of an effect. m = matrix, a = age (0 new .. 1 old)
+    function trailBit(t, m, size, a, i, boost) {
+        const k = t.k, col = k === 'rainbow' ? trailCol(t, i + Math.floor(clock * 8)) : trailCol(t, i), al = Math.min(1, (boost ? 1 : .8) * (1.1 - a));
+        const at = (sx, sy, sz) => mm(m, TS(0, 0, 0, sx, sy, sz));
+        if (k === 'smoke' || k === 'rainbow') {
+            const g = size * (.65 + a * 1.1);
+            put(M.ball, at(g, g, g), col, al * (k === 'smoke' ? .5 : .75), k === 'smoke' ? (boost ? .6 : .25) : 1);
+        }
+        else if (k === 'stars') {
+            const g = size * (1.5 - a * .7) * (.65 + .35 * Math.abs(Math.sin(clock * 11 + i * 2.1)));
+            put(M.box, at(g * 2, g * .24, g * .24), col, al, 1);
+            put(M.box, at(g * .24, g * 2, g * .24), col, al, 1);
+            put(M.box, at(g * .24, g * .24, g * 2), col, al, 1);
+        }
+        else {
+            const g = size * (1.15 - a * .75) * (.85 + .25 * Math.sin(clock * 30 + i * 1.7));
+            put(M.ball, at(g, g * (k === 'plasma' ? 1 : .8), g), col, al * .85, 1);
+            if (i % 2 === 0) put(M.ball, at(g * .48, g * .48, g * .48), k === 'dragon' ? '#fffbe0' : t.c[1], al, 1);
+            if (k === 'electric') put(M.box, mm(m, mm(RY(clock * 17 + i * 2.3), TS(0, 0, 0, g * 2.7, g * .13, g * .13))), '#f0d9ff', al, 1);
+        }
+        if (k === 'dragon' || (boost && k !== 'smoke' && k !== 'stars')) { // bright sparks
+            const q = clock * 13 + i * 2.7;
+            put(M.box, mm(m, TS(Math.sin(q) * size * 1.5, Math.abs(Math.cos(q * 1.3)) * size * 1.8, Math.cos(q) * size * 1.5, size * .22, size * .22, size * .22)), '#fff6c2', al, 1);
+        }
+    }
+    // exhaust + rear wheels trail for any car in the arena
+    function drawTrail(c, ti) {
+        const t = TRAILS[ti], n = c.trail.length, boost = trailBoost(c), drift = Math.abs(c.steer) > .45, moving = Math.hypot(c.vx, c.vy) > 40;
+        if (c.dead || n < 3 || !(moving || boost)) return;
+        const r = rad(c), span = Math.min(n - 1, lowQ ? (boost ? 8 : 5) : boost ? 16 : drift ? 12 : 7), step = lowQ ? 3 : boost ? 1 : 2;
+        const nx = -Math.sin(c.a), ny = Math.cos(c.a);
+        for (let j = 0; j < span; j += step) {
+            const i = n - 1 - j, p = c.trail[i], a = j / span, id = c.trail.length - j;
+            const rise = t.k === 'smoke' || t.k === 'rainbow' ? a * 24 : t.k === 'stars' ? 6 + Math.sin(clock * 6 + j) * 9 : a * 8;
+            trailBit(t, TS(p.x - Math.cos(c.a) * r * .22, 11 + rise, p.y - Math.sin(c.a) * r * .22, 1, 1, 1), r * (boost ? .46 : drift ? .34 : .22), a, id, boost);
+            if (drift || boost)
+                for (const side of [-1, 1])
+                    trailBit(t, TS(p.x + nx * r * .66 * side, 5 + rise * .5, p.y + ny * r * .66 * side, 1, 1, 1), r * (boost ? .32 : .26), a, id + side + 1, boost);
+        }
+    }
     const PAINT = ['#29e7ff', '#ff2e88', '#7cff6b', '#ff8a3d', '#ffd23f', '#e8ecff', '#111827', '#e11d48', '#7c3aed'], PCOST = [0, 100, 150, 200, 300, 500, 350, 450, 600];
     const DEFAULT_MOD = { tint: 0, spoil: 0, bumper: 0, hood: 0, exhaust: 0, roof: 0, neon: 0, rim: 0, rimCol: 0, stance: 0, finish: 0, spd: 0, acc: 0 };
     let carMod = Object.assign({}, DEFAULT_MOD);
@@ -1513,7 +1585,7 @@ window.tdBoot.then(() => {
             y = Math.sin(a) * r;
             n++;
         } while (n < 30 && cars.some(o => o !== c && !o.dead && Math.hypot(o.x - x, o.y - y) < 110));
-        Object.assign(c, { x, y, vx: 0, vy: 0, a: Math.atan2(-y, -x), grow: 0, kills: 0, score: 0, charge: 0, drift: 0, dash: 0, shield: 2, dead: 0, fall: 0, hitBy: null, hitT: 0, steer: 0, trail: [], think: 0, padCd: 0, mineCd: 0 });
+        Object.assign(c, { x, y, vx: 0, vy: 0, a: Math.atan2(-y, -x), grow: 0, kills: 0, score: 0, charge: 0, drift: 0, dash: 0, shield: 2, dead: 0, fall: 0, hitBy: null, hitT: 0, smash: 0, steer: 0, trail: [], think: 0, padCd: 0, mineCd: 0 });
     }
     function syncKoBanner() {
         const el = document.getElementById('ko-banner');
@@ -1532,7 +1604,27 @@ window.tdBoot.then(() => {
         koAlert = { killer: killerName, victim: victimName, col: killerCol || '#ff2e88', t: 3.4 };
         syncKoBanner();
     }
-    let lastRivals = new Set();
+    // rival names by language; the last 3 races are remembered so every race brings new faces
+    const BOT_POOL = {
+        ar: 'أحمد,محمد,محمود,مصطفى,كريم,يوسف,عمر,علي,حسن,حسين,خالد,طارق,زياد,مروان,سيف,آدم,ياسين,حمزة,إسلام,هشام,وليد,سامح,رامي,فارس,بلال,مازن,عبدالله,عبدالرحمن,إبراهيم,أيمن,أشرف,شريف,تامر,وائل,هاني,عمرو,أنس,معاذ,يحيى,مالك,سليم,نادر,ماجد,حازم,أكرم,باسم,شادي,فادي,رضا,صلاح,سيد,جمال,منة,نور,سلمى,ملك,حبيبة,شهد,ندى,مريم',
+        en: 'Jack,Oliver,Harry,Noah,Liam,James,Ethan,Mason,Logan,Ryan,Tyler,Jake,Emma,Olivia,Ava,Mia,Lucas,Henry,Owen,Dylan,Luke,Chloe,Max,Sam,William,Benjamin,Daniel,Matthew,Joseph,David,Carter,Wyatt,Caleb,Nathan,Isaac,Connor,Aaron,Adam,Charlie,George,Oscar,Leo,Archie,Freddie,Sophia,Amelia,Isla,Grace,Lily,Ella,Zoe,Hannah,Ruby,Evie,Cole,Blake,Hunter,Chase,Jordan,Alex',
+        es: 'Mateo,Santiago,Diego,Lucas,Hugo,Pablo,Javier,Carlos,Andrés,Miguel,Sergio,Álvaro,Lucía,Sofía,Martina,Valeria,Leo,Bruno,Iván,Marcos,Adrián,Rubén,Elena,Nico,Daniel,Alejandro,David,Mario,Manuel,Jorge,Raúl,Víctor,Óscar,Fernando,Emilio,Tomás,Gonzalo,Rodrigo,Samuel,Gabriel,Julia,Paula,Carla,Sara,Alba,Noa,Emma,Claudia,Irene,Lola,Rafa,Pedro,Luis,Juan,Ángel,Héctor,Ismael,Aitor,Joel,Izan',
+        pt: 'Miguel,Arthur,Gabriel,Lucas,Pedro,Matheus,Rafael,Gustavo,Felipe,João,Enzo,Davi,Bruno,Thiago,Ana,Júlia,Beatriz,Larissa,Caio,Vitor,Leandro,Diego,Camila,Igor,Heitor,Bernardo,Theo,Lorenzo,Samuel,Nicolas,Henrique,Murilo,Eduardo,Daniel,Vinícius,André,Rodrigo,Marcos,Luiz,Carlos,Sofia,Alice,Laura,Manuela,Isabela,Helena,Valentina,Mariana,Letícia,Amanda,Renan,Danilo,Otávio,Breno,Raul,Tiago,Diogo,Duarte,Afonso,Tomás',
+        fr: 'Lucas,Hugo,Louis,Gabriel,Jules,Arthur,Nathan,Théo,Enzo,Léo,Raphaël,Paul,Emma,Chloé,Manon,Léa,Camille,Antoine,Maxime,Julien,Nicolas,Sarah,Mathis,Tom,Adam,Noah,Ethan,Timéo,Sacha,Mathéo,Clément,Baptiste,Alexandre,Victor,Quentin,Romain,Valentin,Axel,Yanis,Noé,Jade,Louise,Alice,Inès,Lina,Zoé,Juliette,Clara,Lucie,Anaïs,Thomas,Pierre,Kylian,Evan,Gaspard,Augustin,Marius,Simon,Robin,Liam',
+        ru: 'Александр,Дмитрий,Максим,Иван,Артём,Никита,Михаил,Даниил,Егор,Андрей,Кирилл,Илья,Алексей,Роман,Сергей,Владимир,Тимофей,Матвей,Павел,Арсений,Денис,Антон,Глеб,Марк,Лев,Фёдор,Игорь,Олег,Юрий,Степан,Анна,Мария,София,Алиса,Виктория,Полина,Дарья,Ева,Ксения,Вера,Николай,Константин,Григорий,Борис,Виктор,Руслан,Тимур,Вадим,Станислав,Ярослав',
+        tr: 'Yusuf,Eymen,Ömer,Mustafa,Ahmet,Mehmet,Ali,Emir,Kerem,Mert,Burak,Emre,Can,Arda,Berk,Kaan,Efe,Deniz,Onur,Serkan,Hakan,Murat,Oğuz,Barış,Tolga,Umut,Furkan,Enes,Batuhan,Yiğit,Zeynep,Elif,Defne,Ecrin,Azra,Eylül,Ela,Nehir,Asya,Ceren,Hasan,Hüseyin,İbrahim,İsmail,Osman,Selim,Tuna,Çınar,Doruk,Alp'
+    };
+    const botNames = () => (BOT_POOL[lang] || BOT_POOL.en).split(',');
+    let recentRivals = [];
+    try { recentRivals = JSON.parse(tdStore.getItem('tdc_rivals')) || []; } catch (e) { }
+    const mixNames = list => { const r = list.slice(); for (let k = r.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [r[k], r[j]] = [r[j], r[k]]; } return r; };
+    function rivalNames(n) { // n different names, unused ones first
+        const all = botNames(), used = new Set(recentRivals.flat());
+        const pick = mixNames(all.filter(x => !used.has(x))).concat(mixNames(all.filter(x => used.has(x)))).slice(0, n);
+        recentRivals = recentRivals.concat([pick]).slice(-3);
+        try { tdStore.setItem('tdc_rivals', JSON.stringify(recentRivals)); } catch (e) { }
+        return pick;
+    }
     function pickGridSlots(n) { const slots = Array.from({ length: n }, (_, k) => k); for (let k = n - 1; k > 1; k--) {
         const j = 1 + Math.floor(Math.random() * k);
         [slots[k], slots[j]] = [slots[j], slots[k]];
@@ -1607,29 +1699,15 @@ window.tdBoot.then(() => {
         } return r; };
         const RIM_COLS = ['#dfe6f2', '#ffd23f', '#38bdf8', '#f43f5e', '#34d399', '#c084fc', '#f59e0b', '#1e293b'];
         // rival names follow the game language
-        const BOT_NAMES = {
-            ar: 'أحمد,محمود,مصطفى,كريم,يوسف,عمر,علي,حسن,خالد,طارق,زياد,مروان,سيف,آدم,ياسين,حمزة,إسلام,هشام,وليد,سامح,رامي,فارس,بلال,مازن',
-            es: 'Mateo,Santiago,Diego,Lucas,Hugo,Pablo,Javier,Carlos,Andrés,Miguel,Sergio,Álvaro,Lucía,Sofía,Martina,Valeria,Leo,Bruno,Iván,Marcos,Adrián,Rubén,Elena,Nico',
-            pt: 'Miguel,Arthur,Gabriel,Lucas,Pedro,Matheus,Rafael,Gustavo,Felipe,João,Enzo,Davi,Bruno,Thiago,Ana,Júlia,Beatriz,Larissa,Caio,Vitor,Leandro,Diego,Camila,Igor',
-            fr: 'Lucas,Hugo,Louis,Gabriel,Jules,Arthur,Nathan,Théo,Enzo,Léo,Raphaël,Paul,Emma,Chloé,Manon,Léa,Camille,Antoine,Maxime,Julien,Nicolas,Sarah,Mathis,Tom',
-            en: 'Jack,Oliver,Harry,Noah,Liam,James,Ethan,Mason,Logan,Ryan,Tyler,Jake,Emma,Olivia,Ava,Mia,Lucas,Henry,Owen,Dylan,Luke,Chloe,Max,Sam'
-        };
-        const allNames = (BOT_NAMES[lang] || BOT_NAMES.en).split(',');
-        // Prioritize rivals NOT seen in the previous match so every retry feels brand new!
-        const freshNames = shuf(allNames.filter(n => !lastRivals.has(n)));
-        const oldNames = shuf(allNames.filter(n => lastRivals.has(n)));
-        const nameDeck = freshNames.concat(oldNames);
+        const nameDeck = rivalNames(BOTS);
         const styleDeck = shuf(STYLES.concat(STYLES)).slice(0, BOTS + 2);
         const colDeck = shuf(COL.concat(COL)).slice(0, BOTS + 2);
         const rimDeck = shuf([0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4]);
         const rimColDeck = shuf(RIM_COLS.concat(RIM_COLS, RIM_COLS));
-        lastRivals = new Set();
         for (let i = 0; i <= BOTS; i++) {
             const st = i === 0 ? carStyle : styleDeck[i - 1];
             const col = i === 0 ? myCol() : colDeck[i - 1];
             const rName = i ? nameDeck[(i - 1) % nameDeck.length] : (pName.trim() ? clean(pName) : NAMES[0]);
-            if (i)
-                lastRivals.add(rName);
             const c = {
                 id: i, name: rName, bot: i > 0, col, style: st,
                 rimStyle: i === 0 ? (carMod.rim | 0) : rimDeck[i - 1],
@@ -1692,7 +1770,19 @@ window.tdBoot.then(() => {
         picks = [{ x: -Math.min(edge * .3, 195), y: 0, k: 0 }, { x: Math.min(edge * .3, 195), y: 0, k: 0 }];
         barrels.push({ x: 240, y: -150 }, { x: -260, y: 160 });
         rushDone = false;
-        try { rookieOn = !tdStore.getItem('tdc_played') && !xp; } catch (e) { rookieOn = false; }
+        try {
+            const n = tdStore.getItem('tdc_rounds');
+            roundsPlayed = n !== null ? +n || 0 : (tdStore.getItem('tdc_played') || xp ? 3 : 0);
+        } catch (e) { roundsPlayed = 2; }
+        rookieOn = roundsPlayed < 3;
+        newbie = !party && !cup && !gym && mode !== 2 && roundsPlayed < 3;
+        // gradual difficulty: rounds 1-3 at 70%, then 80%, 90%, full; cities 1-5 climb from 92% to 100%
+        botEase = 1;
+        if (!party && !cup && !gym && mode !== 2) {
+            botEase = roundsPlayed < 3 ? .7 : Math.min(1, .8 + (roundsPlayed - 3) * .1);
+            if (theme < EASY_CITIES) botEase *= .92 + theme * .02;
+        }
+        for (const c of cars) if (c.bot) c.aggr *= botEase;
         if (mode === 2) {
             for (const c of cars)
                 if (c.bot) {
@@ -1701,7 +1791,7 @@ window.tdBoot.then(() => {
                 }
         }
     }
-    let rookieOn = false;
+    let rookieOn = false, roundsPlayed = 0, newbie = false, botEase = 1;
     const rookie = () => rookieOn && !cup && !daily8 && !gym && !party && mode !== 2;
     const rad = c => c.boss ? 54 : 18 + Math.min(c.grow, 10) * 2.1;
     // Two golden grow boxes kept far apart in the arena at all times
@@ -1978,7 +2068,7 @@ window.tdBoot.then(() => {
     function impact(x, y, p, col, mine) {
         if (p > .75)
             boom(x, y, col, .45, false);
-        for (let i = 0, n = (6 + p * (lowQ ? 34 : 70)) | 0; i < n; i++) {
+        for (let i = 0, n = (mine ? 14 : 6) + (p * (lowQ ? 40 : mine ? 110 : 70)) | 0; i < n; i++) {
             const a = Math.random() * 6.2832, v = 180 + Math.random() * (260 + p * 420);
             parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: .18 + Math.random() * .28, col: i % 3 ? '#ffd23f' : '#ffffff', spark: 1 });
         }
@@ -1990,7 +2080,7 @@ window.tdBoot.then(() => {
         if (!mine)
             return;
         if (p > .15)
-            shake = Math.max(shake, 11 + p * 28);
+            shake = Math.max(shake, 14 + p * 34);
         if (p > .45) {
             tone(70, 28, .38, 'sine', .14 + p * .12);
             flashV = Math.max(flashV, p * .5);
@@ -2338,7 +2428,7 @@ window.tdBoot.then(() => {
             const accK = c === me && !party ? (3 + (carMod.acc | 0) * .65) : 3;
             // gym chaser never gets left behind: he speeds up when you pull away
             const chase = c.hunter && c.prey ? (Math.hypot(c.prey.x - c.x, c.prey.y - c.y) > 160 ? 1.3 : 1.08) : 1;
-            f += (top * chase - f) * Math.min(1, dt * (f > top * chase ? 2.2 : accK));
+            f += (top * chase * (c.bot ? botEase : 1) - f) * Math.min(1, dt * (f > top * chase ? 2.2 : accK));
             const gBonus = c === me && !party ? ((carMod.stance | 0) * .35 + (carMod.spoil >= 2 ? .25 : 0)) : 0;
             l *= Math.exp(-dt * ((Math.abs(c.steer) > .45 ? TH[theme].dg : TH[theme].grip) + gBonus));
             if (Math.abs(l) > 55) {
@@ -2374,6 +2464,7 @@ window.tdBoot.then(() => {
             c.dash -= dt;
             c.shield -= dt;
             c.hitT -= dt;
+            c.smash = Math.max(0, (c.smash || 0) - dt);
             c.trail.push({ x: c.x - cs * rad(c), y: c.y - sn * rad(c) });
             if (c.trail.length > 18)
                 c.trail.shift();
@@ -2422,7 +2513,7 @@ window.tdBoot.then(() => {
                     impact(a.x + dx * rad(a), a.y + dy * rad(a), p, (a === me ? b : a).col, mine);
                 }
             }
-        if (rookie() && run.time < 45 && !me.dead) { // first 45 seconds: a soft rail keeps a new player in
+        if (run.time < (rookie() ? 75 : !party && !cup && !gym && mode !== 2 && roundsPlayed < 6 ? 35 : 3) && !me.dead) { // first 45 seconds: a soft rail keeps a new player in
             const d = Math.hypot(me.x, me.y);
             if (d > edge * .9) {
                 const nx = me.x / d, ny = me.y / d, out = Math.max(0, me.vx * nx + me.vy * ny);
@@ -2445,13 +2536,15 @@ window.tdBoot.then(() => {
                 continue;
             c.dead = 2.5;
             c.fall = 0;
-            if (c === me && cup && !daily8 && !revived && !party && !over && mode !== 1 && cgAds()) {
+            if (c === me && !daily8 && !gym && !revived && !party && !over && mode !== 1 && cgAds()) {
                 revived = true;
                 c.dead = 9;
                 held.l = held.r = 0;
                 touch = null;
                 state = 'pause';
                 go('revive');
+                const race = run, giveUp = () => { if (page !== 'revive' || race !== run) return; if (cgAdBusy) return setTimeout(giveUp, 1000); cgNoRevive(); };
+                setTimeout(giveUp, 5000);
                 continue;
             }
             if ((mode !== 1 || (party && party.duel)) && !c.boss) {
@@ -2462,10 +2555,11 @@ window.tdBoot.then(() => {
             burst(c.x, c.y, c.col, 30);
             waves.push({ x: c.x, y: c.y, t: 0, p: 1, col: c.col });
             boom(c.x, c.y, c.col, 1, c === me || (c.hitBy === me && c.hitT > 0));
+            if (c.hitBy && c.hitT > 0) c.hitBy.smash = 2.5;
             if (c !== me && c.hitBy === me && c.hitT > 0) { // your knockout: spark shower + heavy slam
                 for (let i = 0, n = lowQ ? 30 : 70; i < n; i++) {
                     const a = Math.random() * 6.2832, v = 220 + Math.random() * 520;
-                    parts.push({ x: c.x, y: c.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: .3 + Math.random() * .45, col: i % 3 ? '#ffd23f' : '#ffffff', spark: 1 });
+                    parts.push({ x: c.x, y: c.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: .3 + Math.random() * .45, col: trailSave.sel ? trailCol(TRAILS[trailSave.sel], i) : i % 3 ? '#ffd23f' : '#ffffff', spark: 1 });
                 }
                 crashAt = 0;
                 crashSfx(1);
@@ -2499,7 +2593,8 @@ window.tdBoot.then(() => {
                     texts.push({ x: c.x * .85, y: c.y * .85, s: `+${pts}  +${money(got)}`, t: 1.2 });
                     msg = (wasKing ? '👑 ' + L[lang].jack : P2('ضربة حلوة!', 'NICE HIT!')) + ' +' + money(got);
                     msgT = 1.3;
-                    shake = 26;
+                    shake = 32;
+                    impact(me.x, me.y, .7, me.col, true);
                     const f = 392 * Math.pow(1.06, Math.min(k.kills, 8));
                     sfxChime([f, f * 1.25, f * 1.5], 40, .22, .085);
                 }
@@ -2588,6 +2683,7 @@ window.tdBoot.then(() => {
             return;
         over = true;
         overT = 0;
+        if (!party && !cup && !gym) { try { tdStore.setItem('tdc_rounds', roundsPlayed + 1); } catch (e) { } }
         touch = null;
         held.l = held.r = 0;
         if (party) {
@@ -2600,6 +2696,16 @@ window.tdBoot.then(() => {
         qualified = !cup && !gym && mode !== 1 && myPlace <= 3 && !(beastCity() && !bossBeaten);
         const gymWin = !!gym && !me.out && cars.every(c => c === me || c.out);
         if (gymWin) { gymUntil = Date.now() + 3e5; try { tdStore.setItem('tdc_gym_until', gymUntil); } catch (e) { } }
+        lostStreak = 0;
+        if (!cup && !gym && mode !== 1) {
+            if (qualified) {
+                streak++;
+                const b = Math.min(streak, 10) * 25;
+                coins += b; run.coins += b;
+            }
+            else { lostStreak = streak >= 2 ? streak : 0; streak = 0; }
+            tdStore.setItem('tdc_streak', streak);
+        }
         endRound(gym ? gymWin : cup ? myPlace === 1 : (!me.out && myPlace <= 3 && !(beastCity() && !bossBeaten)), rk.slice(0, 3).map(c => c.name));
         if (gym) {
             const prize = gymWin ? GYM[gym][0] : 0;
@@ -2662,7 +2768,7 @@ window.tdBoot.then(() => {
             me.vx += Math.cos(me.a) * p;
             me.vy += Math.sin(me.a) * p;
             me.dash = .6;
-            cd[0] = Math.max(2, 5 - up[3] * .15) * (boosted ? .6 : 1);
+            cd[0] = boosted ? .5 : Math.max(2, 5 - up[3] * .15);
             sfxWhoosh(480, 1900, .34, .13);
             tone(190, 520, .26, 'triangle', .08, 1);
             burst(me.x, me.y, '#ff2e88', 22);
@@ -2832,13 +2938,14 @@ window.tdBoot.then(() => {
                 sfxChime([659.25, 880, 1318.5], 42, .24, .095);
                 buzz(40);
                 mission(1, 1);
+                impact(me.x, me.y, .9, '#ffd23f', true);
                 msg = P2('كبرت! 💪', 'BIGGER! 💪');
                 msgT = 1;
             }
             else
                 tone(520, 380, .1, 'sine', .035);
             if (taker === me || maxPicks() === 2)
-                texts.push({ x: p.x, y: p.y, s: taker === me ? '💪 +1' : nm(taker.name) + ' 💪', t: 1.1 });
+                if (taker === me) texts.push({ x: p.x, y: p.y, s: '💪 +1', t: 1.1 });
             burst(p.x, p.y, '#ffd23f', 30);
             const others = picks.filter((_, j) => j !== i);
             picks[i] = spawnBoxAway(others, p.x, p.y);
@@ -2954,8 +3061,25 @@ window.tdBoot.then(() => {
     addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat) specNext(); });
     // side list of friends with an eye button (only while watching)
     let specKey = '';
+    function specStep(d) { const a = specList(); if (specCar() && a.length) specPid = a[(a.findIndex(c => c.pid === specPid) + d + a.length) % a.length].pid; }
+    function specBar(v) {
+        let bar = document.getElementById('spec-bar');
+        if (!v || page !== 'hud') { if (bar) bar.remove(); return; }
+        const key = lang + camMode;
+        if (bar && bar.dataset.k === key) return;
+        if (!bar) { bar = document.createElement('div'); bar.id = 'spec-bar'; bar.style.cssText = 'position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:41;display:flex;gap:8px;direction:ltr'; document.body.appendChild(bar); }
+        bar.dataset.k = key;
+        bar.textContent = '';
+        const add = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.style.cssText = 'pointer-events:auto;cursor:pointer;touch-action:manipulation;min-width:52px;height:52px;padding:0 12px;border-radius:14px;border:2px solid #39ff88;background:rgba(7,12,26,.85);color:#fff;font:800 13px system-ui,sans-serif;white-space:nowrap'; b.onclick = fn; bar.appendChild(b); };
+        add('◀', () => specStep(-1));
+        add(camMode === 1 ? '🎥 ' + P2('بره', 'Outside') : '🚘 ' + P2('من جوه', 'Inside'), () => { camMode = camMode === 1 ? 2 : 1; saveX(); });
+        add('▶', () => specStep(1));
+        add('🚪 ' + P2('اللوبي', 'Lobby'), () => act('pt_leave'));
+        add('🔁 ' + P2('جولة جديدة', 'New race'), () => { leaveRoom(); play(); });
+    }
     function specPanel(v) {
         let box_ = document.getElementById('spec-panel');
+        specBar(v);
         if (!v || page !== 'hud') { if (box_) box_.remove(); specKey = ''; return; }
         const list = cars.filter(c => c !== me && !c.isBot);
         const key = v.pid + '|' + list.map(c => c.pid + (c.out || c.dead ? 0 : 1)).join();
@@ -3016,12 +3140,13 @@ window.tdBoot.then(() => {
         const jx = Math.sin(tm * 47) * sk * .6 + Math.sin(tm * 29) * sk * .3, jy = Math.sin(tm * 61) * sk * .45;
         const show = state === 'menu';
         let eye, at, fov;
-        if (!show && camMode === 1 && !me.dead && !me.out) {
+        if (!show && camMode === 1 && (specCar() || (!me.dead && !me.out))) {
+            const v = specCar() || me;
             // True driver eye-level calibrated to frame rival cars full-size right across the windshield glass!
-            const r = rad(me), ec = c, es = s, side = -r * .16;
+            const r = rad(v), ec = c, es = s, side = -r * .16;
             const eyeY = Math.max(34, r * 1.9);
-            eye = [me.x - ec * r * .55 - es * side + jx, eyeY + jy, me.y - es * r * .55 + ec * side];
-            at = [me.x + ec * 230 - es * side * .25 + jx, -r * .35 + jy, me.y + es * 230 + ec * side * .25];
+            eye = [v.x - ec * r * .55 - es * side + jx, eyeY + jy, v.y - es * r * .55 + ec * side];
+            at = [v.x + ec * 230 - es * side * .25 + jx, -r * .35 + jy, v.y + es * 230 + ec * side * .25];
             fov = FOV_IN + kickV * .05;
         }
         else {
@@ -3056,8 +3181,8 @@ window.tdBoot.then(() => {
             return null;
         return [(m[0] * x + m[4] * h + m[8] * y + m[12]) / w * W / 2 + W / 2, H / 2 - (m[1] * x + m[5] * h + m[9] * y + m[13]) / w * H / 2];
     }
-    function label(s, x, h, y, size, col) { const p = project(x, h, y); if (p)
-        text(s, p[0], p[1], size, col); }
+    function label(s, x, h, y, size, col) { const p = project(x, h, y); if (!p) return;
+        g.save(); g.globalAlpha *= .6; text(s, p[0], p[1], Math.round(size * .7), col); g.restore(); }
     const solids = {};
     function solid(key, pts, w0, w1) {
         if (solids[key])
@@ -3152,7 +3277,7 @@ window.tdBoot.then(() => {
         const tintO = TINT_OPTS[md.tint | 0] || TINT_OPTS[0];
         const stO = STANCE_OPTS[md.stance | 0] || STANCE_OPTS[0];
         const neonC = vk ? vipColor(vk) : (NEON_OPTS[md.neon | 0] || NEON_OPTS[0]).c;
-        if (c === me && camMode === 1 && state === 'play' && !over && !c.dead)
+        if (c === (specCar() || me) && camMode === 1 && state === 'play' && !over && !c.dead)
             return;
         const isGar = state === 'menu' && page === 'garage' && c === me;
         let h = c === me && tier === 3 ? r * .35 + Math.sin(clock * 6) * 3 : 0, roll = 0, al = 1;
@@ -3696,9 +3821,14 @@ window.tdBoot.then(() => {
         if (c === me && tier > 0)
             part(-.1, 1.5, 0, .5, .05, .12, '#ffd23f', 1);
         if (c.dash > 0 && !c.dead) {
-            part(B - .3 - Math.random() * .2, .45, 0, .6, .2, .4, '#ffd23f', 1);
-            part(B - .55 - Math.random() * .25, .45, 0, .4, .12, .22, '#29e7ff', 1);
+            part(B - .3 - Math.random() * .2, .45, 0, .6, .2, .4, (trailOf(c) ? trailCol(TRAILS[trailOf(c)], Math.floor(clock * 12)) : '#ffd23f'), 1);
+            part(B - .55 - Math.random() * .25, .45, 0, .4, .12, .22, (trailOf(c) ? trailCol(TRAILS[trailOf(c)], Math.floor(clock * 12) + 1) : '#29e7ff'), 1);
         }
+        if (isGar) // live preview of the equipped effect behind the showroom car
+            for (let j = 0; j < 9; j++) {
+                const a = (j / 9 + clock * .7) % 1;
+                trailBit(TRAILS[trailSave.sel], mm(bMat, TS(B - .1 - a * 1.1, .3 + a * .35, (j % 3 - 1) * .34, 1, 1, 1)), .2, a, j, false);
+            }
     }
     // ---------- real 3D cockpit (drawn in camera space) ----------
     const FOV_IN = .98, DROP = .19;
@@ -3737,7 +3867,7 @@ window.tdBoot.then(() => {
     for (const k in BASE) CAB[k] = CAB[BASE[k]];
     const cab = () => CAB[me.style] || CAB.sedan;
     function cockpit3D() {
-        const D = 100, hh = D * Math.tan(FOV_IN / 2), hw = hh * W / H, n = 1, f = 600, k = 1 / Math.tan(FOV_IN / 2), col = me.col || '#29e7ff';
+        const D = 100, hh = D * Math.tan(FOV_IN / 2), hw = hh * W / H, n = 1, f = 600, k = 1 / Math.tan(FOV_IN / 2), col = (specCar() || me).col || '#29e7ff';
         const [dash, panel, ac1, ac2, trim, wt, gt, ct, charm, shape] = cab();
         const proj = [k * H / W, 0, 0, 0, 0, k, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0];
         gl.viewport(0, 0, gv.width, gv.height);
@@ -5208,10 +5338,11 @@ function arenaWorld(A){
             put(M.disk, TS(c.x, 1.3, c.y, rad(c) * 1.18, 1, rad(c) * 1.18), '#000000', .38, 1);
             for (let i = lowQ ? c.trail.length : 1; i < c.trail.length; i++) {
                 const p = c.trail[i - 1], q = c.trail[i], k = i / c.trail.length, len = Math.hypot(q.x - p.x, q.y - p.y);
-                box((p.x + q.x) / 2, 4, (p.y + q.y) / 2, len + 1, 1, rad(c) * .6 * k, vipKind(c) ? vipColor(vipKind(c)) : c.col, k * (c.dash > 0 ? .85 : Math.abs(c.steer) > .45 ? .55 : .16), 1, -Math.atan2(q.y - p.y, q.x - p.x));
+                box((p.x + q.x) / 2, 4, (p.y + q.y) / 2, len + 1, 1, rad(c) * .6 * k, trailOf(c) ? trailCol(TRAILS[trailOf(c)], i) : vipKind(c) ? vipColor(vipKind(c)) : c.col, k * (trailBoost(c) ? .9 : Math.abs(c.steer) > .45 ? .55 : .16), 1, -Math.atan2(q.y - p.y, q.x - p.x));
             }
-            const vs = vipKind(c);
-            if (!lowQ && state !== 'menu' && Math.abs(c.steer) > .45 && camMode !== 1) { // tyre smoke / VIP flame
+            const vs = vipKind(c), ti = trailOf(c);
+            if (state !== 'menu' && !(camMode === 1 && c === me) && (ti || !vs)) drawTrail(c, ti);
+            if (!ti && vs && !lowQ && state !== 'menu' && Math.abs(c.steer) > .45 && camMode !== 1) { // tyre smoke / VIP flame
                 const n = c.trail.length;
                 for (let i = Math.max(0, n - 9); i < n - 1; i += 2) {
                     const p = c.trail[i], age = (n - i) / 9, side = i % 4 < 2 ? 1 : -1;
@@ -5222,8 +5353,6 @@ function arenaWorld(A){
             }
             if (c === me && camMode !== 1 && camMode !== 3)
                 put(M.ring, TS(c.x, 2.2, c.y, rad(c) * 2.25, 1, rad(c) * 2.25), '#ffffff', .92, 1);
-            if (c === king)
-                put(M.ring, TS(c.x, 2.2, c.y, rad(c) * 1.8, 1, rad(c) * 1.8), '#ffd23f', .85, 1);
         }
         if (!me.dead && camMode !== 1 && camMode !== 3) {
             const r = rad(me) + 24, n = Math.round(me.charge * 30);
@@ -5326,7 +5455,7 @@ function arenaWorld(A){
             }
         }
         for (const c of cars)
-            if (state !== 'menu' && !c.dead && c.shield > 0 && !(c === me && (camMode === 1 || camMode === 3)))
+            if (c === me && state !== 'menu' && !c.dead && c.shield > 0 && !(c === me && (camMode === 1 || camMode === 3)))
                 put(M.ring, TS(c.x, 2.4, c.y, rad(c) * 1.55, 1, rad(c) * 1.55), '#29e7ff', .75, 1); // ground ring, no glass bubble
         gl.depthMask(true);
     }
@@ -5515,10 +5644,10 @@ function arenaWorld(A){
             driftT = 0;
         }
         if (driftT > .8)
-            text('DRIFT x' + Math.min(5, 1 + Math.floor(driftT)), W * .3, H * .3, Math.max(13, H * .045), '#ffd23f');
+            text('DRIFT x' + Math.min(5, 1 + Math.floor(driftT)), W * .3, Math.max(40, H * .09), Math.max(12, H * .038), '#ffd23f');
         if (driftPop > 0) {
             driftPop -= dt;
-            text('+' + money(driftWon), W * .3, H * .37, Math.max(13, H * .042), '#34d399');
+            text('+' + money(driftWon), W * .3, Math.max(58, H * .14), Math.max(12, H * .035), '#34d399');
         }
     }
     function draw() {
@@ -5541,7 +5670,7 @@ function arenaWorld(A){
         camera(dt);
         scene();
         balloons();
-        const inCockpit = camMode === 1 && state === 'play' && !over && !me.dead && !(party && me.out);
+        const inCockpit = camMode === 1 && state === 'play' && !over && (!!specCar() || (!me.dead && !(party && me.out)));
         document.body.classList.toggle('in-cockpit', inCockpit);
         document.body.classList.toggle('cockpit-clean', inCockpit && !!mir.clean);
         if (inCockpit) {
@@ -5550,7 +5679,7 @@ function arenaWorld(A){
                 drawRealisticCockpit();
         }
         const mirBottom = mirror(inCockpit);
-        msgTop = mirBottom ? mirBottom + 14 : Math.max(62, H * .16);
+        msgTop = mirBottom ? mirBottom + 14 : Math.max(58, H * .12);
         fireShown = page === 'hud' && fireT > 0 && fireT < 15 && !gym;
         extraFx(dt);
         koPopup();
@@ -5666,6 +5795,7 @@ function arenaWorld(A){
             '⌨ ← → ou A / D: virar e derrapar (solte = impulso) · P: pausa · M: mudo<br>🛡 E / S / ↓ Escudo · ⚡ SHIFT / Q Onda de choque · 🔥 SPACE / W / ↑ Nitro<br>📷 Botão da câmera (ou V / C): alta · baixa · logo atrás · interior<br>📦 Pegue a caixa dourada para crescer · Círculos azuis = velocidade · Círculos rosas = obstáculos',
             '⌨ ← → ou A / D : tourner et déraper (relâchez = boost) · P : pause · M : muet<br>🛡 E / S / ↓ Bouclier · ⚡ SHIFT / Q Onde de choc · 🔥 SPACE / W / ↑ Nitro<br>📷 Bouton caméra (ou V / C) : haute · basse · juste derrière · intérieur<br>📦 Prenez la boîte dorée pour grandir · Cercles bleus = vitesse · Cercles roses = obstacles']
     };
+    for (const k in TX) TX[k] = TX[k].slice(0, 5).concat(I18N.tx[k] || [TX[k][0], TX[k][0]]);
     const t = k => TX[k][Math.max(0, LN.indexOf(lang))];
     const ui = document.getElementById('ui');
     let page = 'menu', hudTick = 0;
@@ -6023,17 +6153,17 @@ function arenaWorld(A){
         }
         const back = btn('menu', t('back'));
         let h = '', cls = 'screen';
-        const wallet = `<div class="card" style="text-align:center">💵 ${money(coins)} &nbsp; 🏆 ${best} &nbsp; ⭐ ${t('lv')} ${level()}</div>`;
+        const wallet = `<div class="card" style="text-align:center">${money(coins)} &nbsp; 🏆 ${best} &nbsp; ⭐ ${t('lv')} ${level()}</div>`;
         const curLangMeta = LANG_META.find(l => l.code === lang) || LANG_META[0];
         if (page === 'menu') {
             cls += ' clear home';
             const lg = league(), weekBtn = weekClaimed() ? '' : btn('week_reward', lg[1] + ' ' + P2('جايزة الأسبوع', 'Weekly prize') + ' +' + money(lg[4]));
             const item = (a, k) => btn(a, ICON[a] + '<span>' + t(k) + '</span>');
             h = `<div class="col"><h1 dir="ltr">TURBO DRIFT<br>CLASH 3D</h1><small style="text-align:center">${lg[1]} ${P2(lg[2], lg[3])}${lg[5] ? ' • ' + lg[5] : ''}</small>${wallet}
-    ${doubleBtn()}${cgAds() && !party ? `<div class="row">${btn('ad_shield', shieldNext ? '🛡️ ✔' : '🎬 ' + P2('درع للجولة الجاية', 'Shield next race'), '', shieldNext)}${btn('ad_turbo', turboNext ? '🔥 ✔' : '🎬 ' + P2('انطلاقة تيربو', 'Turbo start'), '', turboNext)}</div>` : ''}
+    ${cgAds() && !party ? `<div class="row">${btn('ad_power', powerNext ? '⚡ ✔ ' + (powerNext === 'big' ? P2('عربية أكبر', 'Bigger car') : P2('نيترو بلا حدود', 'Endless nitro')) : '🎬 ' + P2('صندوق القوة', 'Mystery power-up'), '', !!powerNext)}${daily === today() ? '' : btn('ad_daily', '🎬 ' + P2('اجمع +{m}', 'Get +{m}', { m: money(300) }))}</div>` : ''}
     
-    <div class="events">${champCard()}${cupButton()}<button data-a="gym">🏋️ ${P2('الجيم', 'THE GYM')}<small>${P2('تحدي ٣ دقايق • لحد {m}', '3 minute challenge • up to {m}', { m: money(7000) })}</small></button></div>
-    <div class="row">${btn('langsMenu', '🌐 ' + curLangMeta.name)}${btn('daily', '🎁 ' + t('daily') + ' +' + money(100), '', daily === today())}${weekBtn}${btn('invite_side', '📨 +' + money(INVITE))}</div>${cgAds() ? `<div class="row">${btn('ad_box', '🎬 ' + P2('صندوق فلوس', 'Cash box') + ' +' + money(500))}${btn('ad_gift', '🎬 🎁 ' + P2('صندوق هدايا', 'Gift box') + ' 200-1,500')}${btn('ad_daily', '🎬 ' + P2('الهدية ×3', 'Gift ×3'), '', daily === today())}</div>` : ''}</div>
+    <div class="row">${btn('events', '🏆 ' + P2('البطولات والتحديات', 'Events'), champOpen() || cupState().open ? 'big' : '')}${btn('frank', '🤝 ' + P2('ترتيب الأصحاب', 'Friends Rank'))}</div>
+    <div class="row">${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound'))}${btn('langsMenu', '🌐 ' + curLangMeta.name)}${btn('daily', '🎁 ' + t('daily') + ' +' + money(100), '', daily === today())}${weekBtn}${btn('invite_side', '📨 +' + money(INVITE))}</div></div>
     <div class="col">${btn('mode' + (mode + 1) % 3, '🎮 ' + t('m' + mode) + ' ▾')}
     ${btn('cities', `${WORLDS[Math.floor((arena < 0 ? city : arena) / 10)].i} ${t('cityWord')} ${(arena < 0 ? city : arena) + 1}/100 • ${cityName(arena < 0 ? city : arena)}<small>${worldLabel(Math.floor((arena < 0 ? city : arena) / 10))} • ${t('unlocked')} ${maxCity + 1}/100</small>`)}
     <button data-a="play" class="big" style="font-size:min(30px,calc(13 * var(--vh,1vh)))!important;padding:min(20px,calc(5.5 * var(--vh,1vh))) 8px!important">${L[lang].play}</button>
@@ -6041,6 +6171,10 @@ function arenaWorld(A){
     <div class="menu-grid">${item('garage', 'garage')}${item('missions', 'missions')}${item('settings', 'settings')}${item('help', 'help')}</div>
 </div>`;
         }
+        if (page === 'events')
+            h = `<h2>🏆 ${P2('البطولات والتحديات', 'Events')}</h2>${wallet}<div class="events" style="display:flex;flex-direction:column;gap:8px">${champCard()}${cupButton()}${cgAds() && !cupState().open ? btn('ad_cup', '🎬 ' + P2('ادخل البطولة دلوقتي ببلاش', 'Enter the cup now, free')) : ''}<button data-a="gym">🏋️ ${P2('الجيم', 'THE GYM')}<small>${P2('تحدي ٣ دقايق • لحد {m}', '3 minute challenge • up to {m}', { m: money(7000) })}</small></button></div>${back}`;
+        if (page === 'frank')
+            h = `<h2>🤝 ${P2('ترتيب الأصحاب', 'Friends Rank')}</h2>${rankHtml()}${back}`;
         if (page === 'gym') {
             const res = gymResult ? `<div class="card" style="text-align:center;font-size:18px;color:${gymResult.win ? '#34d399' : '#ff6b81'}">${gymResult.win ? P2('🏆 كسبت التحدي! +{m}', '🏆 Challenge won! +{m}', { m: money(GYM[gymResult.n][0]) }) : P2('خسرت المرة دي، جرّب تاني!', 'Not this time. Try again!')}</div>` : '';
             h = `<div class="sp"></div><div style="align-self:center;text-align:center;padding:10px 38px;border-radius:18px;border:5px solid #ffd23f;background:linear-gradient(#2a0b3f,#12051f);box-shadow:0 0 30px #ff2e88,inset 0 0 22px #29e7ff88"><div style="font:900 34px system-ui,sans-serif;color:#ffd23f;text-shadow:0 0 14px #ff7a00">🏋️ ${P2('الجيم', 'THE GYM')} 🏋️</div><div style="font:800 13px system-ui,sans-serif;color:#9ff3ff">${P2('وقّع كل خصومك في ٣ دقايق', 'Knock out every rival in 3 minutes')}</div></div>${res}
@@ -6060,7 +6194,8 @@ function arenaWorld(A){
             const mName = o => P2(o.ar, o.en);
             const modChip = (cat, o, i, sw) => {
                 const ow = isModOwned(cat, i), on = (carMod[cat] | 0) === i, can = !ow && coins >= o.p;
-                return `<button data-a="mod_${cat}_${i}" class="gchip ${on ? 'sel' : ''}" style="opacity:${ow ? 1 : can ? .96 : .62};border-color:${on ? '#29e7ff' : can ? '#ffd23f' : 'rgba(148,163,184,.25)'}">${sw || ''}<span>${mName(o)}</span><small style="color:${ow ? (on ? '#34d399' : '#94a3b8') : can ? '#ffd23f' : '#94a3b8'}">${ow ? (on ? '★ ✔' : '✔') : money(o.p)}</small></button>`;
+                const byAd = !ow && adMod(cat, i);
+                return `<button data-a="mod_${cat}_${i}" class="gchip ${on ? 'sel' : ''}" style="opacity:${ow ? 1 : can ? .96 : .62};border-color:${on ? '#29e7ff' : can ? '#ffd23f' : 'rgba(148,163,184,.25)'}">${sw || ''}<span>${mName(o)}</span><small style="color:${ow ? (on ? '#34d399' : '#94a3b8') : can ? '#ffd23f' : '#94a3b8'}">${ow ? (on ? '★ ✔' : '✔') : byAd ? '🎬' : money(o.p)}</small></button>`;
             };
             const tabs = `<div class="gtabs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button data-a="gtab_cars" class="${garageTab === 'cars' ? 'sel' : ''}">🚗 ${P2('العربيات', 'Cars')}</button><button data-a="gtab_tune" class="${garageTab === 'tune' ? 'sel' : ''}">🔧 ${P2('التطوير', 'Tune')}</button><button data-a="gtab_vip" class="${garageTab === 'vip' ? 'sel' : ''}">👑 VIP</button></div>`;
             const SPEC = { italia: [650, 1400], silver: [520, 1450], ronin: [440, 1500], nile: [130, 1250], runner: [100, 950], rusty: [55, 1100], clunker: [40, 800], scrap: [70, 1600], azure: [420, 1400], viper: [480, 1450], grand: [635, 2150], royal: [600, 2700], gold: [1100, 1500], sedan: [90, 1050], beetle: [60, 840], hatch: [105, 920], wagon: [120, 1350], pickup: [140, 1600], van: [95, 1500], vintage: [45, 900], brass: [24, 750], roadster: [85, 1000], muscle: [425, 1700], wedge: [320, 1250], suv: [380, 2300], police: [370, 1950], ev: [350, 1850], tesla: [670, 2160], gclass: [585, 2500], cyber: [845, 3100], concept: [900, 1600], formula: [1000, 800], lambo: [770, 1575], bugatti: [1500, 1995], hyper: [1600, 1400] };
@@ -6072,12 +6207,20 @@ function arenaWorld(A){
             const carsHtml = `${pickHtml}${testHtml}${[['pro', 'رياضية احترافية 🔥', 'Pro sports 🔥'], ['turbo', 'عربيات الغلاف 🏁', 'Cover cars 🏁'], ['world', 'عربيات عالمية 🌍', 'World stars 🌍'], ['old', 'قديمة', 'Old'], ['mid', 'متوسطة', 'Classic'], ['new', 'حديثة وكهرباء', 'Modern & EV'], ['lux', 'فخمة للأغنيا 👑', 'Luxury VIP 👑'], ['junk', 'خربانة خالص 🛠️', 'Total junk 🛠️']].map(([e, ar, en]) => `<small style="text-align:center;color:#ffd23f">${P2(ar, en)}</small><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px">${ERAS[e].map(s => { const ow = isCarOwned(s), pr = CAR_PRICE[s] || 0, can = !ow && coins >= pr; return `<button data-a="style_${s}" class="${carStyle === s ? 'sel' : ''}" style="padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:${ow ? 1 : can ? .95 : .62};border-color:${carStyle === s ? '#38bdf8' : can ? '#ffd23f' : ow ? 'rgba(56,189,248,.35)' : 'rgba(148,163,184,.28)'}"><span style="font-size:17px">${STYLE_META[s].icon}</span><small style="font-size:9.5px;line-height:1.25">${STYLE_META[s][lang] || STYLE_META[s].en}</small><small style="font-size:9px;font-weight:900;color:${ow ? '#34d399' : can ? '#ffd23f' : '#94a3b8'}">${ow ? (carStyle === s ? '★ ✔' : '✔') : '🔒 ' + money(pr)}</small></button>`; }).join('')}</div>`).join('')}
     <small style="text-align:center;color:#ffd23f">👹 ${P2('جوايز الوحش', 'Beast prizes')} ${Math.min(10, beasts.length)}/10</small>
     <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px">${TROPHY.map((q, i) => `<button data-a="trophy${i}" class="${trophy === i ? 'sel' : ''}" ${i < beasts.length ? '' : 'disabled'} style="padding:6px 2px"><span style="font-size:17px">${i < beasts.length ? STYLE_META[q[0]].icon : '🔒'}</span><small style="color:${q[2]};font-size:9px">${P2('مدينة {n}', 'City {n}', { n: i * 10 + 10 })}</small></button>`).join('')}</div>`;
-            const vipHtml = `<div class="card" style="text-align:center;border:1px solid #f6c45388;background:radial-gradient(ellipse at 50% 0%,#554018 0%,#282044 42%,#10172c 100%);padding:10px"><div style="font-size:24px;letter-spacing:2px">👑 💎 VIP MOTOR CLUB</div><b style="color:#ffe08a;font-size:14px">${P2('مش مجرد عربية… دي هيبتك في الحلبة!', 'More than a car… own the arena!')}</b><div style="font-size:10px;color:#d8d5e4;margin-top:4px">${P2('أربع إصدارات حصرية بتصميم ومزايا مختلفة. استعراضها متاح الآن، والشراء يظل اختياريًا.', 'Four exclusive editions with distinct looks and perks. Preview them now; purchases remain optional.')}</div></div>
-            ${CG_VIP_OFFERS.map(o => { const configured = !!CG_IAP_ITEMS[o.id]; const ready = !!(configured && cgStoreReady()); const isCar = !!o.style; return `<div class="card" style="display:grid;grid-template-columns:${isCar ? 'minmax(110px,34%) 1fr' : '42px 1fr auto'};gap:8px;align-items:center;border:1px solid ${isCar ? '#e9bd5a88' : '#d6b45b55'};background:${isCar ? 'linear-gradient(125deg,#202746,#11172b 58%,#30213b)' : 'linear-gradient(120deg,#18213f,#10172c)'};padding:9px;overflow:hidden">${isCar ? `<div style="min-width:0;text-align:center;background:radial-gradient(ellipse,#34415c 0%,#11182b 70%);border-radius:12px;padding:3px">${vipCarArt(o.id)}<small style="display:block;color:${o.id === 'golden' ? '#ffe08a' : '#8cecff'};font-size:8px;letter-spacing:1px">${lang === 'ar' ? o.arTag : o.tag}</small></div>` : `<div style="font-size:30px;text-align:center">${o.icon}</div>`}<div style="min-width:0"><b style="color:#ffe08a;font-size:12px">${lang === 'ar' ? o.ar : o.name}</b>${isCar && hasVip(o.id) ? btn('vip_use_' + o.id, vipCar === o.id && carStyle === o.style ? '✔' : P2('🚗 سوق دي', '🚗 Drive')) : ''}<div style="font-size:10px;color:#d5dbea;margin-top:3px;line-height:1.4">${lang === 'ar' ? (o.desc || '') : (o.enDesc || o.desc || '')}</div>${isCar ? `<small style="display:inline-block;margin-top:5px;padding:3px 7px;border-radius:20px;background:#f6c45320;color:#ffe08a;font-weight:900">⚡ ${lang === 'ar' ? o.arPower : o.power}</small>` : ''}<div><small style="color:${ready ? '#34d399' : '#fbbf24'}">${ready ? P2('متاح للشراء', 'Available') : P2('بانتظار تفعيل المتجر', 'Store activation pending')}</small></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px"><b style="color:#ffd66b;font-size:14px">${o.price}</b><button data-a="vip_buy_${o.id}" style="padding:7px 12px;font-size:10px;white-space:nowrap">${P2('شراء', 'Buy')}</button></div></div></div>`; }).join('')}
-            <details class="card" style="font-size:10px;color:#cbd5e1;text-align:center"><summary style="cursor:pointer;pointer-events:auto">ⓘ ${P2('عن الشراء', 'About purchases')}</summary>${P2('معاينات السيارات جزء من معرض VIP. تفعيل الشراء وفتح المزايا سيتم فقط بعد قبول CrazyGames وربط المنتجات والتحقق من ملكية المشتريات.', 'VIP car previews are part of the showcase. Purchases and perks activate only after CrazyGames approval, product setup and verified ownership.')}</details>`;
+            const vipList = CG_VIP_OFFERS, o = vipList[vipPage % vipList.length];
+            const vipLeft = o.style ? (vipUntil[o.id] || 0) - Date.now() : noAdsLeft();
+            const vipHtml = `<div class="card" style="text-align:center">${o.style ? vipCarArt(o.id) : '<div style="font-size:34px">🚫</div>'}<b style="color:#ffe08a">${o.style ? P2(o.ar, o.name) : P2('من غير إعلانات إجبارية لمدة ساعة', 'No forced ads for 1 hour')}</b><div style="font-size:10px;color:#cbd5e1">${o.style ? P2(o.desc, o.enDesc) : ''}</div>${vipHave(o) || vipLeft > 0 ? `<small style="color:#34d399">✔ ${o.style && vipOwn.includes(o.id) ? P2('بتاعتك للأبد', 'Yours forever') : P2('فاضل {m} دقيقة', '{m} min left', { m: Math.ceil(vipLeft / 6e4) })}</small>` + (o.style ? btn('vip_use_' + o.id, vipCar === o.id && carStyle === o.style ? '✔' : P2('استخدمها', 'Use')) : '') : ''}${vipHave(o) ? '' : (cgAds() ? (o.style && !(vipLeft > 0) ? btn('vip_try_' + o.id, '🎬 ' + P2('جرّبها في الجولة الجاية', 'Try it next race')) : '') + btn('vip_ad_' + o.id, '🎬 ' + (o.style ? P2('افتحها بالإعلانات', 'Unlock with ads') : P2('افتحها ساعة', 'Unlock for 1 hour')) + ' ' + (vipAds[o.id] || 0) + '/' + o.ads) : '') + btn('vip_buy_' + o.id, '🛒 ' + P2('اشتري بـ {m}', 'Buy for {m}', { m: money(o.price) }), '', coins < o.price)}</div>${btn('vip_next', P2('التالي', 'Next') + ' ▶ ' + (vipPage % vipList.length + 1) + '/' + vipList.length)}`;
             const spLv = carMod.spd | 0, acLv = carMod.acc | 0, spC = tuneCost('spd'), acC = tuneCost('acc');
-            const freeUp = cgAds() ? [['spd', spLv, P2('ترقية سرعة مجانية', 'Free speed upgrade')], ['acc', acLv, P2('ترقية تسارع مجانية', 'Free accel upgrade')]].filter(x => x[1] < 5).map(x => btn('ad_up_' + x[0], '🎬 ' + x[2])).join('') : '';
+            const freeUp = cgAds() ? [['spd', spLv, P2('ترقية سرعة مجانية', 'Free speed upgrade')], ['acc', acLv, P2('ترقية تسارع مجانية', 'Free accel upgrade')]].filter(x => x[1] < 5 && coins < tuneCost(x[0]) && upToday() < 2).map(x => btn('ad_up_' + x[0], '🎬 ' + x[2])).join('') : '';
+            const trailHtml = `<div class="card gsec"><div class="gsec-t"><span>🌈 Exhaust & Trails</span><small style="color:#34d399">${trailSave.own.length}/${TRAILS.length}</small></div>${TRAILS.map((o, i) => {
+                const own = trailSave.own.includes(i), on = trailSave.sel === i, rare = !o.p ? P2('مجاني', 'Free') : o.p >= 80000 ? P2('أسطوري', 'Legendary') : o.p >= 40000 ? P2('ملحمي', 'Epic') : P2('نادر', 'Rare');
+                const bg = o.k === 'rainbow' ? o.c.join(',') : [o.c[0], o.c[1], o.c[2] || o.c[0]].join(',');
+                const acts = own ? `<div style="display:grid">${btn('trl_use_' + i, on ? '★ ✔ ' + P2('متركّب', 'Equipped') : P2('ركّب', 'Equip'), 'gchip' + (on ? ' sel' : ''))}</div>`
+                    : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">${btn('trl_buy_' + i, '💰 ' + money(o.p), 'gchip', coins < o.p)}${btn('trl_ad_' + i, '🎬 ' + P2('إعلان', 'Ad') + ' <span dir="ltr">' + (trailSave.ads[i] || 0) + '/' + o.ads + '</span>', 'gchip')}</div>`;
+                return `<div style="margin-top:7px"><div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800"><span style="flex:none;width:38px;height:14px;border-radius:9px;background:linear-gradient(90deg,${bg});box-shadow:0 0 9px ${o.c[0]}"></span><span style="flex:1">${P2(o.ar, o.en)}</span><small style="color:${o.p >= 80000 ? '#ffd23f' : o.p >= 40000 ? '#c084fc' : '#93c5fd'}">${rare}</small></div>${acts}</div>`;
+            }).join('')}</div>`;
             const tuneHtml = `${freeUp}
+    ${trailHtml}
     <div class="card gsec"><div class="gsec-t"><span>⚡ ${P2('السرعة والتيربو والأداء', 'Speed, Turbo & Power')}</span><small style="color:#34d399">+${spLv * 18} ⚡</small></div>
       <div class="grid">
         <button data-a="tune_spd" class="gchip" ${spLv >= 5 || coins < spC ? 'disabled' : ''} style="border-color:${spLv < 5 && coins >= spC ? '#ffd23f' : ''}"><span>🚀 ${P2('تيربو سرعة', 'Turbo Speed')} ${spLv}/5</span><small style="color:${spLv >= 5 ? '#34d399' : '#ffd23f'}">${spLv >= 5 ? 'MAX' : money(spC)}</small></button>
@@ -6118,11 +6261,11 @@ function arenaWorld(A){
     </div>`;
             h = `<h2>${t('garage')}</h2>${wallet}<div class="sp" style="min-height:80px"></div>
     <div class="card" style="text-align:center;padding:6px 10px">${STYLE_META[carStyle].icon} ${STYLE_META[carStyle][lang] || STYLE_META[carStyle].en} • ${carTier(tier)} +${tier * 25}%</div>
-    ${stats}${tabs}${garageTab === 'tune' ? tuneHtml : garageTab === 'vip' ? vipHtml : carsHtml}${back}
+    ${stats}${tabs}${garageTab === 'tune' ? tuneHtml : garageTab === 'vip' ? vipHtml : crateBtn() + carsHtml}${back}
     <div class="gar-hint">↔ ${P2('اسحب السيارة لتدويرها', 'Drag car to rotate 360°')}</div>`;
         }
         if (page === 'missions')
-            h = `<h2>${t('missions')}</h2>${[0, 1, 2].map(i => `<div class="card">${t('q' + i)}: ${Math.min(prog[i], goal(i))}/${goal(i)} — ${money(50 + mlv[i] * 25)}<div class="bar"><i style="width:${Math.min(100, prog[i] / goal(i) * 100)}%"></i></div></div>`).join('')}${back}`;
+            h = `<h2>${t('missions')}</h2>${[0, 1, 2].map(i => `<div class="card">${t('q' + i)}: ${Math.min(prog[i], goal(i))}/${goal(i)} — ${money(50 + mlv[i] * 25)}<div class="bar"><i style="width:${Math.min(100, prog[i] / goal(i) * 100)}%"></i></div></div>`).join('')}${cgAds() ? btn('ad_mission', '🎬 ' + P2('خلّص أصعب مهمة', 'Finish the hardest mission')) : ''}${back}`;
         if (page === 'settings')
             h = `<h2>⚙️ ${t('settings')}</h2>
     ${btn('langsSet', '🌐 ' + t('langTitle') + ': ' + curLangMeta.flag + ' ' + curLangMeta.name)}
@@ -6172,11 +6315,11 @@ function arenaWorld(A){
             const podHtml = roundPodium.length && !cup ? `<div class="card" style="text-align:center;font-size:13px"><b style="color:#ffd23f">${P2('أفضل 3 اتأهلوا للمدينة اللي بعدها', 'TOP 3 QUALIFIED')}</b><div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">${roundPodium.map((c, i) => `<div style="display:flex;justify-content:space-between;padding:4px 8px;border-radius:8px;background:${c === me ? 'rgba(41,231,255,.22)' : 'rgba(255,255,255,.06)'}"><span>${med[i]} ${nm(c.name)}</span><span style="color:#ffd23f">★${c.kills}</span></div>`).join('')}</div></div>` : '';
             const cupHead = cup ? (myPlace === 1 ? P2('🏆 كسبت البطولة! +{m}', '🏆 CUP WINNER! +{m}', { m: money(CUP_PRIZE) }) : P2('المركز #{p} من {n} • مفيش جايزة', '#{p} of {n} • no prize', { p: myPlace, n: daily8 ? DAY_CARS : CUP_CARS })) : null;
             const extra = (qualified ? `<div style="text-align:center;font-size:40px;color:#ffd23f;letter-spacing:6px">${starStr(newStars)}</div>` : '') + (newPrize ? `<div class="card" style="text-align:center;color:#ffd23f">${P2('🏆 كسبت عربية جديدة! شوفها في الجراج', '🏆 New car unlocked! Check the garage')}</div>` : '') + (beastCity() && !bossBeaten ? `<div class="card" style="text-align:center">👹 ${P2('وقّعه عشان تعدي المدينة!', 'Knock out the beast to pass the city!')}</div>` : '');
-            const rewardAdBtn = doubleBtn();
+            const rewardAdBtn = doubleBtn() + (lostStreak && cgAds() ? btn('ad_streak', '🎬 ' + P2('حافظ على سلسلة {n} انتصارات', 'Keep your {n}-win streak', { n: lostStreak })) : streak >= 2 ? `<div style="text-align:center;color:#ffd23f">🔥 ${P2('سلسلة انتصارات: {n}', 'Win streak: {n}', { n: streak })}</div>` : '');
             h = `<div class="sp"></div><h1>${beastCity() && !bossBeaten && !me.out ? P2('الوحش لسه واقف!', 'The beast is still standing!') : cupHead || (!me.out && cars.every(o => o === me || o.boss || o.out) ? P2('👑 آخر عربية واقفة!', 'LAST CAR STANDING!') : headTxt)}</h1>${cup ? '' : `<div style="text-align:center;font-weight:900;color:#29e7ff">🏙️ ${t('cityWord')} ${theme + 1}/100 • ${cityName(theme)}</div>`}${extra}${podHtml}<div class="card" style="text-align:center;font-size:17px">★ ${me.score} &nbsp; 💥 ${me.kills} &nbsp; 💵 +${money(run.coins)} &nbsp; ⏱ ${Math.floor(run.time)}s</div>${rewardAdBtn}${qualified ? btn('nextCity', P2('🔓 افتح المدينة {i}/100: {c}', '🔓 Next City {i}/100: {c}', { i: nextIdx + 1, c: cityName(nextIdx) }), 'big') : btn('play', L[lang].play, 'big')}<div class="row">${qualified ? btn('play', '↻ ' + P2('إعادة', 'Retry')) : ''}${btn('garage', '🚗 ' + t('garage'))}</div>${btn('menu', '🏠 ' + t('home'))}<div class="sp"></div>`;
         }
         if (page === 'revive')
-            h = `<div class="sp"></div><h1>${P2('وقعت! تكمل؟', 'You fell! Continue?')}</h1>${btn('ad_revive', '🎬 ' + P2('فرصة تانية بإعلان', 'Second chance • Watch ad'), 'big')}${btn('no_revive', P2('لأ، اخرج', 'No thanks'))}<div class="sp"></div>`;
+            h = `<div class="sp"></div><h1>${P2('وقعت! تكمل؟', 'You fell! Continue?')}</h1>${btn('ad_revive', '🎬 ' + P2('ارجع فوراً بدرع • إعلان', 'Return with a shield • Watch ad'), 'big')}<small style="text-align:center">${P2('عندك 5 ثواني', 'You have 5 seconds')}</small>${btn('no_revive', P2('لأ، اخرج', 'No thanks'))}<div class="sp"></div>`;
         if (page === 'pause' && party)
             h = `<div class="sp"></div>${party.code ? `<div style="text-align:center;font-weight:900;color:#ffd23f">🔑 ${P2('كود الغرفة', 'Room code')}: <b dir="ltr" style="letter-spacing:3px">${party.code}</b></div>` : ''}${btn('resume', '▶ ' + t('resume'), 'big')}
     <div class="row">${btn('pt_share', '📨 ' + P2('ادعي صاحبك', 'Invite a friend'))}${btn('pt_leave', '🚪 ' + P2('خروج من الغرفة', 'Leave room'))}</div>
@@ -6266,6 +6409,26 @@ function arenaWorld(A){
             return cgRevive();
         if (a === 'no_revive')
             return cgNoRevive();
+        if (a === 'ad_power') {
+            if (powerNext) return;
+            return cgRequestVideoAd('rewarded', () => { powerNext = Math.random() < .5 ? 'big' : 'nitro'; render(); });
+        }
+        if (a === 'ad_streak') {
+            if (!lostStreak) return;
+            return cgRequestVideoAd('rewarded', () => { streak = lostStreak; lostStreak = 0; tdStore.setItem('tdc_streak', streak); render(); });
+        }
+        if (a === 'ad_crate')
+            return openCrate();
+        if (a === 'ad_cup')
+            return cgRequestVideoAd('rewarded', () => { cupUntil = 0; tdStore.setItem('tdc_cup_until', 0); render(); });
+        if (a === 'ad_mission')
+            return cgRequestVideoAd('rewarded', () => {
+                const i = [0, 1, 2].sort((x, y) => prog[x] / goal(x) - prog[y] / goal(y))[0];
+                mission(i, goal(i));
+                saveX(); render();
+            });
+        if (a === 'ad_invite')
+            return cgRequestVideoAd('rewarded', () => { tdStore.setItem('tdc_invx2', '1'); render(); });
         if (a === 'ad_shield')
             return cgShield();
         if (a === 'ad_turbo')
@@ -6409,6 +6572,12 @@ function arenaWorld(A){
             return joinDaily();
         if (a === 'cup')
             return cgBreak(joinCup);
+        if (a === 'events')
+            return go('events');
+        if (a === 'frank') {
+            askStats();
+            return go('frank');
+        }
         if (a === 'gym') {
             gymResult = null;
             return go('gym');
@@ -6478,6 +6647,10 @@ function arenaWorld(A){
             arena = arena >= TH.length - 1 ? -1 : arena + 1;
             theme = themeNow();
         }
+        if (a.startsWith('trl_')) {
+            const [, what, x] = a.split('_');
+            return trailAct(what, +x);
+        }
         if (a.startsWith('gtab_')) {
             const tab = a.slice(5);
             garageTab = tab === 'tune' || tab === 'vip' ? tab : 'cars';
@@ -6485,8 +6658,13 @@ function arenaWorld(A){
         }
         if (a.startsWith('vip_use_'))
             return vipUse(a.slice(8));
+        if (a === 'vip_next') { vipPage++; return render(); }
+        if (a.startsWith('vip_try_'))
+            return vipTry(a.slice(8));
         if (a.startsWith('vip_buy_'))
-            return cgBuyIAP(a.slice(8));
+            return vipBuy(a.slice(8));
+        if (a.startsWith('vip_ad_'))
+            return vipWatch(a.slice(7));
         if (a === 'tune_spd' || a === 'tune_acc') {
             const k = a.slice(5), lv = carMod[k] | 0, pr = tuneCost(k);
             if (lv >= 5)
@@ -6507,6 +6685,13 @@ function arenaWorld(A){
         if (a.startsWith('mod_')) {
             const parts_ = a.split('_'), cat = parts_[1], idx = +parts_[2], list = MOD_CATS[cat];
             if (list && list[idx]) {
+                if (!isModOwned(cat, idx) && adMod(cat, idx))
+                    return cgRequestVideoAd('rewarded', () => {
+                        if (!Array.isArray(ownedMods[cat])) ownedMods[cat] = [0];
+                        ownedMods[cat].push(idx);
+                        carMod[cat] = idx;
+                        save(); saveX(); applyMyMod(me); render();
+                    });
                 if (!isModOwned(cat, idx)) {
                     const pr = list[idx].p || 0;
                     if (coins < pr) {
@@ -6810,10 +6995,6 @@ function arenaWorld(A){
     let cgAdPlaying = false, cgSiteMute = false, cgAdsOff = false, lastCash = 0;
     const cgAds = () => ADS_ON && cgReady && !cgAdsOff; // false once CrazyGames says ads are disabled (Basic Launch)
     const CG_AD_COOLDOWN = 180000;
-    // CrazyGames IAP is invite-only. Fill these item IDs only after the game's Xsolla catalog is created.
-    const CG_IAP_ITEMS = {
-        phantom: '', titan: '', golden: '', cyber: '', noAds: '', ultimate: ''
-    };
     // Original VIP showcase concepts. These SVG previews are self-contained; no external art files are required.
     const vipCarArt = (id) => {
         const art = {
@@ -6827,38 +7008,100 @@ function arenaWorld(A){
         return `<svg viewBox="0 0 210 92" role="img" aria-label="${id} VIP car concept" style="width:100%;height:94px;filter:drop-shadow(0 0 8px ${art.glow}55)"><defs><linearGradient id="vip-${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${art.accent}"/><stop offset=".42" stop-color="${art.color}"/><stop offset="1" stop-color="#080d18"/></linearGradient></defs><ellipse cx="105" cy="81" rx="91" ry="6" fill="${art.glow}" opacity=".2"/><path d="${art.body}" fill="url(#vip-${id})" stroke="${art.accent}" stroke-width="2"/><path d="${art.roof}" fill="#a9eaff" fill-opacity=".52" stroke="${art.glow}" stroke-width="1.5"/>${art.extra}<path d="M20 62 L40 61 M170 60 L192 59" stroke="${art.glow}" stroke-width="4" stroke-linecap="round"/>${wheels}</svg>`;
     };
     const CG_VIP_OFFERS = [
-        { id: 'phantom', name: 'Phantom GT', ar: 'فانتوم GT', price: '$2.99', icon: '🏎️', desc: 'أسود مطفي بخطوط ذهبية وجناح مزدوج • نيترو أقوى 15% ولهب أزرق عند الدريفت.', enDesc: 'Matte-black GT, gold accents, twin wing • 15% stronger nitro and blue drift flames.', style: 'hyper', power: 'Nitro +15%', arPower: 'نيترو +15%', tag: 'NIGHT RUNNER', arTag: 'وحش الليل' },
-        { id: 'titan', name: 'Titan Bull 6x6', ar: 'تايتن بول 6×6', price: '$4.99', icon: '🛻', desc: 'وحش دفع سداسي بدعامات مدرعة ونيون أحمر • صدمات أقوى ودرع بداية الجولة.', enDesc: 'Armored 6×6 bruiser with red underglow • heavy smash power and a full start shield.', style: 'gclass', power: '6×6 ARMOR', arPower: 'درع 6×6', tag: 'ARENA DOMINATOR', arTag: 'سيد الحلبة' },
-        { id: 'golden', name: 'Golden Sovereign', ar: 'جولدن سوفرين', price: '$7.99', icon: '👑', desc: 'طلاء ذهب ملكي وجنوط كروم وتاج فوق اسمك • +50% كاش مع دخان دريفت ذهبي.', enDesc: 'Royal gold finish, chrome rims and player crown • +50% cash and golden drift smoke.', style: 'gold', power: '+50% CASH', arPower: '+50% فلوس', tag: 'THE ROYAL FLEX', arTag: 'فخامة الملوك' },
-        { id: 'cyber', name: 'Cyber Hyperion X', ar: 'سايبر هايبريون X', price: '$9.99', icon: '⚡', desc: 'هيكل مستقبلي بإضاءة RGB وأبواب مجنحة • أعلى سرعة وتحكم وشحن Shockwave أسرع 25%.', enDesc: 'RGB future body and wing doors • top speed and handling with 25% faster Shockwave.', style: 'cyber', power: 'SHOCKWAVE +25%', arPower: 'شحن الصدمة +25%', tag: 'FUTURE CLASS', arTag: 'من المستقبل' },
-        { id: 'noAds', name: 'No Forced Ads', ar: 'إزالة الإعلانات الإجبارية', price: '$1.99', icon: '🚫', desc: 'إزالة الفواصل الإعلانية التلقائية مع الاحتفاظ بإعلانات المكافآت الاختيارية.', enDesc: 'Remove automatic interstitial ads while keeping optional rewarded ads.' },
-        { id: 'ultimate', name: 'Ultimate VIP Bundle', ar: 'الباقة الملكية الكاملة', price: '$14.99', icon: '💎', desc: 'العربيات الأربع + إزالة الإعلانات الإجبارية + 25,000 كاش داخل اللعبة.', enDesc: 'All four VIP cars + no forced ads + 25,000 in-game cash.' }
+        { id: 'phantom', ads: 3, price: 15000, name: 'Phantom GT', ar: 'فانتوم GT', icon: '🏎️', desc: 'أسود مطفي بخطوط ذهبية وجناح مزدوج • نيترو أقوى 15% ولهب أزرق عند الدريفت.', enDesc: 'Matte-black GT, gold accents, twin wing • 15% stronger nitro and blue drift flames.', style: 'hyper', power: 'Nitro +15%', arPower: 'نيترو +15%', tag: 'NIGHT RUNNER', arTag: 'وحش الليل' },
+        { id: 'titan', ads: 3, price: 20000, name: 'Titan Bull 6x6', ar: 'تايتن بول 6×6', icon: '🛻', desc: 'وحش دفع سداسي بدعامات مدرعة ونيون أحمر • صدمات أقوى ودرع بداية الجولة.', enDesc: 'Armored 6×6 bruiser with red underglow • heavy smash power and a full start shield.', style: 'gclass', power: '6×6 ARMOR', arPower: 'درع 6×6', tag: 'ARENA DOMINATOR', arTag: 'سيد الحلبة' },
+        { id: 'golden', ads: 5, price: 25000, name: 'Golden Sovereign', ar: 'جولدن سوفرين', icon: '👑', desc: 'طلاء ذهب ملكي وجنوط كروم وتاج فوق اسمك • +50% كاش مع دخان دريفت ذهبي.', enDesc: 'Royal gold finish, chrome rims and player crown • +50% cash and golden drift smoke.', style: 'gold', power: '+50% CASH', arPower: '+50% فلوس', tag: 'THE ROYAL FLEX', arTag: 'فخامة الملوك' },
+        { id: 'cyber', ads: 5, price: 30000, name: 'Cyber Hyperion X', ar: 'سايبر هايبريون X', icon: '⚡', desc: 'هيكل مستقبلي بإضاءة RGB وأبواب مجنحة • أعلى سرعة وتحكم وشحن Shockwave أسرع 25%.', enDesc: 'RGB future body and wing doors • top speed and handling with 25% faster Shockwave.', style: 'cyber', power: 'SHOCKWAVE +25%', arPower: 'شحن الصدمة +25%', tag: 'FUTURE CLASS', arTag: 'من المستقبل' },
+        { id: 'noAds', ads: 3, price: 5000, name: 'No Forced Ads', ar: 'إزالة الإعلانات الإجبارية', icon: '🚫', desc: 'إزالة الفواصل الإعلانية التلقائية مع الاحتفاظ بإعلانات المكافآت الاختيارية.', enDesc: 'Remove automatic interstitial ads while keeping optional rewarded ads.' },
     ];
-    let cgPurchaseBusy = false;
-    // ===== VIP ownership: ONLY from the verified Xsolla store inventory =====
-    const XSOLLA_PROJECT_ID = ''; // CrazyGames gives you this number when they invite you to in-game purchases
-    let vipOwned = [], vipCar = '';
+    let vipCar = '';
+    
     try { vipCar = tdStore.getItem('tdc_vipcar') || ''; } catch (e) { }
-    const hasVip = id => vipOwned.includes(id) || (id !== 'noAds' && vipOwned.includes('ultimate'));
-    const noForcedAds = () => hasVip('noAds') || vipOwned.includes('ultimate');
-    const vipOn = id => vipCar === id && hasVip(id) && !party && !daily8 && carStyle === CG_VIP_OFFERS.find(o => o.id === id).style;
-    async function cgLoadInventory() {
-        if (!XSOLLA_PROJECT_ID || !cgReady || !cgSDK || !cgSDK.user || !cgSDK.user.getXsollaUserToken) return;
-        try {
-            const token = await cgSDK.user.getXsollaUserToken();
-            const res = await fetch('https://store.xsolla.com/api/v2/project/' + XSOLLA_PROJECT_ID + '/user/inventory/items', { headers: { Authorization: 'Bearer ' + token } });
-            if (!res.ok) return;
-            const skus = ((await res.json()).items || []).map(x => x.sku);
-            vipOwned = Object.keys(CG_IAP_ITEMS).filter(k => CG_IAP_ITEMS[k] && skus.includes(CG_IAP_ITEMS[k]));
-            if (vipOwned.includes('ultimate') && !tdStore.getItem('tdc_vip_cash')) {
-                tdStore.setItem('tdc_vip_cash', '1');
-                coins += 25000;
-                save();
-                saveX();
-            }
-            if (page === 'garage') render();
-        } catch (e) { }
+    const hasVip = id => vipTemp === id || vipOwn.includes(id) || (vipUntil[id] || 0) > Date.now();
+    const noForcedAds = () => noAdsLeft() > 0;
+    let vipOwn = []; // VIP cars unlocked forever (ads or coins)
+    try { vipOwn = JSON.parse(tdStore.getItem('tdc_vipown')) || []; } catch (e) { }
+    let vipAds = {}, noAdsUntil = 0;
+    try { vipAds = JSON.parse(tdStore.getItem('tdc_vipads')) || {}; noAdsUntil = +tdStore.getItem('tdc_noads') || 0; } catch (e) { }
+    const noAdsLeft = () => Math.max(0, Math.min(36e5, noAdsUntil - Date.now()));
+    let vipUntil = {}, vipTemp = '', vipPage = 0, vipBefore = '';
+    try { vipUntil = JSON.parse(tdStore.getItem('tdc_vipuntil')) || {}; } catch (e) { }
+    function vipTry(id) {
+        const o = CG_VIP_OFFERS.find(x => x.id === id);
+        if (!o || !o.style || party) return;
+        cgRequestVideoAd('rewarded', () => {
+            testDrive = { car: carStyle, trophy };
+            vipBefore = vipCar; vipTemp = vipCar = id;
+            carStyle = o.style; trophy = -1;
+            testStarting = true; play(); testStarting = false;
+        });
     }
+    // unlock: cars are kept forever, "no forced ads" lasts 1 hour
+    function vipGrant(o) {
+        if (o.style) {
+            if (!vipOwn.includes(o.id)) vipOwn.push(o.id);
+            tdStore.setItem('tdc_vipown', JSON.stringify(vipOwn));
+            vipUse(o.id);
+            showToast(P2('🎉 العربية بقت بتاعتك!', '🎉 The car is yours!'));
+        }
+        else {
+            noAdsUntil = Date.now() + 36e5;
+            tdStore.setItem('tdc_noads', noAdsUntil);
+            render();
+        }
+    }
+    const vipHave = o => o.style ? vipOwn.includes(o.id) : noAdsLeft() > 0;
+    function vipWatch(id) {
+        const o = CG_VIP_OFFERS.find(x => x.id === id);
+        if (!o || vipHave(o)) return;
+        cgRequestVideoAd('rewarded', () => {
+            vipAds[id] = (vipAds[id] || 0) + 1;
+            const done = vipAds[id] >= o.ads;
+            if (done) vipAds[id] = 0;
+            tdStore.setItem('tdc_vipads', JSON.stringify(vipAds));
+            if (done) vipGrant(o);
+            else render();
+        });
+    }
+    function trailEquip(i, unlocked) {
+        if (!trailSave.own.includes(i)) trailSave.own.push(i);
+        trailSave.sel = i;
+        delete trailSave.ads[i];
+        tdStore.setItem('tdc_trails', JSON.stringify(trailSave));
+        shareMyCar();
+        render();
+        if (unlocked) showToast(P2('🎉 التأثير اتفتح واتركّب على عربيتك!', '🎉 Effect unlocked and equipped!'));
+    }
+    function trailAct(what, i) {
+        const t = TRAILS[i];
+        if (!t) return;
+        const owned = trailSave.own.includes(i);
+        if (what === 'use') { if (owned) trailEquip(i); return; }
+        if (owned) return;
+        if (what === 'buy') {
+            if (coins < t.p) return showToast(P2('فلوسك مش كفاية', 'Not enough money'));
+            coins -= t.p;
+            save();
+            sfxChime([523.25, 659.25, 783.99, 1046.5], 48, .28, .1);
+            trailEquip(i, true);
+        }
+        if (what === 'ad')
+            cgRequestVideoAd('rewarded', () => { // runs only on adFinished
+                trailSave.ads[i] = (trailSave.ads[i] || 0) + 1;
+                if (trailSave.ads[i] >= t.ads) return trailEquip(i, true);
+                tdStore.setItem('tdc_trails', JSON.stringify(trailSave));
+                render();
+            });
+    }
+    function vipBuy(id) {
+        const o = CG_VIP_OFFERS.find(x => x.id === id);
+        if (!o || vipHave(o) || coins < o.price) return;
+        coins -= o.price;
+        save();
+        sfxChime([523.25, 659.25, 783.99, 1046.5], 48, .28, .1);
+        vipGrant(o);
+    }
+    const vipOn = id => vipCar === id && hasVip(id) && !party && !daily8 && carStyle === CG_VIP_OFFERS.find(o => o.id === id).style;
     function vipUse(id) {
         const o = CG_VIP_OFFERS.find(x => x.id === id);
         if (!o || !o.style || !hasVip(id)) return;
@@ -6870,33 +7113,6 @@ function arenaWorld(A){
         saveProg();
         saveX();
         render();
-    }
-    function cgStoreReady() { try { return !!(cgReady && cgSDK && cgSDK.store && cgSDK.store.isAvailable === true && typeof cgSDK.store.buyItem === 'function'); } catch (_) { return false; } }
-    async function cgBuyIAP(id) {
-        const sku = CG_IAP_ITEMS[id];
-        if (cgPurchaseBusy) return;
-        if (!cgReady || !cgSDK || !cgSDK.store || cgSDK.store.isAvailable !== true || typeof cgSDK.store.buyItem !== 'function') {
-            showToast(P2('المتجر المدفوع غير مفعّل لحساب اللعبة حاليًا', 'In-game purchases are not enabled for this game yet'));
-            return;
-        }
-        if (!sku) {
-            showToast(P2('العرض جاهز، لكن لازم يتضاف Product ID من لوحة Xsolla بعد موافقة CrazyGames', 'Offer is prepared; its Xsolla Product ID must be configured after CrazyGames approval'));
-            return;
-        }
-        cgPurchaseBusy = true;
-        try {
-            await cgSDK.store.buyItem(sku);
-            // Do not grant paid goods from a client-only success response. Ownership must be confirmed
-            // against the Xsolla inventory/webhook before any paid content is unlocked.
-            showToast(P2('تم الدفع، بنتأكد من الملكية…', 'Payment done. Verifying ownership…'));
-            await cgLoadInventory();
-        } catch (e) {
-            const msg = e && (e.message || e.code) ? (e.message || e.code) : '';
-            showToast(P2('لم تكتمل عملية الشراء أو تم إلغاؤها. ' + msg, 'Purchase was not completed or was cancelled. ' + msg));
-        } finally {
-            cgPurchaseBusy = false;
-            if (page === 'garage') render();
-        }
     }
     // blocks clicks from the moment an ad is requested until it finishes or fails
     function cgBlock(on) {
@@ -6922,7 +7138,7 @@ function arenaWorld(A){
     function cgRequestVideoAd(type, onReward) {
         const rewarded = type === 'rewarded';
         if (!cgAds() || !cgSDK || !cgSDK.ad || typeof cgSDK.ad.requestAd !== 'function') {
-            if (rewarded) showToast(P2('الإعلان غير متاح حاليًا، جرّب لاحقًا', 'Ad unavailable right now. Try again later.'));
+            if (rewarded) showToast(P2('لا يوجد إعلان متاح حالياً', 'No ad available right now, please try again'));
             return false;
         }
         if (cgAdBusy) return false;
@@ -6943,7 +7159,7 @@ function arenaWorld(A){
             const code = e && e.code;
             if (code === 'adsDisabled' || code === 'adsDisabledBasicLaunch') { cgAdsOff = true; render(); }
             if (rewarded)
-                showToast(code === 'adblock' ? P2('وقف مانع الإعلانات علشان تاخد المكافأة', 'Turn off your ad blocker to get this reward') : P2('مفيش إعلان متاح دلوقتي', 'No ad available right now'));
+                showToast(P2('لا يوجد إعلان متاح حالياً', 'No ad available right now, please try again'));
         };
         try {
             cgSDK.ad.requestAd(type, {
@@ -6985,6 +7201,7 @@ function arenaWorld(A){
         return true;
     }
     // rewarded: shield / turbo start for the next solo round
+    let powerNext = '', streak = +tdStore.getItem('tdc_streak') || 0, lostStreak = 0;
     let shieldNext = false, turboNext = false, turboKick = false, boosted = false, revived = false;
     function cgApplyBoosts() {
         boosted = turboKick = false;
@@ -6992,6 +7209,9 @@ function arenaWorld(A){
         if (!solo || !me || me.spec) return; // kept for the next solo round
         if (shieldNext) { shieldNext = false; me.shield = 10; }
         if (turboNext) { turboNext = false; boosted = turboKick = true; }
+        if (powerNext === 'big') me.grow = 2;
+        if (powerNext === 'nitro') boosted = turboKick = true;
+        powerNext = '';
     }
     function cgShield() {
         if (shieldNext || cgWait('shield')) return;
@@ -7014,13 +7234,14 @@ function arenaWorld(A){
             render();
         });
     }
-    const doubleBtn = () => cgAds() && !cgRewardClaimed && lastCash > 0 && cgReadyFor('double') ? btn('ad_double_cash', P2('📺 ضاعف فلوس الجولة ×2 بإعلان', '📺 Double round cash ×2 • Watch ad') + ' (+' + money(lastCash) + ')') : '';
+    const doubleBtn = () => cgAds() && !cgRewardClaimed && lastCash > 0 && cgReadyFor('double') ? btn('ad_double_cash', P2('🎬 اضرب أرباحك ×3', '🎬 Triple your cash ×3') + ' (+' + money(lastCash * 2) + ')') : '';
     // rewarded: one second chance per Pro Cup round
     function cgRevive() {
         cgRequestVideoAd('rewarded', () => {
-            me.dead = .1;
-            me.hitT = 0;
-            me.hitBy = null;
+            const keep = { kills: me.kills, score: me.score };
+            spawn(me);
+            Object.assign(me, keep);
+            me.out = false;
             state = 'play';
             go('hud');
             setTimeout(() => { if (me && !me.out) me.shield = 4; }, 300);
@@ -7032,7 +7253,7 @@ function arenaWorld(A){
         me.deathT = run.time;
         state = 'play';
         go('hud');
-        if (cars.filter(o => !o.boss && !o.out).length <= 1) finish();
+        if (!cup || cars.filter(o => !o.boss && !o.out).length <= 1) finish();
     }
     function cgFreeCash(kind) {
         if (kind === 'daily' && daily === today())
@@ -7061,6 +7282,7 @@ function arenaWorld(A){
     function endTestDrive() {
         if (!testDrive)
             return;
+        if (vipTemp) { vipCar = vipBefore; vipTemp = ''; }
         carStyle = testDrive.car;
         trophy = testDrive.trophy;
         testDrive = null;
@@ -7109,13 +7331,27 @@ function arenaWorld(A){
         });
     }
     // rewarded: one free level of speed or acceleration
+    const adMod = (cat, i) => cgAds() && ((cat === 'neon' && (i === 1 || i === 3)) || (cat === 'rim' && (i === 2 || i === 4)));
+    const crateWait = () => Math.max(0, (+tdStore.getItem('tdc_crate') || 0) + 9e5 - Date.now());
+    const crateBtn = () => !cgAds() || party ? '' : crateWait() ? `<div class="card" style="text-align:center">📦 ${P2('الصندوق الجاي بعد {m} دقيقة', 'Next crate in {m} min', { m: Math.ceil(crateWait() / 6e4) })}</div>` : btn('ad_crate', '🎬 📦 ' + P2('الصندوق الغامض', 'Mystery car crate'), 'big');
+    function openCrate() {
+        if (crateWait()) return;
+        cgRequestVideoAd('rewarded', () => {
+            const n = [500, 800, 1000, 1500][Math.random() * 4 | 0];
+            coins += n;
+            tdStore.setItem('tdc_crate', Date.now());
+            save(); saveX(); render();
+            showToast('📦 +' + money(n));
+        });
+    }
+    function upToday() { try { const x = JSON.parse(tdStore.getItem('tdc_upday')); return x && x.d === today() ? x.n : 0; } catch (e) { return 0; } }
     function cgFreeUpgrade(k) {
         if ((carMod[k] | 0) >= 5)
             return;
-        if (cgWait('up'))
+        if (upToday() >= 2)
             return;
         cgRequestVideoAd('rewarded', () => {
-            cgCool.up = Date.now();
+            tdStore.setItem('tdc_upday', JSON.stringify({ d: today(), n: upToday() + 1 }));
             carMod[k] = Math.min(5, (carMod[k] | 0) + 1);
             save();
             saveX();
@@ -7136,7 +7372,7 @@ function arenaWorld(A){
     function weekClaimed() { try { return tdStore.getItem('tdc_week') === thisWeek(); } catch (e) { return true; } }
     function cgDoubleRoundCash() {
         if (cgRewardClaimed || !lastCash || cgWait('double')) return;
-        const reward = lastCash;
+        const reward = lastCash * 2;
         cgRequestVideoAd('rewarded', () => {
             if (cgRewardClaimed) return;
             cgRewardClaimed = true;
@@ -7144,7 +7380,7 @@ function arenaWorld(A){
             coins += reward;
             if (page === 'over') run.coins += reward;
             save(); saveX();
-            showToast(P2('🎉 اتضاعفت مكافأتك!', '🎉 Your reward was doubled!'));
+            showToast(P2('🎉 أرباحك ×3!', '🎉 Cash tripled!'));
             render();
         });
     }
@@ -7304,7 +7540,7 @@ function arenaWorld(A){
         state = 'menu';
     }
     function failRoom(err) { leaveRoom(err); go('party'); }
-    const roster = () => party.players.map(p => ({ id: p.id, name: p.name, col: p.col, style: p.style, wins: p.wins, pub: !!p.pub, team: p.team | 0, fid: party.public ? '' : p.fid }));
+    const roster = () => party.players.map(p => ({ id: p.id, name: p.name, col: p.col, style: p.style, tr: p.tr | 0, wins: p.wins, pub: !!p.pub, team: p.team | 0, fid: party.public ? '' : p.fid }));
     const sendTo = (c, m) => { try {
         if (c.open && !(m.t === 's' && c.dataChannel && c.dataChannel.bufferedAmount > 65536))
             c.send(m);
@@ -7401,7 +7637,7 @@ function arenaWorld(A){
                 pBusy = false;
                 if (!me_.ready) {
                     me_.ready = true;
-                    party.players = [{ id: 'host', name: pName, col: COL[5], style: carStyle, wins: 0, fid: myFid }];
+                    party.players = [{ id: 'host', name: pName, col: COL[5], style: carStyle, tr: trailSave.sel, wins: 0, fid: myFid }];
                     if (friends.length) startPresence();
                     return go('lobby');
                 }
@@ -7412,7 +7648,7 @@ function arenaWorld(A){
             const c = peer.connect(PRE + code, { serialization: 'json' });
             me_.host_ = c;
             c.on('open', () => { if (party === me_)
-                c.send({ t: 'hi', name: pName, style: carStyle, uid: myUid(), fid: myFid }); });
+                c.send({ t: 'hi', tr: trailSave.sel, name: pName, style: carStyle, uid: myUid(), fid: myFid }); });
             c.on('data', m => { if (party === me_) {
                 clearTimeout(timer);
                 stopConnCountdown();
@@ -7440,8 +7676,10 @@ function arenaWorld(A){
         if (seen.indexOf(uid) >= 0 || n >= INVITE_DAY) return;
         seen.push(uid);
         try { tdStore.setItem('tdc_inv', JSON.stringify({ day: today, n: n + 1, seen: seen.slice(-200) })); } catch (e) { return; }
-        coins += INVITE; save(); sfxChime([659.25, 783.99, 1046.5], 80, .3, .11);
-        showToast(P2('🎁 صاحبك دخل! +{m}', '🎁 Your friend joined! +{m}', { m: money(INVITE) }));
+        const bonus_ = tdStore.getItem('tdc_invx2') === '1' ? INVITE * 2 : INVITE;
+        tdStore.setItem('tdc_invx2', '0');
+        coins += bonus_; save(); sfxChime([659.25, 783.99, 1046.5], 80, .3, .11);
+        showToast(P2('🎁 صاحبك دخل! +{m}', '🎁 Your friend joined! +{m}', { m: money(bonus_) }));
     }
     setInterval(() => { if (page === 'gym' && gymUntil > Date.now() - 1500) go('gym'); }, 1000);
     function hostConn(c, me_, pub) {
@@ -7458,7 +7696,7 @@ function arenaWorld(A){
                     sendTo(c, { t: 'full' });
                     return;
                 }
-                pl = { id: c.peer, name: clean(m.name), col: freeCol(), style: STYLES.includes(m.style) ? m.style : 'hyper', wins: 0, pub, fid: pub || party.public ? '' : cleanId(m.fid) };
+                pl = { id: c.peer, name: clean(m.name), col: freeCol(), style: STYLES.includes(m.style) ? m.style : 'hyper', tr: m.tr | 0, wins: 0, pub, fid: pub || party.public ? '' : cleanId(m.fid) };
                 party.players.push(pl);
                 party.conns.set(pl.id, c);
                 if (!pub && !party.public) inviteReward(m.uid);
@@ -7479,6 +7717,7 @@ function arenaWorld(A){
                 return;
             if (m.t === 'car' && STYLES.includes(m.style)) {
                 pl.style = m.style;
+                pl.tr = m.tr | 0;
                 return lobbyChanged();
             }
             if (m.t === 'team' && !party.inRound)
@@ -7563,7 +7802,7 @@ function arenaWorld(A){
                     return;
                 const target = typeof slot === 'string' ? PRE + cleanRoomCode(slot) : PRE + 'pub-' + slot;
                 const c = peer.connect(target, { serialization: 'json' });
-                c.on('open', () => c.send({ t: 'hi', name: pName, style: carStyle }));
+                c.on('open', () => c.send({ t: 'hi', tr: trailSave.sel, name: pName, style: carStyle }));
                 c.on('data', m => {
                     if (me_) {
                         if (party === me_) {
@@ -7674,7 +7913,7 @@ function arenaWorld(A){
             const st = this.channel ? this.channel.presenceState() : {};
             return Object.keys(st).map(id => {
                 const m = st[id].reduce((a, b) => (b.ord || 0) > (a.ord || 0) ? b : a);
-                return { id, name: clean(m.name), style: m.carModel, ord: m.ord || 0, isReal: true };
+                return { id, name: clean(m.name), style: m.carModel, tr: m.tr | 0, ord: m.ord || 0, isReal: true };
             }).sort((a, b) => a.ord - b.ord || (a.id < b.id ? -1 : 1));
         }
         async joinMatchmaking(playerName, carModel) {
@@ -7705,7 +7944,7 @@ function arenaWorld(A){
                 if (this.channel === ch && this.party) this.onMembers();
             });
             ch.on('broadcast', { event: 'm' }, ({ payload }) => this.channel === ch && this.receive(payload));
-            const track = () => ch.track({ id: this.playerId, name: this.profile.name, carModel: this.profile.carModel, isReal: true, ord: this.ord });
+            const track = () => ch.track({ id: this.playerId, name: this.profile.name, carModel: this.profile.carModel, isReal: true, ord: this.ord, tr: trailSave.sel });
             await new Promise((ok, no) => {
                 const tm = setTimeout(() => no(new Error('timeout')), 7000);
                 ch.subscribe(status => {
@@ -7787,7 +8026,7 @@ function arenaWorld(A){
                 for (const c of cars)
                     if (!c.isBot && !list.some(m => m.id === c.pid)) dropCar(c);
             }
-            pt.startMsg = pt.startMsg || { t: 'start', theme, look: pt.look, teams: false, duel: false, players: cars.map(c => ({ id: c.pid, name: c.name, col: c.col, style: c.style, bot: c.isBot ? 1 : 0, lv: c.lv | 0, pub: true })) };
+            pt.startMsg = pt.startMsg || { t: 'start', theme, look: pt.look, teams: false, duel: false, players: cars.map(c => ({ id: c.pid, name: c.name, col: c.col, style: c.style, tr: c.tr | 0, bot: c.isBot ? 1 : 0, lv: c.lv | 0, pub: true })) };
             pt.snap = null;
         }
         demote() {
@@ -7805,12 +8044,12 @@ function arenaWorld(A){
             if (!others.length) return;
             this.yieldAt = Date.now();
             this.ord = Math.max(...others.map(m => m.ord)) + 1;
-            this.channel.track({ id: this.playerId, name: this.profile.name, carModel: this.profile.carModel, isReal: true, ord: this.ord });
+            this.channel.track({ id: this.playerId, name: this.profile.name, carModel: this.profile.carModel, isReal: true, ord: this.ord, tr: trailSave.sel });
         }
         // ---- the 4 engine hooks ----
         spawnRemoteCar(data) { // a real player entered: give him a seat (his car appears at the next round)
             const me_ = data.id === this.playerId;
-            this.party.players.push({ id: data.id, name: data.name, col: me_ ? COL[5] : freeCol(), style: STYLES.includes(data.style) ? data.style : 'hyper', wins: 0, pub: true, fid: '', isReal: true });
+            this.party.players.push({ id: data.id, name: data.name, col: me_ ? COL[5] : freeCol(), style: STYLES.includes(data.style) ? data.style : 'hyper', tr: data.tr | 0, wins: 0, pub: true, fid: '', isReal: true });
         }
         replaceBot(id) { // host side: the newcomer takes a bot's car right away
             const pt = this.party, sm = pt.startMsg;
@@ -7821,14 +8060,14 @@ function arenaWorld(A){
             const i = sm.players.findIndex(p => p.id === car.pid);
             if (i < 0) return;
             const old = car.pid;
-            sm.players[i] = { id, name: pl.name, col: car.col, style: pl.style, wins: 0, pub: true, team: car.team | 0 };
+            sm.players[i] = { id, name: pl.name, col: car.col, style: pl.style, tr: pl.tr | 0, wins: 0, pub: true, team: car.team | 0 };
             this.seat(car, sm.players[i]);
             this.down(null, { t: 'swap', old, p: sm.players[i] });
             this.down(id, Object.assign({}, sm, { late: true }));
         }
         seat(car, p) {
             if (p.bot) return Object.assign(car, { pid: p.id, name: p.name, lv: p.lv, isBot: true, bot: false, remote: true });
-            Object.assign(car, { pid: p.id, name: p.name, style: p.style, bot: false, isBot: false, remote: p.id !== this.playerId, pub: true, input: 0, steer: 0, nem: null, seen: Date.now() });
+            Object.assign(car, { pid: p.id, name: p.name, style: p.style, tr: p.tr | 0, bot: false, isBot: false, remote: p.id !== this.playerId, pub: true, input: 0, steer: 0, nem: null, seen: Date.now() });
         }
         updateRemoteCar(id, m) { // host side: apply what a remote player sent
             const pt = this.party;
@@ -7837,7 +8076,7 @@ function arenaWorld(A){
             if (!pl) return;
             const car = pt.inRound && cars.find(o => o.pid === id);
             if (car) car.seen = Date.now();
-            if (m.t === 'car' && STYLES.includes(m.style)) { pl.style = m.style; return lobbyChanged(); }
+            if (m.t === 'car' && STYLES.includes(m.style)) { pl.style = m.style; pl.tr = m.tr | 0; return lobbyChanged(); }
             if (!car) return;
             if (m.t === 'in') { this.inCount++; car.input = Math.max(-1, Math.min(1, +m.s || 0)); }
             if (m.t === 'k' && [0, 1, 2].includes(m.i)) castSkill(car, m.i);
@@ -7929,14 +8168,14 @@ function arenaWorld(A){
         pBusy = true;
         pErr = '';
         searchT0 = performance.now();
-        RT_WAIT = 2 + Math.floor(Math.random() * 3);
+        RT_WAIT = 2 + Math.floor(Math.random() * 2);
         go('party');
         const search = ++searchNo;
         let code = null, late = false;
         try {
             const join = network.joinMatchmaking(pName, carStyle);
             join.then(() => { if (late && !(party && party.rt === network)) network.close(); }, () => { });
-            code = await Promise.race([join, new Promise((_, no) => setTimeout(() => { late = true; no(new Error('timeout')); }, 4000))]);
+            code = await Promise.race([join, new Promise((_, no) => setTimeout(() => { late = true; no(new Error('timeout')); }, 3000))]);
         }
         catch (e) {
             console.warn('online:', e);
@@ -7946,7 +8185,7 @@ function arenaWorld(A){
             const here = pBusy && page === 'party' && !party;
             pBusy = false;
             if (here) {
-                showToast(P2('مفيش اتصال بالسيرفر — السباق ضد بوتات', 'Server unreachable — racing bots'));
+                showToast(P2('مفيش اتصال بالسيرفر — السباق شغال أوفلاين', 'Server unreachable — racing offline'));
                 enterRoom(botsOnly, '');
                 go('lobby');
             }
@@ -7976,7 +8215,7 @@ function arenaWorld(A){
         const real = party ? party.players : [{ name: pName }], n = Math.max(real.length, readyNow());
         return Array.from({ length: RT_MAX }, (_, i) => {
             const p = real[i], col = i < n ? '#00ff00' : 'rgba(255,255,255,.18)';
-            return `<div style="border:2px solid ${col};border-radius:10px;padding:5px 2px;text-align:center;font-weight:900;font-size:13px;overflow:hidden;white-space:nowrap;color:${i < n ? '#fff' : '#667'}"><div style="font-size:18px;color:${col}">${i < n ? '🟢 ' : ''}${i + 1}</div>${p ? nm(p.name) : i < n ? NAMES[1 + (i - 1) % (NAMES.length - 1)] : '…'}</div>`;
+            return `<div style="border:2px solid ${col};border-radius:10px;padding:5px 2px;text-align:center;font-weight:900;font-size:13px;overflow:hidden;white-space:nowrap;color:${i < n ? '#fff' : '#667'}"><div style="font-size:18px;color:${col}">${i < n ? '🟢 ' : ''}${i + 1}</div>${p ? nm(p.name) : i < n ? botNames()[(i * 7) % botNames().length] : '…'}</div>`;
         }).join('');
     }
     const slotsBox = () => `<div id="pt-slots" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:100%">${slotsHtml()}</div>`;
@@ -7984,7 +8223,7 @@ function arenaWorld(A){
     // same room without a server: 12 cars, the empty seats are bots
     const botsOnly = { playerId: 'me', offline: true, down() { }, up() { }, close() { }, yieldHost() { }, interval: () => 1 };
     function enterRoom(net, code) {
-        return party = { rt: net, host: !!net.offline, code, peer: null, conns: new Map(), players: [{ id: net.playerId, name: pName, col: COL[5], style: carStyle, wins: 0, pub: true, fid: '', isReal: true }], myId: net.playerId, inRound: false, results: null, seen: Date.now(), ready: true, public: true, count: searchT0 ? Math.max(1, waitLeft()) : RT_WAIT, host_: { open: true, send: m => net.up(m) }, recT: null, bRecT: null };
+        return party = { rt: net, host: !!net.offline, code, peer: null, conns: new Map(), players: [{ id: net.playerId, name: pName, col: COL[5], style: carStyle, tr: trailSave.sel, wins: 0, pub: true, fid: '', isReal: true }], myId: net.playerId, inRound: false, results: null, seen: Date.now(), ready: true, public: true, count: searchT0 ? Math.max(1, waitLeft()) : RT_WAIT, host_: { open: true, send: m => net.up(m) }, recT: null, bRecT: null };
     }
     // green dot (#00FF00) next to the name of a real connected player
     const REAL_DOT = '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#00FF00;margin-inline-end:4px;vertical-align:middle"></span>';
@@ -7992,12 +8231,14 @@ function arenaWorld(A){
         const p = project(c.x, rad(c) * 2.6, c.y);
         if (!p) return;
         const s = c.name;
-        text(s, p[0] + 6, p[1], 14, col);
+        g.save(); g.globalAlpha *= .6;
+        text(s, p[0] + 6, p[1], 10, col);
         const w = g.measureText(s).width;
         g.fillStyle = '#00FF00';
         g.beginPath();
         g.arc(p[0] + 6 - w / 2 - 8, p[1] - 5, 4.5, 0, 6.2832);
         g.fill();
+        g.restore();
     }
     const readyNow = () => { const real = party ? party.players.length : 1, done = party ? RT_WAIT - party.count : (performance.now() - searchT0) / 1000; return Math.min(RT_MAX, real + Math.floor((RT_MAX - real) * Math.max(0, Math.min(1, done / Math.max(1, RT_WAIT - 1))))); };
     const readyCount = readyNow;
@@ -8035,7 +8276,7 @@ function arenaWorld(A){
         camMode = 2; // same viewing angle for everybody (the camera button still works)
         cars = m.players.map((p, i) => {
             const bl = p.bot ? BOT_LV[p.lv] || BOT_LV[1] : null;
-            const c = { id: i, pid: p.id, name: p.name, bot: !!p.bot && party.host, lv: p.lv | 0, pub: !!p.pub, isBot: !!p.bot, remote: !p.bot && p.id !== party.myId, col: p.col, style: p.style, twoTone: '#f8fafc', skill: bl ? bl.skill : 1, aggr: bl ? bl.aggr : 1, input: 0, cd: [0, 0, 0], out: false, elimAt: 0, deathT: 0, seen: Date.now() };
+            const c = { id: i, pid: p.id, name: p.name, bot: !!p.bot && party.host, lv: p.lv | 0, pub: !!p.pub, isBot: !!p.bot, remote: !p.bot && p.id !== party.myId, col: p.col, style: p.style, tr: p.tr | 0, twoTone: '#f8fafc', skill: bl ? bl.skill : 1, aggr: bl ? bl.aggr : 1, input: 0, cd: [0, 0, 0], out: false, elimAt: 0, deathT: 0, seen: Date.now() };
             spawn(c);
             c.team = m.teams ? p.team | 0 : null;
             c.spec = !!p.spec;
@@ -8072,7 +8313,7 @@ function arenaWorld(A){
     }
     const BOT_LV = [{ skill: .3, aggr: .25 }, { skill: .62, aggr: .55 }, { skill: .93, aggr: .85 }]; // easy, medium, pro
     function botRoster(n) {
-        const names = NAMES.slice(1).sort(() => Math.random() - .5), taken = party.players.map(p => p.col), cols = COL.filter(c => !taken.includes(c));
+        const names = mixNames(botNames()), taken = party.players.map(p => p.col), cols = COL.filter(c => !taken.includes(c));
         return Array.from({ length: Math.max(0, n) }, (_, i) => ({ id: 'bot' + i, name: names[i % names.length], col: cols[i % cols.length] || COL[i % COL.length], style: STYLES[(i * 5 + 3) % STYLES.length], wins: 0, bot: 1, lv: Math.min(2, i % 3 + (maxCity >= 40 ? 2 : maxCity >= 20 ? 1 : 0)) }));
     }
     // party bots: run from bigger cars, go for the gold box, use shield / shockwave / nitro at the right moment
@@ -8240,7 +8481,7 @@ function arenaWorld(A){
         cast({ t: 'res', list, players: roster() });
         if (party.duel) lobbyChanged();
     }
-    const K = ['x', 'y', 'vx', 'vy', 'a', 'steer', 'grow', 'kills', 'score', 'dead', 'fall', 'shield', 'dash', 'charge', 'out', 'elimAt', 'bump'];
+    const K = ['x', 'y', 'vx', 'vy', 'a', 'steer', 'grow', 'kills', 'score', 'dead', 'fall', 'shield', 'dash', 'charge', 'out', 'elimAt', 'bump', 'smash'];
     setInterval(() => {
         if (!party || party.rt)
             return;
@@ -8429,6 +8670,7 @@ function arenaWorld(A){
                 c.y += (n.y - c.y) * k;
                 c.a += Math.atan2(Math.sin(n.a - c.a), Math.cos(n.a - c.a)) * k;
                 c.spin = (c.spin || 0) + Math.hypot(c.vx, c.vy) * dt / 14;
+                c.smash = Math.max(0, (c.smash || 0) - dt);
                 c.trail.push({ x: c.x - Math.cos(c.a) * rad(c), y: c.y - Math.sin(c.a) * rad(c) });
                 if (c.trail.length > 18)
                     c.trail.shift();
@@ -8454,9 +8696,9 @@ function arenaWorld(A){
     const mates = (a, b) => !!party && a.team != null && a.team === b.team;
     function shareMyCar() {
         if (!party) return;
-        if (!party.host) return sendTo(party.host_, { t: 'car', style: carStyle });
+        if (!party.host) return sendTo(party.host_, { t: 'car', style: carStyle, tr: trailSave.sel });
         const p = party.players.find(p => p.id === party.myId);
-        if (p) { p.style = carStyle; lobbyChanged(); }
+        if (p) { p.style = carStyle; p.tr = trailSave.sel; lobbyChanged(); }
     }
     // duel mode: two fighters, everyone else watches; the winner stays and the loser goes to the back of the line
     function duelLine() {
@@ -8515,10 +8757,11 @@ function arenaWorld(A){
         return `${doubleBtn()}<h2>👥 ${P2('الغرفة', 'Room')}</h2><div class="card" style="text-align:center"><div dir="ltr" style="font:900 30px system-ui;letter-spacing:6px;color:#ffd23f;user-select:text;-webkit-user-select:text">${party.code}</div><small>${party.players.length}/${MAX_P}${party.host ? ' · ' + P2('سيب اللعبة مفتوحة طول الدور', 'keep the game open during rounds') : ''}</small></div>
     <div id="pt-count" style="text-align:center;color:#39ff88">${countText()}</div>
     ${teamButtons()}
-    ${party.duel ? `<div class="card" style="text-align:center;color:#ffd23f;font-weight:900">🥊 ${P2('التحدي الجاي', 'Next duel')}: ${(party.host ? duelPair() : party.pair || []).map(n => nm(n)).join(' ⚔️ ') }${(party.host ? duelPair() : party.pair || []).length < 2 ? ' ⚔️ 🤖' : ''}<br><small>${P2('الكسبان يفضل، والخسران يتفرج', 'Winner stays, loser watches')}</small></div>` : ''}
+    ${party.duel ? `<div class="card" style="text-align:center;color:#ffd23f;font-weight:900">🥊 ${P2('التحدي الجاي', 'Next duel')}: ${(party.host ? duelPair() : party.pair || []).map(n => nm(n)).join(' ⚔️ ') }${(party.host ? duelPair() : party.pair || []).length < 2 ? ' ⚔️' : ''}<br><small>${P2('الكسبان يفضل، والخسران يتفرج', 'Winner stays, loser watches')}</small></div>` : ''}
     ${btn('pt_garage', P2('🚗 غيّر عربيتك (الغرفة هتفضل)', '🚗 Change your car'))}
     ${party.public ? '' : friendsCard()}
     ${btn('pt_share', P2('📤 ابعت رابط الدعوة لصحابك', '📤 Send invite link'))}
+    ${party.host && !party.public && cgAds() ? (tdStore.getItem('tdc_invx2') === '1' ? `<small>✔ ${P2('مكافأة الدعوة الجاية مضاعفة', 'Your next invite bonus is doubled')}</small>` : btn('ad_invite', '🎬 ' + P2('ضاعف مكافأة الدعوة', 'Double your invite bonus') + ' +' + money(INVITE * 2))) : ''}
     ${party.host && !party.public ? `<div class="card" style="text-align:center;color:#ffd23f">🎁 ${P2('خد {m} عن كل صاحب جديد يدخل (لحد {n} في اليوم)', 'Get {m} for each new friend who joins (up to {n} a day)', { m: money(INVITE), n: INVITE_DAY })}</div>` : ''}
     ${party.host && !party.public ? btn('pt_public', P2('🌍 افتحها للاعبين من برة', '🌍 Open to public players')) : ''}
     <div class="card">${rows(party.players.map(p => ({ id: p.id, h: () => `<span style="color:${party.teams ? TEAM_COL[p.team | 0] : COL.includes(p.col) ? p.col : '#fff'}">● ${nm(p.name)}${addBtn(p)}</span><span>🏆 ${+p.wins || 0}</span>` })))}</div>${startBtn}${btn('pt_leave', P2('خروج من الغرفة', 'Leave room'))}`;
@@ -8653,6 +8896,7 @@ ${apps.map((a, i) => `<a data-i="${i}" href="${a[2]}" target="_blank" rel="noope
             me_.on('error', e => { if (e && e.type === 'unavailable-id') me_.destroy(); });
             me_.on('disconnected', () => setTimeout(() => { if (!me_.destroyed && me_.disconnected) try { me_.reconnect(); } catch (_) { } }, 2000));
             me_.on('connection', c => c.on('data', m => {
+                if (m && m.t === 'stat') return onStat(m);
                 if (!m || m.t !== 'inv') return;
                 const f = friends.find(f => f.id === m.fid), code = cleanRoomCode(m.code);
                 if (!f || code.length !== 6) return; // only people on my list can reach me
@@ -8703,6 +8947,52 @@ ${apps.map((a, i) => `<a data-i="${i}" href="${a[2]}" target="_blank" rel="noope
         online[id] = ok;
         showToast(ok ? P2('✔ الدعوة اتبعتت', '✔ Invite sent') : P2('صاحبك مش فاتح اللعبة دلوقتي', 'Your friend does not have the game open'));
         refreshRoom();
+    }
+    const weekNo = () => Math.floor((Date.now() / 864e5 + 3) / 7);
+    let fw = { k: weekNo(), w: 0 };
+    try { fw = JSON.parse(tdStore.getItem('tdc_fw')) || fw; } catch (e) { }
+    const saveFw = () => { try { tdStore.setItem('tdc_fw', JSON.stringify(fw)); } catch (e) { } };
+    const friendWins = f => f.s && f.s.k === weekNo() ? f.s.w : 0;
+    function rollWeek() { // the leader of the finished week gets the crown prize once
+        if (fw.k === weekNo()) return;
+        const rivals = friends.filter(f => f.s && f.s.k === fw.k);
+        if (rivals.length && fw.w > 0 && rivals.every(f => fw.w > f.s.w)) {
+            coins += 1000;
+            save();
+            showToast('👑 ' + P2('أنت ملك الدريفت الأسبوع اللي فات! +{m}', 'You were Drift King last week! +{m}', { m: money(1000) }));
+        }
+        fw = { k: weekNo(), w: 0 };
+        saveFw();
+    }
+    const myStats = () => ({ k: fw.k, w: fw.w, c: maxCity + 1, car: carStyle });
+    function countWin() {
+        rollWeek();
+        const before = fw.w++;
+        saveFw();
+        const passed = friends.find(f => friendWins(f) >= before && friendWins(f) < fw.w);
+        if (passed) setTimeout(() => showToast('🏁 ' + P2('عديت صاحبك {v}! ابعتله تحدي', 'You passed {v}! Challenge them', { v: clean(passed.name) })), 1500);
+        askStats();
+    }
+    function askStats() {
+        rollWeek();
+        if (!friends.length) return;
+        startPresence();
+        setTimeout(() => friends.forEach(f => reach(f.id, { t: 'stat', fid: myFid, s: myStats() })), 1200);
+    }
+    function onStat(m) {
+        const f = friends.find(f => f.id === m.fid), x = m.s;
+        if (!f || !x) return;
+        f.s = { k: x.k | 0, w: Math.max(0, x.w | 0), c: Math.max(1, Math.min(100, x.c | 0)), car: STYLE_META[x.car] ? x.car : 'sedan' };
+        saveFriends();
+        if (!m.r) reach(f.id, { t: 'stat', fid: myFid, s: myStats(), r: 1 });
+        if (page === 'frank') render();
+    }
+    function rankHtml() {
+        const rows = friends.map(f => ({ id: f.id, n: clean(f.name), w: friendWins(f), c: f.s && f.s.c, car: f.s && f.s.car }));
+        rows.push({ me: 1, n: P2('أنت', 'YOU'), w: fw.w, c: maxCity + 1, car: carStyle });
+        rows.sort((a, b) => b.w - a.w || (b.me || 0) - (a.me || 0));
+        return `<div class="card">${rows.map((r, i) => `<div style="display:flex;align-items:center;gap:8px;padding:4px 0;${r.me ? 'color:#ffd23f;font-weight:900' : ''}"><span>${['🥇', '🥈', '🥉'][i] || i + 1}</span><span style="flex:1">${(STYLE_META[r.car] || {}).icon || '🚗'} ${r.n}${r.c ? ` <small>${t('cityWord')} ${r.c}</small>` : ''}</span><span>🏆 ${r.w}</span>${r.id ? `<button data-a="pt_finv:${r.id}" style="width:auto;padding:5px 10px">⚔️ ${P2('تحدّى', 'Challenge')}</button>` : ''}</div>`).join('')}</div>
+        <small style="text-align:center">${friends.length ? '' : P2('ادعو أصحابك علشان يظهروا هنا', 'Invite friends to see them here') + '<br>'}${P2('الفوز بيتحسب أسبوعياً • أول الترتيب ياخد 1000', 'Wins count weekly • the leader earns 1,000')}</small>${btn('invite_side', '📨 ' + P2('ادعو أصحابك ونافسهم', 'Invite friends and compete') + ' +' + money(INVITE))}`;
     }
     function friendsCard() {
         return '';
@@ -9064,6 +9354,7 @@ ${apps.map((a, i) => `<a data-i="${i}" href="${a[2]}" target="_blank" rel="noope
         o.stop(t + d + .05);
     }
     function endRound(win, names) {
+        if (win) countWin();
         fx = { win, names, t: 0, next: 0, sparks: [], rockets: [] };
         if (win)
             cgCall(g => g.happytime && g.happytime());
@@ -9172,7 +9463,6 @@ ${apps.map((a, i) => `<a data-i="${i}" href="${a[2]}" target="_blank" rel="noope
             loadPeer().catch(() => { }); }, 1200);
     } // gentle idle preload for instant friend room entry
     initCG().then(sdk => {
-        setTimeout(cgLoadInventory, 500);
         if (page === 'menu') render(); // show the reward buttons once the SDK is ready
         if (state === 'play')
             cgCall(g => g.gameplayStart && g.gameplayStart());

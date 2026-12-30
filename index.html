@@ -847,7 +847,7 @@ window.tdBoot.then(() => {
     const EASY_CITIES = 5;
     let party = null, roomTheme = null;
     const themeNow = () => roomTheme !== null && roomTheme !== void 0 ? roomTheme : (arena < 0 ? (city % TH.length) : arena);
-    const isEasyCity = () => theme < EASY_CITIES && mode !== 2 && !cup && !gym && roomTheme === null;
+    const isEasyCity = () => theme < 1 && mode !== 2 && !cup && !gym && roomTheme === null;
     // ---------- 5-minute cup ----------
     let cup = false, cupNext = false, savedMode = null;
     let cupTries = 0, cupEasy = false, cupStep = 0, gymResult = null;
@@ -1213,7 +1213,8 @@ window.tdBoot.then(() => {
     let tier = 0, state = 'menu', mode = 0, arena = -1, timeLeft = 90, cd = [0, 0, 0], picks = [], pickT = 4, xp = 0, paint = 0, owned = [1, 0, 0, 0, 0, 0];
     let ctrl = 1, vib = 1, daily = '', prog = [0, 0, 0], mlv = [0, 0, 0], run = { coins: 0, time: 0 }, held = { l: 0, r: 0 }, heldId = { l: null, r: null };
     let startCD = 0, startCDPrev = 0, goFlashT = 0;
-    const RUSH = 15, maxPicks = () => !party && !gym && run.time < RUSH ? 7 : 2;
+    const RUSH = 15, maxPicks = () => picks.length || (run.time >= boxAt ? (run.time < RUSH ? BOXES * 2 : BOXES) : 0), BEAST = 6, BOXES = 3, BOX_GAP = 5, BOX_LIFE = 6;
+    let boxShown = false, boxAt = 0, boxEnd = 0;
     let rushDone = false;
     let camMode = 2, showSpeedo = 1, carStyle = 'azure', ownedCars = ['sedan'], garageTab = 'cars';
     // ===== Exhaust & Drift Trails =====
@@ -1585,7 +1586,7 @@ window.tdBoot.then(() => {
             y = Math.sin(a) * r;
             n++;
         } while (n < 30 && cars.some(o => o !== c && !o.dead && Math.hypot(o.x - x, o.y - y) < 110));
-        Object.assign(c, { x, y, vx: 0, vy: 0, a: Math.atan2(-y, -x), grow: 0, kills: 0, score: 0, charge: 0, drift: 0, dash: 0, shield: 2, dead: 0, fall: 0, hitBy: null, hitT: 0, smash: 0, steer: 0, trail: [], think: 0, padCd: 0, mineCd: 0 });
+        Object.assign(c, { x, y, vx: 0, vy: 0, a: Math.atan2(-y, -x), grow: 0, kills: 0, score: 0, charge: 0, drift: 0, dash: 0, shield: 2, dead: 0, fall: 0, stun: 0, meT: 0, hitBy: null, hitT: 0, smash: 0, steer: 0, trail: [], think: 0, padCd: 0, mineCd: 0 });
     }
     function syncKoBanner() {
         const el = document.getElementById('ko-banner');
@@ -1770,6 +1771,9 @@ window.tdBoot.then(() => {
         picks = [{ x: -Math.min(edge * .3, 195), y: 0, k: 0 }, { x: Math.min(edge * .3, 195), y: 0, k: 0 }];
         barrels.push({ x: 240, y: -150 }, { x: -260, y: 160 });
         rushDone = false;
+        boxAt = 1;
+        boxShown = false;
+        picks = [];
         try {
             const n = tdStore.getItem('tdc_rounds');
             roundsPlayed = n !== null ? +n || 0 : (tdStore.getItem('tdc_played') || xp ? 3 : 0);
@@ -1782,6 +1786,16 @@ window.tdBoot.then(() => {
             botEase = roundsPlayed < 3 ? .7 : Math.min(1, .8 + (roundsPlayed - 3) * .1);
             if (theme < EASY_CITIES) botEase *= .92 + theme * .02;
         }
+        if (!party && !cup && !gym && theme >= 1) { // city 2 onwards: tough rivals only
+            botEase = 1;
+            for (const c of cars)
+                if (c.bot) {
+                    c.skill = .82 + Math.random() * .16;
+                    c.aggr = .8 + Math.random() * .2;
+                    c.pace = Math.max(c.pace || 0, 22);
+                    c.sharp = Math.min(c.sharp || 1, .7);
+                }
+        }
         for (const c of cars) if (c.bot) c.aggr *= botEase;
         if (mode === 2) {
             for (const c of cars)
@@ -1792,8 +1806,8 @@ window.tdBoot.then(() => {
         }
     }
     let rookieOn = false, roundsPlayed = 0, newbie = false, botEase = 1;
-    const rookie = () => rookieOn && !cup && !daily8 && !gym && !party && mode !== 2;
-    const rad = c => c.boss ? 54 : 18 + Math.min(c.grow, 10) * 2.1;
+    const rookie = () => rookieOn && theme < 1 && !cup && !daily8 && !gym && !party && mode !== 2;
+    const rad = c => c.boss ? 54 : (18 + Math.min(c.grow, 8) * 3.2) * (c.hunter ? 1.45 : 1);
     // Two golden grow boxes kept far apart in the arena at all times
     function spawnBoxAway(existing, fx, fy) {
         const minSep = Math.max(200, edge * .62);
@@ -1818,8 +1832,9 @@ window.tdBoot.then(() => {
         return best || { x: fx > 0 ? -edge * .36 : edge * .36, y: fy > 0 ? -edge * .22 : edge * .22, k: 0 };
     }
     function ensureTwoBoxes(fx, fy) {
-        picks = picks.filter(Boolean).slice(0, maxPicks());
-        while (picks.length < maxPicks()) {
+        picks = picks.filter(Boolean);
+        const want = maxPicks();
+        while (picks.length < want) {
             picks.push(spawnBoxAway(picks, fx || 0, fy || 0));
         }
     }
@@ -1829,7 +1844,7 @@ window.tdBoot.then(() => {
         picks = keep;
         ensureTwoBoxes(fx, fy);
     }
-    const mass = c => (1 + Math.min(c.grow, 10) * .22) * (c.bot || party ? 1 : 1 + up[2] * .08 + tier * .1 + (carMod.bumper === 3 ? .12 : carMod.bumper * .03));
+    const mass = c => (1 + Math.min(c.grow, 8) * .4) * (c.hunter ? 1.3 : 1) * (c.bot || party ? 1 : 1 + up[2] * .08 + tier * .1 + (carMod.bumper === 3 ? .12 : carMod.bumper * .03));
     const mult = c => c.kills >= 7 ? 10 : c.kills >= 4 ? 5 : c.kills >= 2 ? 3 : c.kills >= 1 ? 2 : 1;
     // input
     const keys = {};
@@ -2115,7 +2130,7 @@ window.tdBoot.then(() => {
                 huntT = Math.max(huntT, .4); // short breather so your knockout message shows first
             }
         huntT -= dt;
-        if (huntT > 0 || (!party && (cupEasy || rookie())))
+        if (huntT > 0)
             return;
         for (const h of humans) {
             if (!hunted(h) || cars.some(c => c.hunter && c.prey === h))
@@ -2134,6 +2149,10 @@ window.tdBoot.then(() => {
             if (!c)
                 continue;
             c.hunter = c.hunted = true;
+            c.pro = true;
+            c.skill = .98;
+            c.lv = 2;
+            c.ramAt = run.time + 1.5;
             c.prey = h;
             c.think = 0;
             delete c.doomAt;
@@ -2145,7 +2164,7 @@ window.tdBoot.then(() => {
         }
     }
     function think(c, dt) {
-        if (c.doomAt && mode !== 1 && (isEasyCity() || cupEasy) && run.time >= c.doomAt) { // loses control and flies off
+        if (doomed(c)) { // loses control and flies off
             const a = Math.atan2(c.y, c.x), d = Math.atan2(Math.sin(a - c.a), Math.cos(a - c.a));
             c.a += d * Math.min(1, dt * 6);
             c.steer = 0;
@@ -2211,9 +2230,176 @@ window.tdBoot.then(() => {
         const easy = isEasyCity(), hotStart = run.time < 30;
         const rushPick = pk && picks.includes(pk) && Math.abs(d) < .28 && Math.hypot(pk.x - c.x, pk.y - c.y) < 360;
         const rushCar = t && !t.dead && Math.abs(d) < .22 && Math.hypot(t.x - c.x, t.y - c.y) < 290;
-        if (!danger && (rushPick || rushCar) && !(rookie() && t === me) && c.charge > (hotStart ? .24 : easy ? .38 : .28) && Math.random() < (hotStart ? Math.max(c.skill, .62) : c.skill) * dt * (hotStart ? 7.5 : easy ? 3.5 : 6.2))
+        if (run.time >= CALM_T && !danger && (rushPick || rushCar) && !(rookie() && t === me) && c.charge > (hotStart ? .24 : easy ? .38 : .28) && Math.random() < (hotStart ? Math.max(c.skill, .62) : c.skill) * dt * (hotStart ? 7.5 : easy ? 3.5 : 6.2))
             release(c);
         c.charge = Math.min(1, c.charge + dt * (hotStart ? .34 : easy ? .18 : .24) * Math.max(c.skill, hotStart ? .55 : 0));
+    }
+    // ===== Bot survival AI: roles, 75% edge escape, calm first 10 seconds =====
+    const EDGE_WARN = .75, CALM_T = 0, PRO_BOTS = 5;
+    function botRoles() {
+        const bots = cars.filter(c => c.bot && !c.boss);
+        if (!bots.some(c => c.safeUntil === undefined))
+            return;
+        let pros = bots.filter(c => c.pro).length;
+        for (const c of bots.filter(c => c.safeUntil === undefined).sort(() => Math.random() - .5)) {
+            c.pro = pros < PRO_BOTS;
+            if (c.pro) {
+                pros++;
+                c.skill = Math.max(c.skill, .9);
+                c.lv = 2;
+            }
+            if (party && (arena < 0 ? city : arena) >= 1) {
+                c.skill = Math.max(c.skill, .88);
+                c.aggr = Math.max(c.aggr, .85);
+                c.lv = 2;
+            }
+            c.safeUntil = c.pro ? total() - 15 : 20 + Math.random() * 20;
+            c.proCd = 0;
+        }
+    }
+    const steerTo = (c, want) => { c.steer = Math.max(-1, Math.min(1, Math.atan2(Math.sin(want - c.a), Math.cos(want - c.a)) * 3)); };
+    const doomed = c => c.doomAt && !c.pro && mode !== 1 && (isEasyCity() || cupEasy) && run.time >= Math.max(c.doomAt, c.safeUntil || 0);
+    // one rival each: bots fight in separate pairs, and only the closest bot goes for each box
+    function pairBots() {
+        const free = cars.filter(c => c.bot && !c.boss && !c.dead && !c.out && !c.hunter && !(c.foe && !c.foe.dead && !c.foe.out && cars.includes(c.foe)));
+        while (free.length > 1) {
+            const a = free.shift();
+            let k = -1, bd = 1e9;
+            free.forEach((o, i) => { const d = Math.hypot(o.x - a.x, o.y - a.y); if (!mates(a, o) && d < bd) { bd = d; k = i; } });
+            if (k < 0)
+                continue;
+            const b = free.splice(k, 1)[0];
+            a.foe = b;
+            b.foe = a;
+        }
+        if (free.length) // odd one out takes the nearest car
+            free[0].foe = cars.filter(o => o !== free[0] && !o.dead && !o.out && !mates(free[0], o)).sort((x, y) => Math.hypot(x.x - free[0].x, x.y - free[0].y) - Math.hypot(y.x - free[0].x, y.y - free[0].y))[0] || null;
+        for (const c of cars) { // boxes are out: every bot races to the nearest one (the challenger stays on you)
+            c.box = null;
+            if (c.bot && !c.boss && !c.hunter)
+                for (const q of picks)
+                    if (!c.box || Math.hypot(q.x - c.x, q.y - c.y) < Math.hypot(c.box.x - c.x, c.box.y - c.y))
+                        c.box = q;
+        }
+    }
+    function challengerRam(c) {
+        const p = c.prey;
+        if (!c.hunter || !p || p.dead || c.stun > 0 || run.time < c.ramAt || Math.hypot(c.x, c.y) > edge * EDGE_WARN)
+            return;
+        const dx = p.x - c.x, dy = p.y - c.y;
+        const gap = Math.hypot(dx, dy) || 1;
+        if (gap < rad(c) + rad(p) + 8) { // touching: bump you away, bounce back, then charge again
+            const nx = dx / gap, ny = dy / gap, k = p.shield > 0 ? 0 : 340;
+            p.vx += nx * k;
+            p.vy += ny * k;
+            c.vx = -nx * 320;
+            c.vy = -ny * 320;
+            c.stun = .25;
+            c.ramAt = run.time + 1.1;
+            if (p === me && !(party && c.remote))
+                shake = Math.max(shake, 12);
+            burst(c.x + nx * rad(c), c.y + ny * rad(c), '#ff2e4d', 16);
+            return;
+        }
+        if (Math.hypot(dx, dy) > 440 || Math.abs(Math.atan2(Math.sin(Math.atan2(dy, dx) - c.a), Math.cos(Math.atan2(dy, dx) - c.a))) > .45)
+            return;
+        c.ramAt = run.time + 1.6;
+        c.vx += Math.cos(c.a) * 520;
+        c.vy += Math.sin(c.a) * 520;
+        c.dash = .5;
+        burst(c.x, c.y, '#ff2e4d', 18);
+    }
+    // your hit sends the challenger flying
+    function launchRival(o) {
+        if (o.stun > 0)
+            return;
+        const dx = o.x - me.x, dy = o.y - me.y, d = Math.hypot(dx, dy) || 1;
+        o.vx = dx / d * 950;
+        o.vy = dy / d * 950;
+        o.stun = .7;
+        o.shield = 0;
+        o.hitBy = me;
+        o.hitT = 3;
+        shake = Math.max(shake, 24);
+        burst(o.x, o.y, '#ffd23f', 40);
+        waves.push({ x: o.x, y: o.y, t: 0, p: 1, col: '#ffd23f' });
+        tone(90, 30, .35, 'sine', .2);
+    }
+    function botGuard(c, dt) { // runs after think()/botSmart(), so it overrides any chase
+        c.proCd -= dt;
+        challengerRam(c);
+        if (gym || c.boss || c.stun > 0 || doomed(c))
+            return;
+        const d = Math.hypot(c.x, c.y) || 1, ahead = Math.hypot(c.x + c.vx * .3, c.y + c.vy * .3);
+        if (d > edge * EDGE_WARN || ahead > edge * .84) {
+            const home = Math.atan2(-c.y, -c.x);
+            steerTo(c, home);
+            c.a += c.steer * 1.6 * dt; // sharper turn while escaping
+            const nx = c.x / d, ny = c.y / d, out = c.vx * nx + c.vy * ny;
+            if (out > 0) { // brake the outward slide
+                const k = out * Math.min(1, dt * (c.pro ? 4 : 2.5));
+                c.vx -= nx * k;
+                c.vy -= ny * k;
+            }
+            // nitro only once the nose points inward, otherwise it would throw the bot off
+            if (Math.abs(Math.atan2(Math.sin(home - c.a), Math.cos(home - c.a))) < .5 && (c.escCd || 0) <= run.time) {
+                c.escCd = run.time + (c.pro ? 2 : 3.5);
+                c.vx += Math.cos(c.a) * 300;
+                c.vy += Math.sin(c.a) * 300;
+                c.dash = .4;
+                burst(c.x, c.y, '#ff2e88', 10);
+            }
+        }
+        else if (!c.hunter) {
+            const foe = c.foe && !c.foe.dead && !c.foe.out ? c.foe : null;
+            if (c.box) {
+                const to = Math.atan2(c.box.y - c.y, c.box.x - c.x);
+                steerTo(c, to);
+                if (run.time < RUSH && (c.rushCd || 0) <= run.time && Math.abs(Math.atan2(Math.sin(to - c.a), Math.cos(to - c.a))) < .3) {
+                    c.rushCd = run.time + 2.5;
+                    c.vx += Math.cos(c.a) * 280;
+                    c.vy += Math.sin(c.a) * 280;
+                    c.dash = .35;
+                }
+            }
+            else if (run.time < CALM_T) { // each bot keeps to its own slice of the arena
+                const a = c.id / cars.length * 6.2832 + run.time * .25, r = edge * .5;
+                steerTo(c, Math.atan2(Math.sin(a) * r - c.y, Math.cos(a) * r - c.x));
+            }
+            else if (foe) {
+                c.target = foe;
+                steerTo(c, Math.atan2(foe.y + foe.vy * .2 - c.y, foe.x + foe.vx * .2 - c.x));
+            }
+        }
+    }
+    // protected bots can't be pushed off by other bots or hazards; a hit from the real player still counts
+    function botRail(c, dt) {
+        if (c.meT > 0) {
+            c.meT -= dt;
+            return;
+        }
+        if (gym || !c.bot || c.boss || c.dead || c.out || run.time >= c.safeUntil)
+            return;
+        const d = Math.hypot(c.x, c.y);
+        if (d > edge * .9) {
+            const nx = c.x / d, ny = c.y / d, out = Math.max(0, c.vx * nx + c.vy * ny);
+            c.x = nx * edge * .9;
+            c.y = ny * edge * .9;
+            c.vx -= nx * (out * 1.3 + 60);
+            c.vy -= ny * (out * 1.3 + 60);
+        }
+    }
+    function proShield(c) { // strong hit near the edge
+        if (!c.pro || c.dead || c.proCd > 0 || c.stun > 0)
+            return;
+        const d = Math.hypot(c.x, c.y) || 1, nx = c.x / d, ny = c.y / d, out = c.vx * nx + c.vy * ny;
+        if (d > edge * .6 && out > 180) {
+            c.shield = 2;
+            c.proCd = 9;
+            c.vx -= nx * out;
+            c.vy -= ny * out;
+            burst(c.x, c.y, '#29e7ff', 18);
+        }
     }
     function update(dt) {
         hint -= dt;
@@ -2380,6 +2566,8 @@ window.tdBoot.then(() => {
                 }
             }
         }
+        botRoles();
+        pairBots();
         pickHunters(dt);
         for (const c of cars) {
             if (c.dead) {
@@ -2405,6 +2593,7 @@ window.tdBoot.then(() => {
                 think(c, dt);
                 if (party && party.inRound && c.cd)
                     botSmart(c, dt);
+                botGuard(c, dt);
             }
             else {
                 const k = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0);
@@ -2418,13 +2607,17 @@ window.tdBoot.then(() => {
                 const lim = dt * (s && s * c.steer >= 0 ? 7 : 14); // ease into a turn, straighten quickly
                 c.steer += Math.max(-lim, Math.min(lim, s - c.steer));
             }
+            if (c.stun > 0) {
+                c.stun -= dt;
+                c.steer = 0;
+            }
             c.a += c.steer * (c.bot || party ? 3.4 : 3.4 + up[1] * .1) * dt;
             const cs = Math.cos(c.a), sn = Math.sin(c.a);
             let f = c.vx * cs + c.vy * sn, l = -c.vx * sn + c.vy * cs;
             const easy = isEasyCity();
             const hot = run.time < 30;
             const mBoost = c === me && !party ? ((carMod.spd | 0) * 18 + (carMod.exhaust >= 2 ? 6 : 0)) : 0;
-            const top = c.boss ? 150 : (c.bot ? (hot ? (easy || cupEasy ? 198 + c.skill * 42 : cup ? 255 + c.skill * 34 : 228 + c.skill * 48) : (easy || cupEasy ? 160 + c.skill * 38 : cup ? 222 + c.skill * 30 : 190 + c.skill * 45)) + (party ? 0 : c.pace || 0) : party ? 252 : (easy ? 262 : 245) + up[0] * 8 + tier * 8 + mBoost) - Math.min(c.grow, 10) * 4;
+            const top = c.boss ? 150 : (c.bot ? (hot ? (easy || cupEasy ? 198 + c.skill * 42 : cup ? 255 + c.skill * 34 : 228 + c.skill * 48) : (easy || cupEasy ? 160 + c.skill * 38 : cup ? 222 + c.skill * 30 : 190 + c.skill * 45)) + (party ? 0 : c.pace || 0) : party ? 252 : (easy ? 262 : 245) + up[0] * 8 + tier * 8 + mBoost) - Math.min(c.grow, 8) * 2;
             const accK = c === me && !party ? (3 + (carMod.acc | 0) * .65) : 3;
             // gym chaser never gets left behind: he speeds up when you pull away
             const chase = c.hunter && c.prey ? (Math.hypot(c.prey.x - c.x, c.prey.y - c.y) > 160 ? 1.3 : 1.08) : 1;
@@ -2437,8 +2630,10 @@ window.tdBoot.then(() => {
                 if (skids.length > 380)
                     skids.shift();
             }
-            c.vx = f * cs - l * sn;
-            c.vy = f * sn + l * cs;
+            if (!(c.stun > 0)) {
+                c.vx = f * cs - l * sn;
+                c.vy = f * sn + l * cs;
+            }
             if (c.padCd <= 0 && PADS.some(([px, py]) => Math.hypot(px, py) < edge - 20 && Math.hypot(c.x - px, c.y - py) < 48)) {
                 c.vx = cs * 560;
                 c.vy = sn * 560;
@@ -2491,21 +2686,28 @@ window.tdBoot.then(() => {
                 const easy = isEasyCity();
                 const pa = a.shield > 0 ? 0 : imp / ma * (b === me && vipOn('titan') ? 1.6 : 1) * (b.dash > 0 ? 1.7 : 1) * (a.dash > 0 ? .3 : 1) * (gym ? (a === me ? 1 : 1.05) : cupEasy ? (a === me ? .2 : 2) : easy ? (a === me ? .45 : 1.5) : 1);
                 const pb = b.shield > 0 ? 0 : imp / mb * (a === me && vipOn('titan') ? 1.6 : 1) * (a.dash > 0 ? 1.7 : 1) * (b.dash > 0 ? .3 : 1) * (gym ? (b === me ? 1 : 1.05) : cupEasy ? (b === me ? .2 : 2) : easy ? (b === me ? .45 : 1.5) : 1);
-                const soft = mates(a, b) ? .25 : 1;
+                const ramA = a.grow >= BEAST ? 1.5 : 1, ramB = b.grow >= BEAST ? 1.5 : 1;
+                const soft = mates(a, b) ? .25 : run.time < CALM_T && a.bot && b.bot ? .35 : 1;
                 const newA = rookie() ? (a === me ? .4 : b === me ? 1.5 : 1) : 1, newB = rookie() ? (b === me ? .4 : a === me ? 1.5 : 1) : 1;
-                a.vx -= dx * pa * soft * newA;
-                a.vy -= dy * pa * soft * newA;
-                b.vx += dx * pb * soft * newB;
-                b.vy += dy * pb * soft * newB;
-                if (soft === 1) {
+                a.vx -= dx * pa * soft * newA * ramB;
+                a.vy -= dy * pa * soft * newA * ramB;
+                b.vx += dx * pb * soft * newB * ramA;
+                b.vy += dy * pb * soft * newB * ramA;
+                if (!mates(a, b)) {
                     a.hitBy = b;
                     b.hitBy = a;
                     a.hitT = b.hitT = 3;
                 }
                 if (a === me || b === me) { // counts only when you drive into the rival, not when it runs into you
                     const o = a === me ? b : a, ox = o.x - me.x, oy = o.y - me.y;
-                    if ((ox * me.vx + oy * me.vy) / (Math.hypot(ox, oy) || 1) > 110) o.meT = 2;
+                    if ((ox * me.vx + oy * me.vy) / (Math.hypot(ox, oy) || 1) > 110) {
+                        o.meT = 2;
+                        if (o.hunter && o.prey === me)
+                            launchRival(o);
+                    }
                 }
+                proShield(a);
+                proShield(b);
                 if (rel > 140) {
                     const p = Math.min(1, (rel - 140) / 520), mine = a === me || b === me;
                     a.bump = Math.max(a.bump || 0, .4 + p * .6);
@@ -2513,7 +2715,7 @@ window.tdBoot.then(() => {
                     impact(a.x + dx * rad(a), a.y + dy * rad(a), p, (a === me ? b : a).col, mine);
                 }
             }
-        if (run.time < (rookie() ? 75 : !party && !cup && !gym && mode !== 2 && roundsPlayed < 6 ? 35 : 3) && !me.dead) { // first 45 seconds: a soft rail keeps a new player in
+        if ((safeCity() || run.time < (rookie() ? 75 : !party && !cup && !gym && mode !== 2 && roundsPlayed < 6 && theme < 1 ? 35 : 3)) && !me.dead) { // first 45 seconds: a soft rail keeps a new player in
             const d = Math.hypot(me.x, me.y);
             if (d > edge * .9) {
                 const nx = me.x / d, ny = me.y / d, out = Math.max(0, me.vx * nx + me.vy * ny);
@@ -2521,9 +2723,10 @@ window.tdBoot.then(() => {
                 me.vx -= nx * (out * 1.3 + 50); me.vy -= ny * (out * 1.3 + 50);
             }
         }
+        for (const c of cars) botRail(c, dt);
         if (gym) for (const c of cars) { // a gym rival never falls on its own
             if (c === me || c.dead || c.out) continue;
-            if (c.meT > 0) { c.meT -= dt; continue; }
+            if (c.meT > 0) continue;
             const d = Math.hypot(c.x, c.y);
             if (d > edge * .84) {
                 const nx = c.x / d, ny = c.y / d, out = Math.max(0, c.vx * nx + c.vy * ny);
@@ -2660,8 +2863,10 @@ window.tdBoot.then(() => {
         }
         parts = parts.filter(p => p.t > 0);
     }
+    const beastCar = () => cars.reduce((b, c) => !c.boss && !c.out && !c.dead && c.grow > 0 && (!b || c.grow > b.grow || (c.grow === b.grow && c.score > b.score)) ? c : b, null);
+    const safeCity = () => !cup && !gym && mode !== 2 && (party ? (arena < 0 ? city : arena) === 0 && cars.every(c => c === me || c.isBot) : theme === 0);
     function rankedCars() {
-        return cars.filter(c => !c.boss).sort((a, b) => {
+        const list = cars.filter(c => !c.boss).sort((a, b) => {
             const ao = a.out ? 1 : 0, bo = b.out ? 1 : 0;
             if (ao !== bo)
                 return ao - bo;
@@ -2676,6 +2881,7 @@ window.tdBoot.then(() => {
                 return bk - ak;
             return (b.kills - a.kills) || (b.score - a.score) || (a === me ? -1 : b === me ? 1 : 0);
         });
+        return over && me && !me.out && safeCity() ? [me, ...list.filter(c => c !== me)] : list;
     }
     function finish() {
         try { tdStore.setItem('tdc_played', '1'); } catch (e) { }
@@ -2930,6 +3136,14 @@ window.tdBoot.then(() => {
                 continue;
             taker.grow = Math.min(cupEasy && taker !== me ? 1 : 10, taker.grow + 1);
             taker.score += 50;
+            if (taker.grow === BEAST) {
+                msg = '👹 ' + P2('{n} بقى وحش!', '{n} IS A BEAST!', { n: nm(taker.name) });
+                msgT = 2.4;
+                shake = 16;
+                sfxChime([196, 261.63, 392, 523.25], 70, .3, .11);
+                burst(taker.x, taker.y, '#ff2e4d', 40);
+                waves.push({ x: taker.x, y: taker.y, t: 0, p: 1, col: '#ff2e4d' });
+            }
             if (taker === me && !party) {
                 const n = mode === 2 ? 20 : 10;
                 coins += n;
@@ -2947,10 +3161,25 @@ window.tdBoot.then(() => {
             if (taker === me || maxPicks() === 2)
                 if (taker === me) texts.push({ x: p.x, y: p.y, s: '💪 +1', t: 1.1 });
             burst(p.x, p.y, '#ffd23f', 30);
-            const others = picks.filter((_, j) => j !== i);
-            picks[i] = spawnBoxAway(others, p.x, p.y);
+            picks.splice(i, 1);
+            if (!picks.length) {
+                boxAt = run.time + (run.time < RUSH ? 1 : BOX_GAP);
+                boxShown = false;
+            }
+        }
+        if (boxShown && picks.length && run.time > boxEnd) { // nobody grabbed them in time
+            picks = [];
+            boxAt = run.time + BOX_GAP;
+            boxShown = false;
         }
         ensureTwoBoxes(0, 0);
+        if (picks.length && !boxShown) {
+            boxShown = true;
+            boxEnd = run.time + BOX_LIFE;
+            msg = '📦 ' + P2('صناديق! اخطف واكبر', 'BOXES! Grab & grow');
+            msgT = 1.4;
+            sfxChime([659.25, 987.77], 60, .2, .08);
+        }
     }
     function text(s, x, y, size, col, al) { g.font = `900 ${size}px system-ui,sans-serif`; g.textAlign = al || 'center'; g.fillStyle = col || '#eef2ff'; g.fillText(s, x, y); }
     // ---------- Classic Crisp 3D WebGL Renderer ----------
@@ -5722,6 +5951,8 @@ function arenaWorld(A){
             // It does not claim that a bot is a human player.
             if (party && !party.rt && state === 'play' && !over && c !== me)
                 label((c.isBot ? '' : '🟢 ') + c.name, c.x, rad(c) * 2.6, c.y, 14, '#39ff88');
+            if (state === 'play' && !over && c === beastCar())
+                label('👹', c.x, rad(c) * 3.6, c.y, 30);
             if (c === king)
                 label('👑', c.x, rad(c) * 2, c.y, 26);
         }
@@ -6365,8 +6596,8 @@ function arenaWorld(A){
                 acEl.textContent = `${alive}/${mainCars.length}`;
             const list = q('alive-list');
             if (list) {
-                const rk = rankedCars();
-                const html = rk.map((c, i) => `<div class="arow ${i < 3 ? 'r' + (i + 1) : ''} ${c.kills > 0 ? 'killer' : ''} ${c === me ? 'me' : ''} ${(mode === 1 ? c.dead : c.out) ? 'dead' : ''}"><span class="ark">${i + 1}</span><span class="adot" style="background:#00ff00;color:#00ff00"></span><span class="aname">${nm(c.name)}</span>${c.kills > 0 ? `<span class="ak">🔥★${c.kills}</span>` : ''}</div>`).join('');
+                const top = beastCar(), ranked = rankedCars(), rk = top ? [top, ...ranked.filter(c => c !== top)] : ranked;
+                const html = rk.map((c, i) => `<div class="arow ${i < 3 ? 'r' + (i + 1) : ''} ${c.kills > 0 ? 'killer' : ''} ${c === me ? 'me' : ''} ${(mode === 1 ? c.dead : c.out) ? 'dead' : ''}"><span class="ark">${i + 1}</span><span class="adot" style="background:#00ff00;color:#00ff00"></span><span class="aname">${c === top ? '👹 ' : ''}${nm(c.name)}</span>${c.kills > 0 ? `<span class="ak">🔥★${c.kills}</span>` : ''}</div>`).join('');
                 if (list._h !== html) {
                     const y = list.scrollTop;
                     list.innerHTML = html;
@@ -8334,6 +8565,8 @@ function arenaWorld(A){
                 threat = o;
         }
         const out = Math.hypot(c.x, c.y) / edge, react = dt * [.8, 2.4, 7][lv];
+        if (run.time < CALM_T)
+            return;
         if (threat && c.cd[2] <= 0 && Math.random() < react)
             castSkill(c, 2);
         if (c.cd[1] <= 0 && (near.length >= 3 || (near.length && out > .6)) && Math.random() < react * .7)

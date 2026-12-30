@@ -767,6 +767,13 @@ body.in-cockpit #ui #mirbar{display:flex}
 </script>
 <script>
 window.tdBoot.then(() => {
+    // weak or 32-bit phones start in low-power mode
+    const WEAK = (navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4 || /armv7|armv8l|i686/i.test(navigator.platform || '');
+    if (WEAK) {
+        const st = document.createElement('style');
+        st.textContent = '*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important}';
+        document.head.appendChild(st);
+    }
     var _a, _b, _c, _d;
     const cv = document.getElementById('c'), g = cv.getContext('2d');
     const R = 720, FALL = .965; // FALL = inner side of the coloured rim
@@ -1559,10 +1566,10 @@ window.tdBoot.then(() => {
         document.body.appendChild(el);
         setTimeout(() => el.remove(), 2300);
     }
-    const gv = document.getElementById('g'), gl = gv.getContext('webgl', { antialias: true, powerPreference: 'high-performance' });
-    let lowQSize = false;
+    const gv = document.getElementById('g'), gl = gv.getContext('webgl', { antialias: !WEAK, powerPreference: 'high-performance' });
+    let lowQSize = WEAK;
     function size(low) { if (low === true)
-        lowQSize = true; const d = Math.min(devicePixelRatio || 1, lowQSize ? 1 : 1.5); const vv = window.visualViewport; W = Math.max(1, Math.round(vv ? vv.width : innerWidth)); H = Math.max(1, Math.round(vv ? vv.height : innerHeight)); if (TD.rot) [W, H] = [H, W]; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); gv.width = W * d; gv.height = H * d; }
+        lowQSize = true; const d = WEAK ? .75 : Math.min(devicePixelRatio || 1, lowQSize ? 1 : 1.5); const vv = window.visualViewport; W = Math.max(1, Math.round(vv ? vv.width : innerWidth)); H = Math.max(1, Math.round(vv ? vv.height : innerHeight)); if (TD.rot) [W, H] = [H, W]; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); gv.width = W * d; gv.height = H * d; }
     addEventListener('resize', () => size());
     addEventListener('orientationchange', () => setTimeout(() => size(), 120));
     if (window.visualViewport)
@@ -7196,7 +7203,7 @@ function arenaWorld(A){
         carSfx();
     }
     // low-power mode: switches itself on when the phone can't keep up
-    let lowQ = false, slowFor = 0, prevNow = 0;
+    let lowQ = WEAK, slowFor = 0, prevNow = 0;
     function loop(now) {
         requestAnimationFrame(loop);
         const gap = now - prevNow;
@@ -7622,12 +7629,141 @@ function arenaWorld(A){
     const clean = s => String(s || '').replace(/[<>&"'`\\]/g, '').trim().slice(0, 12) || 'Player';
     const cleanRoomCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
     function loadScript(src, ms) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = true; const fail = () => { s.remove(); no(); }; const t_ = setTimeout(fail, ms || 5000); s.onload = () => { clearTimeout(t_); ok(); }; s.onerror = () => { clearTimeout(t_); fail(); }; document.head.appendChild(s); }); }
+    // Private rooms are relayed through Supabase Realtime, so friends on different networks can connect.
+    // RelayPeer offers the small part of the PeerJS interface the game uses.
+    class Emitter {
+        constructor() { this.h = {}; }
+        on(e, f) { (this.h[e] = this.h[e] || []).push(f); return this; }
+        emit(e, v) { for (const f of this.h[e] || []) try { f(v); } catch (x) { console.error(x); } }
+    }
+    class RelayConn extends Emitter {
+        constructor(owner, peer, cid) {
+            super();
+            Object.assign(this, { owner, peer, cid, open: false, lastS: 0, lastIn: 0, inVal: null });
+        }
+        send(m) {
+            if (!this.open) return;
+            const now = performance.now();
+            // stay inside the server's message budget
+            if (m && m.t === 's') {
+                if (now - this.lastS < Math.max(100, 40 * this.owner.conns.size)) return;
+                this.lastS = now;
+            }
+            if (m && m.t === 'in') {
+                const v = Math.round((+m.s || 0) * 10) / 10, age = now - this.lastIn;
+                if (age < 100 || (v === this.inVal && age < 1000)) return;
+                this.lastIn = now;
+                this.inVal = v;
+            }
+            this.owner.post(this.peer, this.cid, 'data', m);
+        }
+        close(silent) {
+            if (!this.owner.conns.has(this.cid)) return;
+            if (!silent && this.open) this.owner.post(this.peer, this.cid, 'close');
+            this.open = false;
+            this.owner.conns.delete(this.cid);
+            clearTimeout(this.lost);
+            this.emit('close');
+        }
+    }
+    class RelayPeer extends Emitter {
+        constructor(id) {
+            super();
+            this.id = typeof id === 'string' ? id : 'tdc-g-' + Math.random().toString(36).slice(2, 12);
+            this.conns = new Map();
+            this.chans = new Map();
+            this.destroyed = false;
+            this.disconnected = false;
+            this.client = window.supabase.createClient(network.SUPABASE_URL, network.SUPABASE_KEY, { auth: { persistSession: false }, realtime: { params: { eventsPerSecond: 50 } } });
+            this.join(this.id).ready.then(() => { if (!this.destroyed) this.emit('open', this.id); },
+                () => { if (!this.destroyed) this.emit('error', { type: 'network' }); });
+        }
+        // one channel per peer id: its owner listens on it and announces presence
+        join(id) {
+            let e = this.chans.get(id);
+            if (e) return e;
+            const mine = id === this.id;
+            const ch = this.client.channel('tdcp:' + id, { config: { broadcast: { self: false }, presence: { key: this.id } } });
+            e = { ch, synced: false };
+            this.chans.set(id, e);
+            if (mine) ch.on('broadcast', { event: 'm' }, ({ payload }) => this.receive(payload));
+            ch.on('presence', { event: 'sync' }, () => {
+                e.synced = true;
+                const here = ch.presenceState()[id];
+                for (const c of this.conns.values()) {
+                    if (c.peer !== id) continue;
+                    clearTimeout(c.lost);
+                    // the other phone may sleep for a moment (sharing the code): wait before dropping it
+                    if (!here) c.lost = setTimeout(() => c.close(true), 25000);
+                }
+            });
+            e.ready = new Promise((ok, no) => {
+                const tm = setTimeout(no, 9000);
+                ch.subscribe(st => {
+                    if (st !== 'SUBSCRIBED') return;
+                    clearTimeout(tm);
+                    if (mine) ch.track({ id });
+                    ok();
+                });
+            });
+            return e;
+        }
+        post(to, cid, k, d) {
+            const e = this.chans.get(to);
+            if (e && !this.destroyed) e.ch.send({ type: 'broadcast', event: 'm', payload: { from: this.id, to, cid, k, d } });
+        }
+        connect(target) {
+            const c = new RelayConn(this, target, Math.random().toString(36).slice(2, 10));
+            this.conns.set(c.cid, c);
+            const e = this.join(target);
+            e.ready.then(() => new Promise((ok, no) => {
+                const end = Date.now() + 6000;
+                const look = () => e.ch.presenceState()[target] ? ok() : Date.now() > end || this.destroyed ? no() : setTimeout(look, 150);
+                look();
+            })).then(() => {
+                let tries = 0;
+                const hello = () => {
+                    if (c.open || this.destroyed || !this.conns.has(c.cid)) return;
+                    if (++tries > 5) return c.emit('error', { type: 'peer-unavailable' });
+                    this.post(target, c.cid, 'conn');
+                    setTimeout(hello, 1500);
+                };
+                hello();
+            }).catch(() => { if (this.destroyed) return; c.emit('error', { type: 'peer-unavailable' }); this.emit('error', { type: 'peer-unavailable' }); });
+            return c;
+        }
+        receive(p) {
+            if (this.destroyed || !p || p.to !== this.id || typeof p.from !== 'string') return;
+            let c = this.conns.get(p.cid);
+            if (p.k === 'conn') {
+                if (c) { if (c.open) this.post(c.peer, c.cid, 'ack'); return; }
+                c = new RelayConn(this, p.from, p.cid);
+                this.conns.set(c.cid, c);
+                this.join(p.from).ready.then(() => {
+                    if (this.destroyed) return;
+                    this.emit('connection', c);
+                    c.open = true;
+                    this.post(c.peer, c.cid, 'ack');
+                    c.emit('open');
+                }, () => this.conns.delete(p.cid));
+                return;
+            }
+            if (!c || c.peer !== p.from) return;
+            if (p.k === 'ack') { if (!c.open) { c.open = true; c.emit('open'); } }
+            else if (p.k === 'data') c.emit('data', p.d);
+            else if (p.k === 'close') c.close(true);
+        }
+        reconnect() { this.disconnected = false; }
+        destroy() {
+            if (this.destroyed) return;
+            for (const c of [...this.conns.values()]) c.close();
+            this.destroyed = true;
+            // let the goodbye messages leave before closing the socket
+            setTimeout(() => this.client.removeAllChannels(), 300);
+        }
+    }
     function loadPeer() {
-        if (window.Peer)
-            return Promise.resolve();
-        if (!peerLoadP)
-            peerLoadP = loadScript(PEER_SRC, 4500).catch(() => loadScript('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', 5000)).catch(e => { peerLoadP = null; throw e; });
-        return peerLoadP;
+        return network.load().then(() => { window.Peer = RelayPeer; });
     }
     function cgCall(fn) { try {
         if (cgReady && cgSDK && cgSDK.game)

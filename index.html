@@ -232,7 +232,10 @@ small{display:block;font-weight:600;color:#cbd5f5;font-size:12px}
   display:grid;place-items:center;font-size:16px;
 }
 
-/* Bottom-center sleek optional speedometer gauge (toggled in Settings, hidden inside cockpit) */
+/* In cockpit view, use the car dashboard gauges instead of the floating HUD speedometer. */
+body.in-cockpit #speedo{display:none!important}
+
+/* Bottom-center always-visible speedometer gauge */
 #speedo{
   position:absolute;
   bottom:max(14px,env(safe-area-inset-bottom));
@@ -246,7 +249,6 @@ small{display:block;font-weight:600;color:#cbd5f5;font-size:12px}
   pointer-events:none;
   box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 12px rgba(41,231,255,.16);
 }
-body.in-cockpit:not(.cockpit-clean) #speedo{display:none!important}
 body.cockpit-clean #alive-list{display:none!important}
 #sp-bar{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:3px}
 #sp-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#10d99f,#29e7ff,#ff2e88)}
@@ -1413,7 +1415,7 @@ window.tdBoot.then(() => {
             if (arena > maxCity)
                 arena = -1;
             camMode = o.hv ? Math.min(3, Math.max(0, +o.camMode || 0)) : 2;
-            showSpeedo = (_d = o.showSpeedo) !== null && _d !== void 0 ? _d : 1;
+            showSpeedo = 1; // Always show the speedometer for every player
             if (Array.isArray(o.ownedCars))
                 ownedCars = [...new Set(['sedan', ...o.ownedCars.filter(s => STYLES.includes(s))])];
             if (STYLES.includes(o.carStyle)) {
@@ -6586,7 +6588,7 @@ function arenaWorld(A){
         <button data-a="mute" title="${t('sound')} (M)" aria-label="${t('sound')}">${muted ? '🔇' : '🔊'}</button>
         <button data-a="pause" title="${P2('إيقاف', 'Pause')}" aria-label="${P2('إيقاف', 'Pause')}">⏸</button>
       </div>
-      <div id="speedo" ${showSpeedo ? '' : 'hidden'}>
+      <div id="speedo">
         <div id="sp-bar"><div id="sp-fill"></div></div>
         <div id="sp-val">0</div>
         <div id="sp-unit">KM/H</div>
@@ -6808,8 +6810,8 @@ function arenaWorld(A){
         const fill = q('energy-fill');
         if (fill)
             fill.style.width = Math.max(0, Math.min(100, (timeLeft / total()) * 100)) + '%';
-        // Live optional speedometer
-        if (showSpeedo) {
+        // Live always-visible speedometer
+        {
             const kmh = Math.min(399, Math.round(Math.hypot(me.vx, me.vy) * 0.68));
             const sv = q('sp-val');
             if (sv)
@@ -7003,7 +7005,7 @@ function arenaWorld(A){
             return render();
         }
         if (a === 'speedo') {
-            showSpeedo = showSpeedo ? 0 : 1;
+            showSpeedo = 1;
             saveX();
             return render();
         }

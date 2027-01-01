@@ -1296,6 +1296,7 @@ window.tdBoot.then(() => {
     }
     function sfxClick() { tone(520, 660, .045, 'sine', .028); }
     let boss = null, bossT = 90, barrels = [], mines = [], zones = [];
+    let monsterT = 0;
     const ZONE = [['❄ ICE', '#bfefff'], ['🏜 SAND', '#d9a441'], ['⏩ BOOST', '#39ff88'], ['⛔ BUMPER', '#ff5d8f'], ['🛢 OIL', '#8b5cf6']];
     const PADS = [[260, -40], [-280, 20], [180, 260], [-140, -270]];
     const MINE_POS = [[165, 155], [-210, -135], [225, -190], [-185, 220], [95, -215]];
@@ -1547,7 +1548,8 @@ window.tdBoot.then(() => {
         const acc = Math.min(100, Math.round(30 + (m.acc | 0) * 11 + u[3] * 4 + tr * 4 + (m.exhaust >= 2 ? 3 : 0)));
         const grp = Math.min(100, Math.round(38 + u[1] * 7 + (m.stance | 0) * 10 + (m.spoil >= 2 ? 6 : m.spoil === 1 ? 3 : 0)));
         const arm = Math.min(100, Math.round(35 + u[2] * 9 + (m.bumper === 3 ? 16 : m.bumper * 4) + tr * 6));
-        return { spd, acc, grp, arm };
+        const cap = v => Math.min(100, v);
+        return { spd: cap(spd + eqLv('engine') * 7), acc: cap(acc + eqLv('nitro') * 7), grp: cap(grp + eqLv('tires') * 8), arm: cap(arm + eqLv('armor') * 8) };
     }
     function applyMyMod(c) {
         if (!c)
@@ -1872,6 +1874,9 @@ window.tdBoot.then(() => {
         boss = null;
         bossT = Infinity;
         bossBeaten = false;
+        resetAddons();
+        resetWeather();
+        resetPowers();
         newStars = 0;
         newPrize = false;
         tut = 0;
@@ -1919,6 +1924,7 @@ window.tdBoot.then(() => {
             cars.push(c);
             spawn(c);
         }
+        hubStart();
         if (beastCity())
             bossT = 3;
         if (cupEasy) {
@@ -2020,7 +2026,7 @@ window.tdBoot.then(() => {
     }
     let rookieOn = false, roundsPlayed = 0, newbie = false, botEase = 1;
     const rookie = () => rookieOn && theme < 1 && !cup && !daily8 && !gym && !party && mode !== 2;
-    const rad = c => c.boss ? 54 : (18 + Math.min(c.grow, 8) * 3.2) * (c.hunter ? 1.45 : 1);
+    const rad = c => c.boss ? 54 : (monsterT > 0 && c === me ? 1.9 : 1) * (18 + Math.min(c.grow, 8) * 3.2) * (c.hunter ? 1.45 : 1);
     // Two golden grow boxes kept far apart in the arena at all times
     function spawnBoxAway(existing, fx, fy) {
         const minSep = Math.max(200, edge * .62);
@@ -2057,7 +2063,7 @@ window.tdBoot.then(() => {
         picks = keep;
         ensureTwoBoxes(fx, fy);
     }
-    const mass = c => (c === me && !party && !cup && !gym && mode !== 2 && run.time < 15 ? 1.8 : 1) * (1 + Math.min(c.grow, 8) * .4) * (c.hunter ? 1.3 : 1) * (c.bot || party ? 1 : 1 + up[2] * .08 + tier * .1 + (carMod.bumper === 3 ? .12 : carMod.bumper * .03));
+    const mass = c => (monsterT > 0 && c === me ? 2.6 : 1) * (c === me && !party && !cup && !gym && mode !== 2 && run.time < 15 ? 1.8 : 1) * (1 + Math.min(c.grow, 8) * .4) * (c.hunter ? 1.3 : 1) * (c.bot || party ? 1 : 1 + up[2] * .08 + tier * .1 + (carMod.bumper === 3 ? .12 : carMod.bumper * .03) + eqLv('armor') * .07);
     const mult = c => c.kills >= 7 ? 10 : c.kills >= 4 ? 5 : c.kills >= 2 ? 3 : c.kills >= 1 ? 2 : 1;
     // input
     const keys = {};
@@ -2837,7 +2843,7 @@ window.tdBoot.then(() => {
                 tone(300, 900, .5, 'triangle');
             }
             const frac = Math.max(0, timeLeft) / total();
-            const targetR = Math.max(180, (gym ? 470 : R) * ((theme < 3 && !cup && !gym && !party && mode !== 2) ? 1.14 : 1) * (theme === 2 ? .88 : 1) * (.22 + .78 * Math.pow(frac, 1.1)));
+            const targetR = Math.max(180, (gym ? 470 : R) * ((theme < 3 && !cup && !gym && !party && mode !== 2) ? 1.14 : 1) * (theme === 2 ? .88 : 1) * (.22 + .78 * Math.pow(frac, 1.1))) * (chaos === 1 ? .74 : 1);
             const closing = !party && !gym && timeLeft <= 30 ? .86 : 1;
             edge += (targetR * closing - edge) * Math.min(1, dt * 1.6);
             const step = Math.floor((total() - timeLeft) / 15);
@@ -2976,18 +2982,18 @@ window.tdBoot.then(() => {
                 c.stun -= dt;
                 c.steer = 0;
             }
-            c.a += c.steer * (c.bot || party ? 3.4 : 3.4 + up[1] * .1) * dt;
+            c.a += c.steer * (c.bot || party ? 3.4 : 3.4 + up[1] * .1 + eqLv('tires') * .12) * dt;
             const cs = Math.cos(c.a), sn = Math.sin(c.a);
             let f = c.vx * cs + c.vy * sn, l = -c.vx * sn + c.vy * cs;
             const easy = isEasyCity();
             const hot = run.time < 30;
-            const mBoost = c === me && !party ? ((carMod.spd | 0) * 18 + (carMod.exhaust >= 2 ? 6 : 0)) : 0;
+            const mBoost = c === me && !party ? ((carMod.spd | 0) * 18 + (carMod.exhaust >= 2 ? 6 : 0)) + eqLv('engine') * 12 : 0;
             const top = c.boss ? 150 : (c.bot ? (hot ? (easy || cupEasy ? 198 + c.skill * 42 : cup ? 255 + c.skill * 34 : 228 + c.skill * 48) : (easy || cupEasy ? 160 + c.skill * 38 : cup ? 222 + c.skill * 30 : 190 + c.skill * 45)) + (party ? 0 : c.pace || 0) : party ? 252 : (easy ? 262 : 245) + up[0] * 8 + tier * 8 + mBoost) - Math.min(c.grow, 8) * 2;
             const accK = c === me && !party ? (3 + (carMod.acc | 0) * .65) : 3;
             // gym chaser never gets left behind: he speeds up when you pull away
             const chase = c.hunter && c.prey ? (Math.hypot(c.prey.x - c.x, c.prey.y - c.y) > 160 ? 1.3 : 1.08) : 1;
             f += (top * chase * (c.bot ? botEase : 1) - f) * Math.min(1, dt * (f > top * chase ? 2.2 : accK));
-            const gBonus = c === me && !party ? ((carMod.stance | 0) * .35 + (carMod.spoil >= 2 ? .25 : 0)) : 0;
+            const gBonus = c === me && !party ? ((carMod.stance | 0) * .35 + (carMod.spoil >= 2 ? .25 : 0)) + eqLv('tires') * .2 : 0;
             let gripK = 1;
             for (const z of zones) {
                 const zx = c.x - z.x, zy = c.y - z.y, zd = Math.hypot(zx, zy) || 1;
@@ -3007,7 +3013,7 @@ window.tdBoot.then(() => {
                     else f += 240 * dt;
                 }
             }
-            l *= Math.exp(-dt * ((Math.abs(c.steer) > .45 ? TH[theme].dg : TH[theme].grip) + gBonus) * gripK);
+            l *= Math.exp(-dt * ((Math.abs(c.steer) > .45 ? TH[theme].dg : TH[theme].grip) + gBonus) * gripK * (c.boss ? 1 : wxGrip()));
             if (Math.abs(l) > 55) {
                 const r = rad(c);
                 skids.push({ x: c.x - cs * r * .6, y: c.y - sn * r * .6, a: Math.atan2(c.vy, c.vx), t: 2.5 });
@@ -3071,10 +3077,10 @@ window.tdBoot.then(() => {
                 const pa = a.shield > 0 ? 0 : imp / ma * (b === me && vipOn('titan') ? 1.6 : 1) * (b.dash > 0 ? 1.7 : 1) * (a.dash > 0 ? .3 : 1) * (gym ? (a === me ? 1 : 1.05) : cupEasy ? (a === me ? .2 : 2) : easy ? (a === me ? .45 : 1.5) : 1);
                 const pb = b.shield > 0 ? 0 : imp / mb * (a === me && vipOn('titan') ? 1.6 : 1) * (a.dash > 0 ? 1.7 : 1) * (b.dash > 0 ? .3 : 1) * (gym ? (b === me ? 1 : 1.05) : cupEasy ? (b === me ? .2 : 2) : easy ? (b === me ? .45 : 1.5) : 1);
                 const ramA = a.grow >= BEAST ? 1.5 : 1, ramB = b.grow >= BEAST ? 1.5 : 1;
-                const soft = mates(a, b) ? .25 : run.time < CALM_T && a.bot && b.bot ? .35 : 1;
+                const soft = (mates(a, b) ? .25 : run.time < CALM_T && a.bot && b.bot ? .35 : 1) * hubHit();
                 const newA = rookie() ? (a === me ? .4 : b === me ? 1.5 : 1) : 1, newB = rookie() ? (b === me ? .4 : a === me ? 1.5 : 1) : 1;
                 const power = Math.min(1, .6 + .04 * up.reduce((t, v) => t + v, 0)), heavy = solo() && theme >= 3;
-                const rage = party ? 1 : (run.rage > 0 ? 1.8 : 1) * (1 + .15 * (run.tier || 0)); // RAMPAGE: the player's hits land much harder
+                const rage = party ? 1 : (run.rage > 0 ? 1.8 : 1) * (1 + .15 * (run.tier || 0)) * (coreOn('ram') ? 1.2 : 1); // RAMPAGE: the player's hits land much harder
                 const hvA = (heavy && a.bot && b === me ? power : 1) * (b === me ? rage : 1), hvB = (heavy && b.bot && a === me ? power : 1) * (a === me ? rage : 1);
                 const nearEdge = c => !party && c === me && rel < 320 && Math.hypot(c.x, c.y) > edge * .75 ? .65 : 1;
                 const sfA = nearEdge(a), sfB = nearEdge(b);
@@ -3097,6 +3103,7 @@ window.tdBoot.then(() => {
                             launchRival(o);
                     }
                 }
+                addonHit(a, b, rel, dx, dy);
                 proShield(a);
                 proShield(b);
                 if ((a === me || b === me) && rel > (run.hard || 0)) run.hard = rel;
@@ -3127,6 +3134,8 @@ window.tdBoot.then(() => {
                 me.vx -= nx * (out * 1.3 + 50); me.vy -= ny * (out * 1.3 + 50);
             }
         }
+        addonTick(dt);
+        if (startCD <= 0) { buddyTick(dt); powerTick(dt); }
         for (const c of cars) botRail(c, dt);
         if (msgT > 1) msgT = 1;
         if (msgT <= 0 && run.q && run.q.length) { msg = run.q.shift(); msgT = 1; }
@@ -3181,6 +3190,7 @@ window.tdBoot.then(() => {
             shake = Math.max(shake, 8);
             [392, 523, 659].forEach((f, i) => tone(f, f * 1.5, .18 + i * .08, 'triangle', .08));
         }
+        hubGuard();
         if (solo() && theme >= 3) for (const c of cars) { // from city 4 a rival saves itself from the first push (twice from city 20)
             if (!c.bot || c.boss || c.dead || c.out) continue;
             const d = Math.hypot(c.x, c.y);
@@ -3205,7 +3215,7 @@ window.tdBoot.then(() => {
             }
         }
         for (const c of cars) {
-            if (c.dead || c.out || c.air > 0 || Math.hypot(c.x, c.y) <= edge * FALL)
+            if (c.dead || c.out || c.air > 0 || (!c.koed && Math.hypot(c.x, c.y) <= edge * FALL))
                 continue;
             c.dead = 2.5;
             c.fall = 0;
@@ -3227,6 +3237,8 @@ window.tdBoot.then(() => {
                 c.deathT = run.time;
             }
             burst(c.x, c.y, c.col, 30);
+            dropLoot(c);
+            if (c !== me && c.hitBy === me && c.hitT > 0) addRage(35);
             waves.push({ x: c.x, y: c.y, t: 0, p: 1, col: c.col });
             boom(c.x, c.y, c.col, 1, c === me || (c.hitBy === me && c.hitT > 0));
             if (c.hitBy && c.hitT > 0) c.hitBy.smash = 2.5;
@@ -3314,6 +3326,7 @@ window.tdBoot.then(() => {
                 ev = null;
                 cars = cars.filter(o => o !== c);
             }
+            if (c.cb) bossDown();
             if (c === boss) {
                 if (k === me) {
                     coins += 200;
@@ -3349,7 +3362,7 @@ window.tdBoot.then(() => {
             // In Classic/Hard modes: as soon as 3 or fewer cars remain alive, close the round & qualify Top 3!
             if ((mode !== 1 || (party && party.duel)) && !over) {
                 const left = cars.filter(o => !o.boss && !o.out).length;
-                if (left <= (party || cup || gym ? 1 : 3) && !(beastCity() && !bossBeaten && !me.out))
+                if (left <= (party || cup || gym ? 1 : 3) && !(beastCity() && !bossBeaten && !me.out) && !cityBoss())
                     finish();
             }
         }
@@ -3408,6 +3421,7 @@ window.tdBoot.then(() => {
             partyResults();
             return;
         }
+        if (cb && !cb.done) { cb.done = true; me.out = false; cars = cars.filter(o => o !== cb.car); boss = null; }
         const rk = rankedCars();
         roundPodium = rk.slice(0, 3);
         myPlace = Math.max(1, rk.indexOf(me) + 1);
@@ -3447,6 +3461,7 @@ window.tdBoot.then(() => {
             run.vip = extraCash;
         }
         if (qualified) {
+            wheelPending = !party;
             const bonusCoins = myPlace === 1 ? 150 : myPlace === 2 ? 100 : 75;
             coins += bonusCoins;
             run.coins += bonusCoins;
@@ -3484,7 +3499,7 @@ window.tdBoot.then(() => {
             return;
         }
         if (i === 0) {
-            const p = (560 + up[3] * 15) * (vipOn('phantom') ? 1.15 : vipOn('cyber') ? 1.1 : 1);
+            const p = (560 + up[3] * 15 + eqLv('nitro') * 55) * (vipOn('phantom') ? 1.15 : vipOn('cyber') ? 1.1 : 1);
             me.vx += Math.cos(me.a) * p;
             me.vy += Math.sin(me.a) * p;
             me.dash = .6;
@@ -3532,7 +3547,7 @@ window.tdBoot.then(() => {
         }
         run.time += dt;
         for (let i = 0; i < 3; i++)
-            cd[i] = Math.max(0, cd[i] - dt);
+            cd[i] = Math.max(0, cd[i] - dt * hubCd(i));
         if (party)
             for (const c of cars)
                 if (c.remote || c.bot)
@@ -4025,7 +4040,7 @@ window.tdBoot.then(() => {
         const junk = sid === 'rusty' || sid === 'clunker' || sid === 'scrap';
         const ownPaint = PRO[sid] && !(c === me && (paint !== 0 || trophy >= 0)) ? PRO[sid][1] : OWN[sid] && (junk || c === me) && !(c === me && (paint !== 0 || trophy >= 0)) ? OWN[sid] : basePaint;
         const vk = vipKind(c);
-        const col = vk ? { phantom: '#16171d', titan: '#3a4452', golden: '#ffc61a', cyber: '#1d2740' }[vk] : shade(ownPaint, COVER[st] ? Math.max(1, fin.k) : fin.k), bSpec = vk === 'phantom' ? .1 : vk === 'golden' ? 1.4 : junk ? .08 : fin.s, tt = c.twoTone || '#f8fafc';
+        const col = vk ? { phantom: '#16171d', titan: '#3a4452', golden: '#ffc61a', cyber: '#1d2740' }[vk] : c === me && rareCol() ? rareCol() : shade(ownPaint, COVER[st] ? Math.max(1, fin.k) : fin.k), bSpec = vk === 'phantom' ? .1 : vk === 'golden' ? 1.4 : junk ? .08 : fin.s, tt = c.twoTone || '#f8fafc';
         const tintO = TINT_OPTS[md.tint | 0] || TINT_OPTS[0];
         const stO = STANCE_OPTS[md.stance | 0] || STANCE_OPTS[0];
         const neonC = vk ? vipColor(vk) : (NEON_OPTS[md.neon | 0] || NEON_OPTS[0]).c;
@@ -4197,6 +4212,7 @@ window.tdBoot.then(() => {
                 part(-1.24, 1.24, 0, .24, .04, hw * 1.8, acc, .3, 1);
             }
         }
+        if (c === me) lootParts(part);
         // VIP cars: unique body parts
         if (vk) {
             const hw = d.bw[0], wx0 = d.wheel[0], wr0 = d.wheel[1], top = d.roof[0][1];
@@ -6083,6 +6099,9 @@ function arenaWorld(A){
         }
         drawEvent();
         drawAura();
+        drawDrops();
+        drawDrone();
+        drawPowers();
         // Blue circular boost pads with white triple stripes
         for (const [px, py] of PADS) {
             if (Math.hypot(px, py) > edge - 30)
@@ -7156,16 +7175,13 @@ function arenaWorld(A){
             cls += ' clear home';
             const lg = league(), weekBtn = weekClaimed() ? '' : btn('week_reward', lg[1] + ' ' + P2('جايزة الأسبوع', 'Weekly prize') + ' +' + money(lg[4]));
             const item = (a, k) => btn(a, ICON[a] + '<span>' + t(k) + '</span>');
-            h = `<div class="col"><h1 dir="ltr">TURBO DRIFT<br>ONLINE</h1><small style="text-align:center">${lg[1]} ${P2(lg[2], lg[3])}${lg[5] ? ' • ' + lg[5] : ''}</small>${wallet}
-    ${cgAds() && !party ? `<div class="row">${btn('ad_power', powerNext ? '⚡ ✔ ' + (powerNext === 'big' ? P2('عربية أكبر', 'Bigger car') : P2('نيترو بلا حدود', 'Endless nitro')) : '🎬 ' + P2('صندوق القوة', 'Mystery power-up'), '', !!powerNext)}${daily === today() ? '' : btn('ad_daily', '🎬 ' + P2('اجمع +{m}', 'Get +{m}', { m: money(300) }))}</div>` : ''}
-    
-    <div class="row">${btn('events', '🏆 ' + P2('البطولات والتحديات', 'Events'), champOpen() || cupState().open ? 'big' : '')}${btn('frank', '🤝 ' + P2('ترتيب الأصحاب', 'Friends Rank'))}</div>
-    <div class="row">${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound'))}${btn('langsMenu', '🌐 ' + curLangMeta.name)}${btn('daily', '🎁 ' + t('daily') + ' +' + money(100), '', daily === today())}${weekBtn}${btn('invite_side', '📨 +' + money(INVITE))}</div></div>
+            h = `<div class="chips">${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound'))}${btn('langsMenu', '🌐 ' + curLangMeta.name)}</div><div class="col"><h1 dir="ltr">TURBO DRIFT<br>ONLINE</h1><small style="text-align:center">${lg[1]} ${P2(lg[2], lg[3])}${lg[5] ? ' • ' + lg[5] : ''}</small>${wallet}
+    ${hubMenu()}</div>
     <div class="col">${btn('mode' + (mode + 1) % 3, '🎮 ' + t('m' + mode) + ' ▾')}
     ${btn('cities', `${WORLDS[Math.floor((arena < 0 ? city : arena) / 10)].i} ${t('cityWord')} ${(arena < 0 ? city : arena) + 1}/100 • ${cityName(arena < 0 ? city : arena)}<small>${worldLabel(Math.floor((arena < 0 ? city : arena) / 10))} • ${t('unlocked')} ${maxCity + 1}/100</small>`)}
     <button data-a="play" class="big" style="font-size:min(30px,calc(13 * var(--vh,1vh)))!important;padding:min(20px,calc(5.5 * var(--vh,1vh))) 8px!important">${L[lang].play}</button>
     <button data-a="rooms" class="alt">👥 ${P2('العب مع أصحابك', 'Play with friends')}</button>
-    <div class="menu-grid">${item('garage', 'garage')}${item('missions', 'missions')}${item('settings', 'settings')}${item('help', 'help')}</div>
+    <div class="menu-grid six">${item('garage', 'garage')}${item('missions', 'missions')}${item('settings', 'settings')}${item('help', 'help')}${btn('news', '<i>✨</i><span>' + P2('إيه الجديد', "What's New") + '</span>')}${btn('career', '<i>🎖</i><span>' + P2('إنجازاتي', 'Career') + '</span>')}</div>
 </div>`;
         }
         if (page === 'events')
@@ -7194,7 +7210,7 @@ function arenaWorld(A){
                 const byAd = !ow && adMod(cat, i);
                 return `<button data-a="mod_${cat}_${i}" class="gchip ${on ? 'sel' : ''}" style="opacity:${ow ? 1 : can ? .96 : .62};border-color:${on ? '#29e7ff' : can ? '#ffd23f' : 'rgba(148,163,184,.25)'}">${sw || ''}<span>${mName(o)}</span><small style="color:${ow ? (on ? '#34d399' : '#94a3b8') : can ? '#ffd23f' : '#94a3b8'}">${ow ? (on ? '★ ✔' : '✔') : byAd ? '🎬' : money(o.p)}</small></button>`;
             };
-            const tabs = `<div class="gtabs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button data-a="gtab_cars" class="${garageTab === 'cars' ? 'sel' : ''}">🚗 ${P2('العربيات', 'Cars')}</button><button data-a="gtab_tune" class="${garageTab === 'tune' ? 'sel' : ''}">🔧 ${P2('التطوير', 'Tune')}</button><button data-a="gtab_vip" class="${garageTab === 'vip' ? 'sel' : ''}">👑 VIP</button></div>`;
+            const tabs = `<div class="gtabs" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button data-a="gtab_loot" class="${garageTab === 'loot' ? 'sel' : ''}">🧰 ${P2('القطع', 'Loot')}</button><button data-a="gtab_cars" class="${garageTab === 'cars' ? 'sel' : ''}">🚗 ${P2('العربيات', 'Cars')}</button><button data-a="gtab_tune" class="${garageTab === 'tune' ? 'sel' : ''}">🔧 ${P2('التطوير', 'Tune')}</button><button data-a="gtab_vip" class="${garageTab === 'vip' ? 'sel' : ''}">👑 VIP</button></div>`;
             const SPEC = { italia: [650, 1400], silver: [520, 1450], ronin: [440, 1500], nile: [130, 1250], runner: [100, 950], rusty: [55, 1100], clunker: [40, 800], scrap: [70, 1600], azure: [420, 1400], viper: [480, 1450], grand: [635, 2150], royal: [600, 2700], gold: [1100, 1500], sedan: [90, 1050], beetle: [60, 840], hatch: [105, 920], wagon: [120, 1350], pickup: [140, 1600], van: [95, 1500], vintage: [45, 900], brass: [24, 750], roadster: [85, 1000], muscle: [425, 1700], wedge: [320, 1250], suv: [380, 2300], police: [370, 1950], ev: [350, 1850], tesla: [670, 2160], gclass: [585, 2500], cyber: [845, 3100], concept: [900, 1600], formula: [1000, 800], lambo: [770, 1575], bugatti: [1500, 1995], hyper: [1600, 1400] };
             const [bhp, kg] = (PRO[carStyle] ? [PRO[carStyle][5], PRO[carStyle][6]] : SPEC[carStyle] || SPEC.sedan), hp = Math.round(bhp * (1 + (carMod.spd | 0) * .06 + (carMod.acc | 0) * .04)), vmax = Math.round(Math.min(480, 62 * Math.pow(hp, .29))), zero = Math.max(1.9, 9.5 * Math.pow(kg / hp / 8, .6)).toFixed(1);
             const spec = `<div class="card" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:10px;gap:4px">${[['🐎', hp, P2('حصان', 'HP')], ['🏁', vmax, P2('كم/س', 'km/h')], ['⏱', zero, P2('ث (0-100)', 's (0-100)')], ['⚖️', kg, P2('كجم', 'kg')]].map(x => `<div>${x[0]}<br><b style="font-size:15px;color:#ffd23f">${x[1]}</b><br>${x[2]}</div>`).join('')}</div>`;
@@ -7258,7 +7274,7 @@ function arenaWorld(A){
     </div>`;
             h = `<h2>${t('garage')}</h2>${wallet}<div class="sp" style="min-height:80px"></div>
     <div class="card" style="text-align:center;padding:6px 10px">${STYLE_META[carStyle].icon} ${STYLE_META[carStyle][lang] || STYLE_META[carStyle].en} • ${carTier(tier)} +${tier * 25}%</div>
-    ${stats}${tabs}${garageTab === 'tune' ? tuneHtml : garageTab === 'vip' ? vipHtml : crateBtn() + carsHtml}${back}
+    ${stats}${tabs}${garageTab === 'tune' ? tuneHtml : garageTab === 'vip' ? vipHtml : garageTab === 'loot' ? droneHtml() + lootHtml() : crateBtn() + carsHtml}${back}
     <div class="gar-hint">↔ ${P2('اسحب السيارة لتدويرها', 'Drag car to rotate 360°')}</div>`;
         }
         if (page === 'missions')
@@ -7325,8 +7341,8 @@ function arenaWorld(A){
     <div class="row">${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound') + (muted ? ' ✖' : ' ✔'))}${btn('vib', '📳 ' + t('vib') + (vib ? ' ✔' : ' ✖'))}</div>
     <div class="row">${btn('cam', '📷 ' + camName())}${btn('camshake', '💥 ' + P2('هزة الكاميرا', 'Camera shake') + (camShake ? ' ✔' : ' ✖'))}</div>
     <div class="row">${btn('speedo', '🏎 ' + t('speedo') + (showSpeedo ? ' ✔' : ' ✖'))}${btn('ctrl', '🕹 ' + t('ctrl') + (ctrl ? ' ✔' : ' ✖'))}</div><div class="sp"></div>`;
+        if (page === 'season' || page === 'cores' || page === 'chaos' || page === 'rewards') h = hubPage(page, back);
         const keepY = newsOpen && ui.querySelector('#news-box') ? ui.querySelector('#news-box').scrollTop : 0;
-        if (page === 'menu') h = h.replace(/<\/div>\s*$/, () => `<div class="row">${btn('news', '✨ ' + P2('إيه الجديد', "What's New"))}${btn('career', '🎖 ' + P2('إنجازاتي', 'Career'))}</div></div>`);
         ui.innerHTML = `<div class="${cls}">${h}</div>`;
         if (page !== 'menu') newsOpen = false;
         else if (newsOpen) {
@@ -7357,17 +7373,17 @@ function arenaWorld(A){
         const T = [['🏁', 'First Race', c.m, 1], ['🥇', 'First Win', c.w, 1], ['🏆', '10 Wins', c.w, 10], ['👑', '50 Wins', c.w, 50], ['💥', '10 KOs', c.ko, 10], ['☄️', '100 KOs', c.ko, 100], ['🔥', '2 KOs in a race', c.bko, 2], ['🌋', '5 KOs in a race', c.bko, 5], ['⭐', 'S Grade', c.s, 1], ['🌟', '10 S Grades', c.s, 10], ['🔨', 'Monster Hit', c.hard, 420], ['🎖', 'Veteran: 100 races', c.m, 100]];
         const badge = ([i, n, v, goal]) => `<div style="border-radius:12px;padding:8px;text-align:center;border:1.5px solid ${v >= goal ? '#39ff88' : '#ffffff22'};opacity:${v >= goal ? 1 : .5}"><div style="font-size:22px">${v >= goal ? i : '🔒'}</div><div style="font-size:11px;font-weight:800">${n}</div><div style="font-size:10px;opacity:.7">${Math.min(v, goal)}/${goal}</div></div>`;
         const grid = (n, h) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:6px">${h}</div>`;
-        return `<div style="font-size:22px;font-weight:900;text-align:center;color:#29e7ff">🎖 ${ranks[ri][1]}</div>
-<div style="font-size:12px;text-align:center;opacity:.8">${next ? next[0] - c.ko + ' KOs to ' + next[1] : 'Top rank reached!'}</div>
-${grid(3, stat('Races', c.m) + stat('Wins', c.w) + stat('Win rate', (c.m ? Math.round(c.w / c.m * 100) : 0) + '%') + stat('Total KOs', c.ko) + stat('Best KOs', c.bko) + stat('S Grades', c.s))}
-<div style="font-weight:900;margin-top:4px">Trophies ${T.filter(t => t[2] >= t[3]).length}/${T.length}</div>
-${grid(3, T.map(badge).join(''))}`;
+        return `<div style="font-size:22px;font-weight:900;text-align:center;color:#29e7ff">🎖 ${TW(ranks[ri][1])}</div>
+<div style="font-size:12px;text-align:center;opacity:.8">${next ? next[0] - c.ko + ' ' + TW('KOs to') + ' ' + TW(next[1]) : TW('Top rank reached!')}</div>
+${grid(3, stat(TW('Races'), c.m) + stat(TW('Wins'), c.w) + stat(TW('Win rate'), (c.m ? Math.round(c.w / c.m * 100) : 0) + '%') + stat(TW('Total KOs'), c.ko) + stat(TW('Best KOs'), c.bko) + stat(TW('S Grades'), c.s))}
+<div style="font-weight:900;margin-top:4px">${TW('Trophies')} ${T.filter(t => t[2] >= t[3]).length}/${T.length}</div>
+${grid(3, T.map(([i, n, v, g]) => badge([i, TW(n), v, g])).join(''))}`;
     }
     function newsPanel() {
-        const card = (icon, col, title, text) => `<div style="display:flex;gap:10px;align-items:flex-start;text-align:start;padding:10px 12px;border-radius:14px;background:#ffffff0d;border-left:4px solid ${col}"><span style="font-size:24px">${icon}</span><span><b style="display:block;color:${col};font-size:14px">${title}</b><span style="font-size:12px;opacity:.85;line-height:1.4">${text}</span></span></div>`;
+        const card = (icon, col, title, text) => (title = TW(title), text = TW(text), `<div style="display:flex;gap:10px;align-items:flex-start;text-align:start;padding:10px 12px;border-radius:14px;background:#ffffff0d;border-left:4px solid ${col}"><span style="font-size:24px">${icon}</span><span><b style="display:block;color:${col};font-size:14px">${title}</b><span style="font-size:12px;opacity:.85;line-height:1.4">${text}</span></span></div>`);
         return `<div style="position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#050816d9;pointer-events:auto;padding:12px">
-<div id="news-box" dir="ltr" style="width:min(520px,100%);max-height:100%;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:20px;background:linear-gradient(160deg,#1b2150,#0b1026);border:2px solid #29e7ff;box-shadow:0 0 30px #29e7ff55;color:#fff">
-${newsOpen === 'career' ? careerPanel() : `<div style="font-size:22px;font-weight:900;text-align:center;color:#ffd23f">🚀 What's New</div>
+<div id="news-box" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" style="width:min(520px,100%);max-height:100%;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:20px;background:linear-gradient(160deg,#1b2150,#0b1026);border:2px solid #29e7ff;box-shadow:0 0 30px #29e7ff55;color:#fff">
+${newsOpen === 'career' ? careerPanel() : `<div style="font-size:22px;font-weight:900;text-align:center;color:#ffd23f">🚀 ${TW("What's New")}</div>
 ${card('🌍', '#29e7ff', '100 Cities, 10 Worlds', 'Unlock city icons and climb the leagues.')}
 ${card('📈', '#39ff88', 'New Difficulty Curve', 'Cities 1–3 teach you the game. From City 4, rivals fight back and every city has its own zones.')}
 ${card('🔥', '#ff5d8f', 'KO Streak — NEW', 'Knock out rivals one after another for DOUBLE, TRIPLE and MEGA KO.')}
@@ -7381,7 +7397,7 @@ ${card('👥', '#a78bfa', 'Play Together', 'Online matchmaking and private rooms
 ${card('🚗', '#fb923c', 'Deep Garage', 'Dozens of cars, 360° preview, upgrades, trails, paint, tints, kits and rims.')}
 ${card('🎥', '#67e8f9', '4 Camera Views', 'High, Low, Right Behind and Inside Car.')}
 ${card('✨', '#39ff88', '10 More — NEW', 'First Knockout, Great Save, Final Countdown, Survivor, SMASH hits, KO counter, Highlights, Career, Ranks and Trophies.')}`}
-<button type="button" data-a="newsx" style="margin-top:4px;padding:12px;border:0;border-radius:14px;font-weight:900;font-size:16px;color:#231200;background:linear-gradient(#ffd23f,#ff9f1a)">Let's Drive!</button>
+<button type="button" data-a="newsx" style="margin-top:4px;padding:12px;border:0;border-radius:14px;font-weight:900;font-size:16px;color:#231200;background:linear-gradient(#ffd23f,#ff9f1a)">${TW("Let's Drive!")}</button>
 </div></div>`;
     }
     function gradeCard() {
@@ -7458,8 +7474,481 @@ ${card('✨', '#39ff88', '10 More — NEW', 'First Knockout, Great Save, Final C
             el.classList.toggle('ready', !(cd[idx] > 0));
         });
     }
+    // ===== ADD-ON: Rage Slam, City Boss, Loot Parts =====
+    const LOOT = { engine: ['⚙️', 'Engine', 'الموتور'], tires: ['🛞', 'Tires', 'الكاوتش'], armor: ['🛡', 'Armor', 'الدرع'], nitro: ['🧪', 'Nitro', 'النيترو'] };
+    const TIER_COL = ['', '#dfe6f2', '#38bdf8', '#ffc21a'];
+    const RARE = [['#00ffd5', 'Aurora', 'الشفق'], ['#ff00c8', 'Plasma', 'بلازما'], ['#b6ff00', 'Toxic', 'السم'], ['#fff1b8', 'Pearl', 'لؤلؤي'], ['#ff3b00', 'Magma', 'الحمم']];
+    let lootData = { inv: {}, eq: {}, rare: [], sel: -1 };
+    try { const o = JSON.parse(tdStore.getItem('tdc_loot')); if (o) lootData = Object.assign(lootData, o); } catch (e) { }
+    const saveLoot = () => { try { tdStore.setItem('tdc_loot', JSON.stringify(lootData)); } catch (e) { } };
+    const eqLv = k => party ? 0 : (lootData.eq[k] ? lootData.inv[k] | 0 : 0);
+    const rareCol = () => RARE[lootData.sel] && lootData.rare.includes(lootData.sel) ? RARE[lootData.sel][0] : null;
+    const addonCss = document.createElement('style');
+    addonCss.textContent = `#rg,#cbhp,#cbintro{position:fixed;z-index:40;font-family:inherit;font-weight:900;color:#fff;display:none;user-select:none}
+#rg{right:calc(14px + env(safe-area-inset-right));bottom:46%;width:74px;height:74px;border-radius:50%;border:0;padding:4px;cursor:pointer;touch-action:none}
+#rg i{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#141a33;font-style:normal;font-size:11px;line-height:1.2}
+#rg b{font-size:22px}#rg.full{animation:rgp .55s infinite alternate}#rg.full i{background:#c02400}
+#rg.full{box-shadow:0 0 18px #ff8800}@keyframes rgp{from{transform:scale(1)}to{transform:scale(1.12)}}
+#cbhp{top:74px;left:50%;transform:translateX(-50%);width:min(340px,46vw);text-align:center;font-size:13px;pointer-events:none;text-shadow:0 2px 4px #000}
+#cbhp div{height:12px;border-radius:8px;background:#0009;border:2px solid #fff;overflow:hidden;direction:ltr}#cbhp span{display:block;height:100%;background:linear-gradient(90deg,#ff1744,#ff9100)}
+#cbintro{top:28%;left:50%;transform:translateX(-50%);width:min(440px,84vw);background:#1a0610ee;border:3px solid #ff1744;border-radius:16px;padding:12px;text-align:center;font-size:17px;pointer-events:none;box-shadow:0 0 40px #ff1744}
+#cbintro b{display:block;font-size:26px;color:#ffd23f}`;
+    document.head.appendChild(addonCss);
+    const uiWas = new Map();
+    const put1 = (el, key, val, apply) => { const k = el.id + key; if (uiWas.get(k) !== val) { uiWas.set(k, val); apply(val); } };
+    const mk = (tag, id) => { const e = document.createElement(tag); e.id = id; document.body.appendChild(e); return e; };
+    const rgEl = mk('button', 'rg'), hpEl = mk('div', 'cbhp'), introEl = mk('div', 'cbintro');
+    rgEl.innerHTML = '<i><b>🔥</b><span></span></i>';
+    rgEl.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); rageSlam(); });
+    addEventListener('keydown', e => { if (e.code === 'KeyR' && !e.repeat && state === 'play' && e.target.tagName !== 'INPUT') rageSlam(); });
+    let rage = 0, rageT = 0, rageCD = 0, rageHit = new Set(), drops = [], cb = null;
+    function resetAddons() { rage = 0; rageT = 0; rageCD = 0; drops = []; cb = null; rageHit.clear(); }
+    function addRage(n) {
+        if (party || rageT > 0 || rageCD > 0 || rage >= 100) return;
+        rage = Math.min(100, rage + n);
+        if (rage >= 100) { shout('🔥 ' + P2('الغضب اكتمل! دوس R', 'RAGE READY! Press R'), 1.4, [330, 660, 990]); }
+    }
+    function rageSlam() {
+        if (party || state !== 'play' || over || startCD > 0 || !me || me.dead || rage < 100) return;
+        audio();
+        rage = 0; rageT = 1.1; rageCD = 10; rageHit.clear();
+        me.vx = Math.cos(me.a) * 850; me.vy = Math.sin(me.a) * 850;
+        me.dash = 1.1; me.shield = Math.max(me.shield, 1.5);
+        shake = 38; flashV = Math.max(flashV, .8);
+        waves.push({ x: me.x, y: me.y, t: 0, p: 1, col: '#ff6a00' });
+        boom(me.x, me.y, '#ff6a00', 1, true);
+        sfxWhoosh(200, 1800, .6, .18); tone(70, 30, .8, 'sawtooth', .12);
+        shout('🔥 RAGE SLAM! 🔥', 1.2);
+        buzz(150);
+    }
+    function ramBoss(dmg) {
+        if (!cb || !cb.car || cb.intro > 0 || cb.car.koed) return;
+        cb.hp = Math.max(0, cb.hp - dmg);
+        texts.push({ x: cb.car.x, y: cb.car.y, s: '-' + Math.round(dmg), t: .8 });
+        if (cb.hp <= 0) { const b = cb.car; b.koed = true; b.hitBy = me; b.hitT = 3; shake = 40; flashV = 1; boom(b.x, b.y, '#ffd23f', 1.4, true); }
+    }
+    function addonHit(a, b, rel, dx, dy) {
+        if (party || (a !== me && b !== me)) return;
+        const o = a === me ? b : a, drive = ((o.x - me.x) * me.vx + (o.y - me.y) * me.vy) / (Math.hypot(o.x - me.x, o.y - me.y) || 1);
+        if (rel < 160 || drive < 90 || o.ramAt > clock) return;
+        o.ramAt = clock + .45;
+        addRage(8 + Math.min(14, rel / 40));
+        if (o.cb) ramBoss(Math.min(16, rel / 40) * (me.dash > 0 ? 1.5 : 1));
+    }
+    // returns true while the round must stay open for the city boss
+    function cityBoss() {
+        if (party || cup || gym || mode === 1 || beastCity() || !me || me.out || me.dead) return false;
+        if (cb) return !cb.done;
+        const NM = [['Rhino', 'الخرتيت'], ['Sandstorm', 'العاصفة'], ['King Cobra', 'الكوبرا'], ['Iron Jaw', 'أبو فك حديد'], ['Nightmare', 'الكابوس'], ['The Butcher', 'الجزار'], ['Thunder', 'الرعد'], ['Scorpion', 'العقرب']];
+        const TA = [['You think this city is yours?', 'فاكر المدينة دي بتاعتك؟'], ['I will send you flying!', 'هطيّرك من هنا!'], ['Nice toy. I break toys.', 'لعبة حلوة.. وأنا بكسّر اللعب'], ['Nobody leaves my arena!', 'محدش بيخرج من حلبتي!'], ['Say goodbye to your paint!', 'ودّع الدوكو بتاعك!']];
+        const STY = ['muscle', 'suv', 'gclass', 'pickup', 'wedge', 'police', 'roadster', 'hatch'], k = theme % NM.length;
+        cars = cars.filter(o => !o.boss);
+        ev = null; evDone = true; boss = null; bossT = Infinity;
+        const b = { id: 99, name: P2(NM[k][1], NM[k][0]), bot: true, boss: true, cb: true, col: ['#b00020', '#5b0ea6', '#0b6b3a', '#1c1c24'][theme % 4], style: STY[k], twoTone: '#090e1c', rimStyle: 4, rimCol: '#ff1744', tireW: 1.3, mod: Object.assign({}, DEFAULT_MOD, { spoil: 3, bumper: 3, hood: 1 }), skill: .9, aggr: 1 };
+        cars.push(b); spawn(b);
+        const a = Math.atan2(me.y, me.x) + Math.PI;
+        Object.assign(b, { x: Math.cos(a) * edge * .45, y: Math.sin(a) * edge * .45, a: a + Math.PI, grow: theme < 3 ? 4 : 8, shield: 2.5, stun: 2.6 });
+        boss = b;
+        const max = theme < 3 ? 60 : Math.min(180, 100 + theme * 2);
+        cb = { car: b, hp: max, max, intro: 2.6, charge: 3, warn: 0, done: false };
+        me.shield = Math.max(me.shield, 3);
+        timeLeft = Math.max(timeLeft, 60);
+        introEl.innerHTML = '<b>⚠ ' + P2('زعيم المدينة', 'CITY BOSS') + ': ' + b.name + '</b>“' + P2(TA[theme % TA.length][1], TA[theme % TA.length][0]) + '”';
+        shake = 24; tone(90, 35, 1, 'sawtooth', .14);
+        return true;
+    }
+    function bossDown() {
+        cb.done = true; boss = null; bossT = Infinity;
+        cars = cars.filter(o => o !== cb.car);
+        if (me.out) return;
+        bossBeaten = true; coins += 200; run.coins += 200; me.score += 1000;
+        const s = cb.car.style;
+        let prize;
+        if (!isCarOwned(s)) { ownedCars.push(s); saveX(); prize = P2('عربيته بقت ليك!', 'His car is yours!') + ' 🚗 ' + ((STYLE_META[s] || {})[lang] || (STYLE_META[s] || {}).en || s); }
+        else {
+            const i = RARE.findIndex((_, k) => !lootData.rare.includes(k));
+            if (i >= 0) { lootData.rare.push(i); saveLoot(); prize = P2('لون نادر: ', 'Rare color: ') + P2(RARE[i][2], RARE[i][1]); }
+            else { coins += 300; run.coins += 300; prize = '+' + money(300); }
+        }
+        save(); showToast('🏆 ' + prize);
+        msg = '🏆 ' + prize; msgT = 3;
+    }
+    function dropLoot(c) {
+        if (party || c === me || !c.bot) return;
+        const d = Math.hypot(c.x, c.y) || 1, r = Math.min(d, edge * .74), q = Math.random();
+        drops.push({ x: c.x / d * r, y: c.y / d * r, k: Object.keys(LOOT)[Math.random() * 4 | 0], lv: q < .68 ? 1 : q < .93 ? 2 : 3, age: 0 });
+        if (drops.length > 6) drops.shift();
+    }
+    function addonTick(dt) {
+        if (startCD > 0) return;
+        rageCD = Math.max(0, rageCD - dt);
+        for (const p of drops) {
+            p.age += dt;
+            if (!me.dead && !me.out && p.age > .4 && Math.hypot(me.x - p.x, me.y - p.y) < rad(me) + 20) {
+                p.got = true;
+                const L_ = LOOT[p.k];
+                if (p.lv > (lootData.inv[p.k] | 0)) { lootData.inv[p.k] = p.lv; shout(L_[0] + ' ' + P2(L_[2], L_[1]) + ' Lv' + p.lv + ' → ' + P2('ركّبها من الجراج', 'equip in Garage'), 1.2); }
+                else { const got = 15 * p.lv; coins += got; run.coins += got; shout(L_[0] + ' +' + money(got), 1); }
+                saveLoot(); save(); sfxChime([660, 880, 1320], 50, .14, .06);
+            }
+        }
+        drops = drops.filter(p => !p.got && Math.hypot(p.x, p.y) < edge);
+        if (rageT > 0) {
+            rageT -= dt; shake = Math.max(shake, 14);
+            for (let i = 0; i < (lowQ ? 1 : 3) && parts.length < 180; i++) parts.push({ x: me.x + (Math.random() - .5) * 36, y: me.y + (Math.random() - .5) * 36, vx: -me.vx * .2, vy: -me.vy * .2, t: .25 + Math.random() * .3, col: ['#ff2a00', '#ff8800', '#ffd000'][i], spark: 1 });
+            const d = Math.hypot(me.x, me.y);
+            if (d > edge * .88) { me.x *= edge * .88 / d; me.y *= edge * .88 / d; me.vx *= .3; me.vy *= .3; }
+            for (const o of cars) {
+                if (o === me || o.dead || o.out || rageHit.has(o)) continue;
+                const dx = o.x - me.x, dy = o.y - me.y, h = Math.hypot(dx, dy) || 1;
+                if (h > rad(me) + rad(o) + 75 || dx * Math.cos(me.a) + dy * Math.sin(me.a) < -.25 * h) continue;
+                rageHit.add(o);
+                const f = o.cb ? 420 : o.boss ? 600 : 1300;
+                o.vx = dx / h * f; o.vy = dy / h * f; o.shield = 0; o.safeUntil = 0; o.stun = .7; o.hitBy = me; o.hitT = 3;
+                impact(o.x, o.y, 1, '#ff6a00', true);
+                shake = 40;
+                if (o.cb) ramBoss(35);
+            }
+        }
+        if (cb && !cb.done) {
+            const b = cb.car;
+            if (cb.intro > 0) cb.intro -= dt;
+            else if (!b.dead && !b.koed && !me.dead) {
+                cb.charge -= dt;
+                if (cb.charge <= .6 && !cb.warn) { cb.warn = 1; tone(200, 500, .4, 'square', .06); waves.push({ x: b.x, y: b.y, t: 0, p: 1, col: '#ff1744' }); }
+                if (cb.charge <= 0) {
+                    const a = Math.atan2(me.y - b.y, me.x - b.x), f = theme < 3 ? 320 : Math.min(620, 450 + theme * 6);
+                    b.a = a; b.vx += Math.cos(a) * f; b.vy += Math.sin(a) * f; b.dash = .6; cb.warn = 0;
+                    cb.charge = theme < 3 ? 3.8 : cb.hp < cb.max / 2 ? 1.9 : 2.7;
+                }
+            }
+            const d = Math.hypot(b.x, b.y);
+            if (!b.koed && d > edge * .82) { const nx = b.x / d, ny = b.y / d, out = Math.max(0, b.vx * nx + b.vy * ny); b.x = nx * edge * .82; b.y = ny * edge * .82; b.vx -= nx * (out * 1.3 + 40); b.vy -= ny * (out * 1.3 + 40); }
+        }
+    }
+    function addonUI() {
+        const play = state === 'play' && !over && !party && me && !me.dead;
+        rgEl.style.display = play ? 'block' : 'none';
+        if (play) {
+            const full = rage >= 100;
+            rgEl.classList.toggle('full', full);
+            put1(rgEl, 'bg', `conic-gradient(#ff8800 ${rageCD > 0 ? 0 : Math.round(rage) * 3.6}deg,#ffffff33 0)`, v => rgEl.style.background = v);
+            put1(rgEl, 'tx', full ? 'SLAM (R)' : rageCD > 0 ? Math.ceil(rageCD) + 's' : 'RAGE ' + (rage | 0) + '%', v => rgEl.querySelector('span').textContent = v);
+        }
+        const fight = cb && !cb.done && state === 'play' && !over;
+        introEl.style.display = fight && cb.intro > 0 ? 'block' : 'none';
+        hpEl.style.display = fight && cb.intro <= 0 ? 'block' : 'none';
+        if (fight) put1(hpEl, 'h', '👹 ' + cb.car.name + '<div><span style="width:' + Math.round(cb.hp / cb.max * 100) + '%"></span></div>', v => hpEl.innerHTML = v);
+    }
+    function drawDrops() {
+        for (const p of drops) {
+            const y = 20 + Math.sin(clock * 4 + p.age) * 5, c = TIER_COL[p.lv], ry = clock * 2.5;
+            put(M.ring, TS(p.x, 3, p.y, 24, 1, 24), c, .95, 1);
+            box(p.x, 60, p.y, 3, 90, 3, c, .35, 1);
+            if (p.k === 'tires') { box(p.x, y, p.y, 22, 22, 9, '#15151c', 1, .2, ry); box(p.x, y, p.y, 10, 10, 11, c, 1, .9, ry); }
+            else if (p.k === 'armor') { box(p.x, y, p.y, 24, 20, 6, c, 1, .5, ry); box(p.x, y, p.y, 6, 24, 8, '#334155', 1, .2, ry); }
+            else if (p.k === 'nitro') for (const o of [-6, 6]) box(p.x + o, y, p.y, 8, 24, 8, o < 0 ? '#2563eb' : c, 1, .8);
+            else { box(p.x, y - 3, p.y, 22, 13, 16, '#64748b', 1, .2, ry); box(p.x, y + 8, p.y, 14, 9, 10, c, 1, .8, ry); }
+        }
+    }
+    function lootParts(part) { // visible upgrades on the player's car
+        const e = eqLv('engine'), t = eqLv('tires'), a = eqLv('armor'), n = eqLv('nitro');
+        if (e) {
+            part(.62, .82, 0, .42, .18 + e * .04, .42, '#374151', 0, 1);
+            part(.62, .98 + e * .05, 0, .3, .12, .5, TIER_COL[e], .5, 1);
+            for (let i = 0; i < e; i++) for (const s of [-1, 1]) part(.45 + i * .16, .88, s * .3, .07, .22, .07, '#e5e7eb', .3, 1);
+        }
+        if (t) for (const x of [-.72, .72]) for (const s of [-1, 1]) { part(x, .34, s * .84, .3, .3, .06, '#0b0d14'); part(x, .34, s * .88, .16, .16, .05, TIER_COL[t], .9); }
+        if (a) {
+            for (const s of [-1, 1]) part(0, .48, s * .7, .9 + a * .12, .26, .07, a === 3 ? '#b8860b' : a === 2 ? '#334e7a' : '#6b7280', 0, .9);
+            part(1.4, .38, 0, .12, .3, 1.3, '#4b5563', 0, 1);
+            for (const s of [-.5, -.17, .17, .5]) part(1.5, .38, s, .12 + a * .03, .1, .1, TIER_COL[a], .4, 1);
+        }
+        if (n) for (const s of n > 1 ? [-1, 1] : [1]) { part(-1.05, .88, s * .24, .55, .22, .22, '#2563eb', .25, 1); part(-1.36, .88, s * .24, .1, .14, .14, TIER_COL[n], .9); }
+        if (rageT > 0) for (let i = 0; i < 12; i++) {
+            const h = .45 + .35 * Math.abs(Math.sin(clock * 22 + i * 1.7));
+            part(-1.3 + (i % 6) * .48, .7 + h / 2, (i < 6 ? -1 : 1) * .5, .2, h, .2, ['#ff2a00', '#ff8800', '#ffd000'][i % 3], 1);
+        }
+    }
+    function lootHtml() {
+        const desc = { engine: ['سرعة', 'top speed'], tires: ['ثبات ودوران', 'grip & turning'], armor: ['وزن وقوة', 'weight & armor'], nitro: ['دفعة أقوى', 'stronger boost'] };
+        const rows = Object.entries(LOOT).map(([k, v]) => {
+            const lv = lootData.inv[k] | 0, on = !!lootData.eq[k];
+            return `<button data-a="loot_${k}" class="gchip ${on && lv ? 'sel' : ''}" ${lv ? '' : 'disabled'} style="border-color:${TIER_COL[lv] || ''}"><span>${v[0]} ${P2(v[2], v[1])} ${lv ? 'Lv' + lv : '🔒'}</span><small>${lv ? '+' + P2(desc[k][0], desc[k][1]) + (on ? ' ✔' : ' — ' + P2('ركّب', 'Equip')) : P2('وقّع خصوم واجمعها', 'Knock out rivals to find it')}</small></button>`;
+        }).join('');
+        const cols = lootData.rare.map(i => `<button data-a="rare_${i}" class="gchip ${lootData.sel === i ? 'sel' : ''}"><span class="gsw" style="background:${RARE[i][0]}"></span><small>${P2(RARE[i][2], RARE[i][1])}</small></button>`).join('');
+        return `<div class="card gsec"><div class="gsec-t"><span>🧰 ${P2('قطع الغنيمة', 'Loot Parts')}</span></div><div class="ggrid4" style="grid-template-columns:repeat(2,minmax(0,1fr))">${rows}</div></div>
+<div class="card gsec"><div class="gsec-t"><span>🌈 ${P2('ألوان الزعماء النادرة', 'Rare Boss Colors')}</span></div><div class="ggrid3">${cols || P2('اهزم زعيم المدينة', 'Beat a City Boss')}</div></div>`;
+    }
+
+    // ===== ADD-ON 2: Living Weather, Drone Buddy, Lucky Wheel =====
+    const WX = [['✨', 'Firefly Night', 'ليلة مضيئة', 1, 0], ['🌧', 'Thunder Rain', 'مطر ورعد', .65, 0], ['🌪', 'Sandstorm', 'عاصفة رملية', 1, 130], ['❄️', 'Snowfall', 'تلج', .5, 0], ['🌸', 'Petal Breeze', 'نسمة ورد', 1, 40]];
+    let wx = 0, wxBits = [], zapCD = 4, beam = null, dronePos = { x: 0, y: 0 }, wheelPending = false;
+    const wxCv = document.createElement('canvas'), wxG = wxCv.getContext('2d');
+    wxCv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none';
+    document.body.insertBefore(wxCv, document.getElementById('ui'));
+    const wxK = () => theme < 3 ? .4 : 1; // gentle in the first three cities
+    const wxOn = () => !party && !cup && !gym && mode !== 2;
+    const wxGrip = () => wxOn() ? 1 - (1 - WX[wx][3]) * wxK() : 1;
+    function resetWeather() {
+        wx = theme % WX.length; zapCD = 4; beam = null; wheelPending = false;
+        wxBits = Array.from({ length: matchMedia('(pointer:coarse)').matches ? 40 : 90 }, () => ({ x: Math.random(), y: Math.random(), s: .4 + Math.random() }));
+        if (wxOn()) showToast(WX[wx][0] + ' ' + P2(WX[wx][2], WX[wx][1]));
+    }
+    let wxPrev = 0;
+    function drawWeather() {
+        const on = wxOn() && state === 'play' && !over && !lowQ;
+        put1(wxCv, 'd', on ? 'block' : 'none', v => wxCv.style.display = v);
+        const now = performance.now();
+        if (!on || now - wxPrev < 32) return;
+        const dt = Math.min(.05, (now - wxPrev) / 1000); wxPrev = now;
+        const W_ = innerWidth >> 1, H_ = innerHeight >> 1;
+        if (wxCv.width !== W_ || wxCv.height !== H_) { wxCv.width = W_; wxCv.height = H_; }
+        const g_ = wxG; g_.clearRect(0, 0, W_, H_);
+        if (wx === 1) { g_.fillStyle = 'rgba(20,40,90,.16)'; g_.fillRect(0, 0, W_, H_); if (now % 7000 < 110) { g_.fillStyle = 'rgba(220,235,255,.4)'; g_.fillRect(0, 0, W_, H_); } }
+        if (wx === 2) { g_.fillStyle = 'rgba(210,140,50,.17)'; g_.fillRect(0, 0, W_, H_); }
+        for (const p of wxBits) {
+            const vx = [.02 * Math.sin(now / 700 + p.s * 9), -.12, .9, .03 * Math.sin(now / 900 + p.s * 7), .14][wx], vy = [-.03, 1.5, .08, .13, .11][wx];
+            p.x = (p.x + vx * p.s * dt + 1) % 1; p.y = (p.y + vy * p.s * dt + 1) % 1;
+            const x = p.x * W_, y = p.y * H_;
+            if (wx === 1 || wx === 2) {
+                g_.strokeStyle = wx === 1 ? 'rgba(170,205,255,.55)' : 'rgba(255,220,160,.5)'; g_.lineWidth = p.s * 1.4;
+                g_.beginPath(); g_.moveTo(x, y); g_.lineTo(x + (wx === 1 ? -2 : 26 * p.s), y + (wx === 1 ? 18 * p.s : 1)); g_.stroke();
+            } else {
+                g_.fillStyle = wx === 0 ? `rgba(255,235,110,${.35 + .5 * Math.abs(Math.sin(now / 300 + p.s * 11))})` : wx === 3 ? 'rgba(255,255,255,.85)' : 'rgba(255,150,200,.8)';
+                g_.beginPath(); g_.ellipse(x, y, p.s * 2.8, p.s * (wx === 4 ? 1.6 : 2.8), now / 500 + p.s * 8, 0, 7); g_.fill();
+            }
+        }
+    }
+    const droneLv = () => Math.max(1, lootData.drone | 0);
+    const DRONE_COST = [0, 0, 800, 2000];
+    function buddyTick(dt) {
+        if (wxOn() && WX[wx][4]) {
+            const a = Math.floor(clock / 5) * 2.4, f = (clock % 5 < 2 ? WX[wx][4] : 0) * wxK() * dt;
+            if (f) for (const c of cars) if (!c.dead && !c.out && !c.boss) { c.vx += Math.cos(a) * f; c.vy += Math.sin(a) * f; }
+        }
+        if (beam && (beam.t -= dt) <= 0) beam = null;
+        if (party || gym || me.dead || me.out) return;
+        dronePos = { x: me.x + Math.cos(clock * 2.2) * 55, y: me.y + Math.sin(clock * 2.2) * 55 };
+        if ((zapCD -= dt) > 0) return;
+        let t = null, bd = 210 + droneLv() * 30;
+        for (const o of cars) if (o !== me && !o.dead && !o.out && !(o.shield > 0)) { const d = Math.hypot(o.x - me.x, o.y - me.y); if (d < bd) { bd = d; t = o; } }
+        if (!t) return;
+        zapCD = [0, 7, 5.5, 4][droneLv()];
+        const d = bd || 1, f = t.boss ? 90 : 200 + droneLv() * 60;
+        t.vx += (t.x - me.x) / d * f; t.vy += (t.y - me.y) / d * f; t.stun = .25; t.hitBy = me; t.hitT = 3; t.safeUntil = 0;
+        if (t.cb) ramBoss(4 + droneLv() * 2);
+        beam = { x: t.x, y: t.y, t: .22 };
+        burst(t.x, t.y, '#7df9ff', 10); tone(1400, 300, .14, 'square', .04);
+    }
+    function drawDrone() {
+        if (party || gym || !me || me.dead || me.out || state !== 'play') return;
+        const p = dronePos, col = ['', '#38bdf8', '#c084fc', '#ffc21a'][droneLv()], y = 52 + Math.sin(clock * 5) * 4;
+        box(p.x, y, p.y, 13, 8, 13, '#e8ecff', 1, .3, clock * 2);
+        box(p.x, y + 7, p.y, 26, 1.5, 4, col, .9, 1, clock * 18);
+        box(p.x, y - 5, p.y, 6, 4, 6, col, 1, 1);
+        put(M.ring, TS(p.x, 3, p.y, 11, 1, 11), col, .7, 1);
+        if (beam) for (let i = 1; i < 14; i++) { const k = i / 14; box(p.x + (beam.x - p.x) * k + (Math.random() - .5) * 10, y + (14 - y) * k, p.y + (beam.y - p.y) * k + (Math.random() - .5) * 10, 5, 5, 5, i % 2 ? '#ffffff' : '#7df9ff', 1, 1); }
+    }
+    function droneHtml() {
+        const l = droneLv(), c = DRONE_COST[l + 1];
+        return `<div class="card gsec"><div class="gsec-t"><span>🛸 ${P2('الدرون المساعد', 'Drone Buddy')} Lv${l}</span></div>${l < 3 ? `<button data-a="drone_up" class="gchip" style="width:100%" ${coins < c ? 'disabled' : ''}><span>${P2('طوّره: صعق أسرع وأقوى', 'Upgrade: faster, stronger zaps')}</span><small>${money(c)}</small></button>` : '<small>MAX ⭐</small>'}</div>`;
+    }
+    // lucky wheel after every qualification
+    const PRIZES = [['🪙', 60, '#e11d48'], ['⚙️', 'part2', '#7c3aed'], ['🪙', 150, '#0891b2'], ['🌈', 'rare', '#db2777'], ['🪙', 90, '#16a34a'], ['🛸', 'drone', '#2563eb'], ['🪙', 400, '#d97706'], ['🏆', 'part3', '#4f46e5']];
+    const wheelCss = document.createElement('style');
+    wheelCss.textContent = `#wheel{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#050816e8;color:#fff;font-family:inherit;font-weight:900;text-align:center}
+#wheel .w{position:relative;width:min(calc(55 * var(--vh,1vh)),calc(60 * var(--vw,1vw)),300px);aspect-ratio:1}#wheel .d{position:absolute;inset:0;border-radius:50%;border:6px solid #ffd23f;box-shadow:0 0 40px #ffb000aa;transition:transform 3.6s cubic-bezier(.12,.7,.1,1)}
+#wheel .d span{position:absolute;inset:0;padding-top:7%;font-size:15px;line-height:1.15}#wheel .p{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:2;font-size:28px;color:#fff;text-shadow:0 0 8px #000}
+#wheel button{font:inherit;font-size:18px;border:0;border-radius:30px;padding:10px 40px;color:#111;background:linear-gradient(#ffe259,#ff9f1a);cursor:pointer}#wheel button:disabled{opacity:.4}`;
+    document.head.appendChild(wheelCss);
+    const whEl = mk('div', 'wheel');
+    let wheelOpen = false;
+    function openWheel() {
+        wheelOpen = true; wheelPending = false;
+        const conic = PRIZES.map((p, i) => `${p[2]} ${i * 45}deg ${(i + 1) * 45}deg`).join(',');
+        const label = p => typeof p[1] === 'number' ? p[1] : { part2: 'Lv2', part3: 'Lv3', rare: P2('لون', 'Color'), drone: P2('درون', 'Drone') }[p[1]];
+        whEl.innerHTML = `<div style="font-size:22px;color:#ffd23f">🎡 ${P2('عجلة الحظ', 'LUCKY WHEEL')}</div><div class="w"><div class="p">▼</div><div class="d" style="background:conic-gradient(${conic})">${PRIZES.map((p, i) => `<span style="transform:rotate(${i * 45 + 22.5}deg)">${p[0]}<br>${label(p)}</span>`).join('')}</div></div><div id="wh-msg">&nbsp;</div><button>${P2('لفّ!', 'SPIN!')}</button>`;
+        whEl.style.display = 'flex';
+        const btnEl = whEl.querySelector('button');
+        let done = false;
+        btnEl.onclick = () => {
+            if (done) { wheelOpen = false; whEl.style.display = 'none'; render(); return; }
+            audio(); btnEl.disabled = true;
+            const q = Math.random(), i = q < .24 ? 0 : q < .42 ? 4 : q < .58 ? 2 : q < .70 ? 1 : q < .80 ? 5 : q < .88 ? 3 : q < .95 ? 6 : 7;
+            const won = prize(i); // granted right away so it can't be lost
+            whEl.querySelector('.d').style.transform = `rotate(${360 * 5 - (i * 45 + 22.5)}deg)`;
+            for (let k = 0; k < 16; k++) setTimeout(() => tone(700, 500, .04, 'square', .03), k * k * 12);
+            setTimeout(() => { done = true; whEl.querySelector('#wh-msg').textContent = '🎉 ' + won; btnEl.disabled = false; btnEl.textContent = P2('تمام', 'COLLECT'); sfxChime([523, 659, 784, 1046], 80, .25, .07); }, 3700);
+        };
+    }
+    function prize(i) {
+        let v = PRIZES[i][1];
+        const keys = Object.keys(LOOT);
+        if (v === 'drone') { if (droneLv() < 3) { lootData.drone = droneLv() + 1; saveLoot(); return P2('الدرون اتطور!', 'Drone upgraded!'); } v = 200; }
+        if (v === 'rare') { const k = RARE.findIndex((_, n) => !lootData.rare.includes(n)); if (k >= 0) { lootData.rare.push(k); saveLoot(); return P2('لون نادر: ', 'Rare color: ') + P2(RARE[k][2], RARE[k][1]); } v = 200; }
+        if (v === 'part2' || v === 'part3') {
+            const lv = v === 'part3' ? 3 : 2, low = keys.filter(k => (lootData.inv[k] | 0) < lv);
+            if (low.length) { const k = low[Math.random() * low.length | 0]; lootData.inv[k] = lv; saveLoot(); return LOOT[k][0] + ' ' + P2(LOOT[k][2], LOOT[k][1]) + ' Lv' + lv; }
+            v = 150;
+        }
+        coins += v; save();
+        return '+' + money(v);
+    }
+
+    // ===== ADD-ON 3: Monster Mode, Meteor Storm, Black Hole =====
+    let core = null, coreT = 15, meteors = [], metT = 30, hole = null, holeCD = 10;
+    const powersOn = () => !party && !gym;
+    function resetPowers() { monsterT = 0; core = null; coreT = 15; meteors = []; metT = 30; hole = null; holeCD = 10; }
+    const bhCss = document.createElement('style');
+    bhCss.textContent = `#bh{position:fixed;z-index:40;right:calc(96px + env(safe-area-inset-right));bottom:46%;width:64px;height:64px;border-radius:50%;border:3px solid #c084fc;background:#1b0b33;color:#fff;font:900 11px inherit;display:none;cursor:pointer;touch-action:none;line-height:1.3}
+#bh.ok{box-shadow:0 0 22px #a855f7;background:#5b14a8}
+#mon{position:fixed;z-index:39;inset:0;pointer-events:none;display:none;border:5px solid #39ff14aa}`;
+    document.head.appendChild(bhCss);
+    const bhEl = mk('button', 'bh'), monEl = mk('div', 'mon');
+    bhEl.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); blackHole(); });
+    addEventListener('keydown', e => { if (e.code === 'KeyF' && !e.repeat && state === 'play' && e.target.tagName !== 'INPUT') blackHole(); });
+    function blackHole() {
+        if (!powersOn() || state !== 'play' || over || startCD > 0 || !me || me.dead || holeCD > 0 || hole) return;
+        audio();
+        let x = me.x + Math.cos(me.a) * 230, y = me.y + Math.sin(me.a) * 230;
+        const d = Math.hypot(x, y); if (d > edge * .65) { x *= edge * .65 / d; y *= edge * .65 / d; }
+        hole = { x, y, t: 3 }; holeCD = 28;
+        shout('🌀 ' + P2('الثقب الأسود!', 'BLACK HOLE!'), 1.2);
+        sfxWhoosh(1200, 60, 1.4, .18); tone(50, 140, 2.5, 'sawtooth', .08);
+    }
+    const victims = () => cars.filter(c => c !== me && !c.dead && !c.out);
+    function powerTick(dt) {
+        if (!powersOn()) return;
+        holeCD = Math.max(0, holeCD - dt);
+        // monster core
+        if (monsterT > 0) {
+            monsterT -= dt;
+            me.smash = Math.max(me.smash || 0, .1);
+            if (monsterT <= 0) { me.shield = Math.max(me.shield, 1.5); coreT = 30; }
+        } else if (!core && (coreT -= dt) <= 0) {
+            const a = Math.random() * 6.2832, r = edge * (.15 + Math.random() * .35);
+            core = { x: Math.cos(a) * r, y: Math.sin(a) * r, t: 14 };
+            shout('🦖 ' + P2('نواة الوحش ظهرت! الحقها', 'Monster Core! Grab it'), 1.2, [220, 330, 440]);
+        }
+        if (core) {
+            core.t -= dt;
+            if (!me.dead && !me.out && Math.hypot(me.x - core.x, me.y - core.y) < rad(me) + 22) {
+                core = null; monsterT = 8; shake = 34; flashV = 1;
+                waves.push({ x: me.x, y: me.y, t: 0, p: 1, col: '#39ff14' }); burst(me.x, me.y, '#39ff14', 30);
+                tone(55, 220, .9, 'sawtooth', .16); shout('🦖 MONSTER MODE!', 1.4); buzz(200);
+            } else if (core.t <= 0 || Math.hypot(core.x, core.y) > edge - 20) { core = null; coreT = 20; }
+        }
+        // black hole: pull, then explode
+        if (hole) {
+            hole.t -= dt; shake = Math.max(shake, 7);
+            for (const c of victims()) {
+                const dx = hole.x - c.x, dy = hole.y - c.y, d = Math.hypot(dx, dy) || 1;
+                if (d > 330 || c.boss) continue;
+                c.shield = 0; c.stun = .15;
+                c.vx += (dx / d * 900 - c.vx * 2.5) * dt - dy / d * 260 * dt;
+                c.vy += (dy / d * 900 - c.vy * 2.5) * dt + dx / d * 260 * dt;
+            }
+            if (hole.t <= 0) {
+                for (const c of victims()) {
+                    const dx = c.x - hole.x, dy = c.y - hole.y, d = Math.hypot(dx, dy) || 1;
+                    if (d > 200) continue;
+                    const f = c.boss ? 300 : theme < 3 ? 900 : 750;
+                    c.vx = dx / d * f; c.vy = dy / d * f; c.safeUntil = 0; c.hitBy = me; c.hitT = 3; c.stun = .6;
+                    if (c.cb) ramBoss(25);
+                }
+                boom(hole.x, hole.y, '#a855f7', 1.6, true); waves.push({ x: hole.x, y: hole.y, t: 0, p: 1, col: '#c084fc' });
+                shake = 42; flashV = 1; hole = null;
+            }
+        }
+        // meteor storm
+        if (cup || mode === 2) return;
+        if ((metT -= dt) <= 0) {
+            metT = theme < 3 ? 22 : 15;
+            const n = theme < 3 ? 3 : 5;
+            for (let i = 0; i < n; i++) {
+                const a = Math.random() * 6.2832, r = Math.sqrt(Math.random()) * edge * .8;
+                meteors.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, t: 1.8 + i * .35 });
+            }
+            shout('☄️ ' + P2('مطر نيازك! ابعد عن الدواير الحمرا', 'METEOR STORM! Avoid red circles'), 1.3, [880, 660, 440]);
+        }
+        for (const m of meteors) {
+            if ((m.t -= dt) > 0) continue;
+            for (const c of cars) {
+                if (c.dead || c.out || c.shield > 0) continue;
+                const dx = c.x - m.x, dy = c.y - m.y, d = Math.hypot(dx, dy) || 1;
+                if (d > 100) continue;
+                const f = (theme < 3 ? 380 : 600) / mass(c);
+                c.vx += dx / d * f; c.vy += dy / d * f; c.safeUntil = 0;
+            }
+            boom(m.x, m.y, '#ff6a00', 1.1, false); waves.push({ x: m.x, y: m.y, t: 0, p: 1, col: '#ffb000' });
+            shake = Math.max(shake, 22);
+        }
+        meteors = meteors.filter(m => m.t > 0);
+    }
+    function powerUI() {
+        const play = powersOn() && state === 'play' && !over && me && !me.dead;
+        bhEl.style.display = play ? 'block' : 'none';
+        monEl.style.display = play && monsterT > 0 ? 'block' : 'none';
+        if (!play) return;
+        bhEl.classList.toggle('ok', holeCD <= 0);
+        put1(bhEl, 'h', '<span style="font-size:22px">🌀</span><br>' + (holeCD > 0 ? Math.ceil(holeCD) + 's' : '(F)'), v => bhEl.innerHTML = v);
+    }
+    function drawPowers() {
+        if (core) {
+            const y = 30 + Math.sin(clock * 5) * 6;
+            box(core.x, y, core.y, 22, 22, 22, '#39ff14', 1, 1, clock * 3);
+            box(core.x, y, core.y, 30, 8, 30, '#eaffea', .8, 1, -clock * 4);
+            box(core.x, 120, core.y, 6, 200, 6, '#39ff14', .35, 1);
+            put(M.ring, TS(core.x, 3, core.y, 34 + 5 * Math.sin(clock * 8), 1, 34 + 5 * Math.sin(clock * 8)), '#39ff14', .95, 1);
+        }
+        if (monsterT > 0) put(M.ring, TS(me.x, 3, me.y, rad(me) * 1.5, 1, rad(me) * 1.5), '#39ff14', monsterT < 2 && Math.sin(clock * 20) > 0 ? .2 : .95, 1);
+        for (const m of meteors) {
+            put(M.disk, TS(m.x, 2.4, m.y, 100, 1, 100), '#ff1744', .22 + .15 * Math.abs(Math.sin(clock * 10)), 1);
+            put(M.ring, TS(m.x, 3, m.y, 100, 1, 100), '#ff1744', .95, 1);
+            if (m.t < 1.2) {
+                const h = m.t * 480 + 12;
+                box(m.x + h * .25, h, m.y, 30, 30, 30, '#ffb000', 1, 1, clock * 6);
+                for (let i = 1; i < 6; i++) box(m.x + (h + i * 26) * .25, h + i * 26, m.y, 24 - i * 3, 24 - i * 3, 24 - i * 3, i % 2 ? '#ff5a00' : '#ffd000', .8 - i * .1, 1);
+            }
+        }
+        if (hole) {
+            const p = 1 + .15 * Math.sin(clock * 14);
+            put(M.disk, TS(hole.x, 4, hole.y, 44 * p, 1, 44 * p), '#05000c', 1, 0);
+            for (let i = 1; i <= 3; i++) { const r = ((clock * -1.2 + i / 3) % 1 + 1) % 1 * 200 + 44; put(M.ring, TS(hole.x, 5 + i, hole.y, r, 1, r), '#c084fc', .9, 1); }
+            for (let i = 0; i < (lowQ ? 8 : 16); i++) { const k = (i / 16 + clock * .8) % 1, r = (1 - k) * 170 + 20, a = i * 2.4 + clock * 7; box(hole.x + Math.cos(a) * r, 8 + k * 40, hole.y + Math.sin(a) * r, 6, 6, 6, i % 2 ? '#e9d5ff' : '#7c3aed', 1, 1); }
+        }
+    }
+
+    // ===== colourful 3D home screen =====
+    const homeCss = document.createElement('style');
+    const HOME = { // top colour, bottom colour, side (depth) colour, dark text
+        play: ['#fff06a', '#ff8a00', '#a84300', 1], events: ['#ff8a5c', '#f0245e', '#8c0f36'], mode1: ['#c98bff', '#7a2ff0', '#42128f'], cities: ['#3ee6d6', '#0a82b8', '#054a6e'],
+        rooms: ['#6dff9e', '#0fae62', '#07653a'], garage: ['#ff7a7a', '#d81f3f', '#7d0c22'], missions: ['#ff8fd0', '#d62a8c', '#7c1050'], settings: ['#9db4d8', '#4a608c', '#27355a'],
+        help: ['#7fd4ff', '#1d7be0', '#0d4387'], news: ['#b9a2ff', '#5b46e0', '#2d2085'], career: ['#ffe27a', '#f0a000', '#8a5600', 1], frank: ['#79a8ff', '#2f55e8', '#172f8f'],
+        mute: ['#5ff0ff', '#0797b5', '#03556a'], langsMenu: ['#8f9bff', '#4636c9', '#251a7a'], daily: ['#ff9d6b', '#e8432a', '#861d0e'], week_reward: ['#ffe27a', '#e89a00', '#855100', 1], invite_side: ['#8dffb8', '#12a876', '#086046']
+    };
+    homeCss.textContent = `#ui .screen.home{background:radial-gradient(90% 70% at 15% 0,#ff2e8866,transparent 60%),radial-gradient(90% 70% at 95% 100%,#00e5ff55,transparent 60%),linear-gradient(160deg,#2b0f63cc,#0a1a4fe6)!important}
+#ui .home button[data-a]{position:relative;isolation:isolate;border:1px solid #ffffff90!important;border-radius:18px!important;color:#fff!important;text-shadow:0 2px 0 #0007;transition:transform .08s,box-shadow .08s}
+#ui .home button[data-a]::before{content:'';position:absolute;left:5px;right:5px;top:3px;height:42%;border-radius:14px 14px 50% 50%;background:linear-gradient(#ffffff73,#ffffff0d);pointer-events:none;z-index:-1}
+#ui .home button[data-a] small{color:inherit!important;opacity:.95}
+#ui .home button[data-a] svg{filter:drop-shadow(0 2px 0 #0008)}
+#ui .home button[data-a]:active{transform:translateY(4px)!important;box-shadow:0 1px 0 #0008,inset 0 -2px 6px #0004!important}
+` + Object.entries(HOME).map(([k, [a, b, d, dark]]) => `#ui .home button[data-a="${k}"]{background:linear-gradient(180deg,${a},${b})!important;box-shadow:0 5px 0 ${d},0 9px 14px #0009,inset 0 -3px 8px #0003!important${dark ? ';color:#3a1600!important;text-shadow:0 1px 0 #fff8' : ''}}`).join('\n') + `
+#ui .home button[data-a="play"]{animation:playGlow 1.4s ease-in-out infinite alternate}
+html.rot #ui .home button[data-a="mute"],html.rot #ui .home button[data-a="langsMenu"],html.rot #ui .home button[data-a="daily"],html.rot #ui .home button[data-a="week_reward"],html.rot #ui .home button[data-a="invite_side"]{font-size:11px!important;padding-inline:1px!important}
+@keyframes playGlow{from{filter:brightness(1) drop-shadow(0 0 2px #ffb000)}to{filter:brightness(1.12) drop-shadow(0 0 14px #ffb000)}}
+#ui .home h1{background:linear-gradient(180deg,#fff 15%,#ffe259 45%,#ff7a00 70%,#ff2e88)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 2px 0 #b0145a) drop-shadow(0 3px 0 #6d0b45) drop-shadow(0 4px 0 #35064f) drop-shadow(0 0 16px #ff2e8888)!important}
+#ui .home .card{background:linear-gradient(180deg,#3a2a7a,#1a1448)!important;border:2px solid #ffd23f!important;box-shadow:0 4px 0 #7a5800,0 8px 12px #0008!important}`;
+    document.head.appendChild(homeCss);
+
     function act(a) {
         audio();
+        if (hubAct(a)) return;
+        if (a === 'drone_up') { const l = droneLv(), c = DRONE_COST[l + 1]; if (l < 3 && coins >= c) { coins -= c; lootData.drone = l + 1; saveLoot(); save(); sfxChime([523, 784, 1046], 60, .2, .07); } return render(); }
+        if (a.startsWith('loot_')) { const k = a.slice(5); lootData.eq[k] = !lootData.eq[k]; saveLoot(); return render(); }
+        if (a.startsWith('rare_')) { const i = +a.slice(5); lootData.sel = lootData.sel === i ? -1 : i; saveLoot(); return render(); }
+        if (a.startsWith('paint')) { lootData.sel = -1; saveLoot(); }
         if (a === 'news' || a === 'newsx' || a === 'career') { newsOpen = a === 'newsx' ? false : a; render(); return; }
         if (a === 'saveName') {
             const i = ui.querySelector('input[data-f=name]');
@@ -7725,7 +8214,7 @@ ${card('✨', '#39ff88', '10 More — NEW', 'First Knockout, Great Save, Final C
         }
         if (a.startsWith('gtab_')) {
             const tab = a.slice(5);
-            garageTab = tab === 'tune' || tab === 'vip' ? tab : 'cars';
+            garageTab = tab === 'tune' || tab === 'vip' || tab === 'loot' ? tab : 'cars';
             return render();
         }
         if (a.startsWith('vip_use_'))
@@ -7926,42 +8415,52 @@ ${card('✨', '#39ff88', '10 More — NEW', 'First Knockout, Great Save, Final C
         joinCode = e.target.value; });
     // swipe up/down from anywhere in the menus, buttons included (a swipe never presses the button)
     let sw = null, swMoved = 0, swRaf = 0;
-    ui.addEventListener('pointerdown', e => {
+    const scrollCss = document.createElement('style');
+    scrollCss.textContent = '#ui,#ui *:not(input){touch-action:none!important;overscroll-behavior:contain}';
+    document.head.appendChild(scrollCss);
+    // every scrollable list under the finger, innermost first
+    document.addEventListener('pointerdown', e => {
         cancelAnimationFrame(swRaf);
         swMoved = 0;
-        const scr = e.target.closest('.screen');
-        if (!scr || e.target.tagName === 'INPUT' || e.button > 0)
+        if (!e.target.closest || e.target.tagName === 'INPUT' || e.button > 0 || e.target.closest('#alive-list,#intro'))
             return;
-        const grid = e.target.closest('#city-grid');
-        sw = { el: grid && grid.scrollHeight > grid.clientHeight ? grid : scr, id: e.pointerId, y: TD.y(e), last: TD.y(e), t: e.timeStamp, v: 0, on: false };
-    });
+        const boxes = [];
+        for (let n = e.target; n && n !== document.body && n.nodeType === 1; n = n.parentElement)
+            if (n.scrollHeight > n.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(n).overflowY))
+                boxes.push(n);
+        if (boxes.length)
+            sw = { boxes, id: e.pointerId, x0: e.clientX, y0: e.clientY, raw: false, last: 0, t: e.timeStamp, v: 0, on: false };
+    }, true);
+    const swScroll = (boxes, d) => { for (const el of boxes) { const was = el.scrollTop; el.scrollTop += d; if (el.scrollTop !== was) return true; } return false; };
     addEventListener('pointermove', e => {
         if (!sw || e.pointerId !== sw.id)
             return;
         if (!sw.on) {
-            if (Math.abs(TD.y(e) - sw.y) < 18 || sw.el.scrollHeight <= sw.el.clientHeight + 2)
+            const dx = e.clientX - sw.x0, dy = e.clientY - sw.y0;
+            if (Math.hypot(dx, dy) < 14)
                 return;
+            // rotated screen: accept a swipe along either side of the phone
+            sw.raw = TD.rot && Math.abs(dy) > Math.abs(dx);
             sw.on = true;
+            sw.last = sw.raw ? sw.y0 : TD.y({ clientX: sw.x0, clientY: sw.y0 });
         }
-        const d = sw.last - TD.y(e), dt = Math.max(8, e.timeStamp - sw.t), before = sw.el.scrollTop;
-        sw.el.scrollTop += d;
-        if (sw.el.id === 'city-grid' && sw.el.scrollTop === before)
-            sw.el.parentElement.scrollTop += d;
+        const p = sw.raw ? e.clientY : TD.y(e), d = sw.last - p, dt = Math.max(8, e.timeStamp - sw.t);
+        swScroll(sw.boxes, d);
         sw.v = d / dt;
-        sw.last = TD.y(e);
+        sw.last = p;
         sw.t = e.timeStamp;
     });
     function swEnd(e) {
         if (!sw || e.pointerId !== sw.id)
             return;
-        const { el, on } = sw;
+        const { boxes, on } = sw;
         let v = e.timeStamp - sw.t < 90 ? sw.v * 16 : 0;
         sw = null;
         if (!on)
             return;
         swMoved = performance.now();
-        const glide = () => { if (Math.abs(v) < .5 || !el.isConnected)
-            return; el.scrollTop += v; v *= .94; swRaf = requestAnimationFrame(glide); };
+        const glide = () => { if (Math.abs(v) < .5 || !boxes[0].isConnected || !swScroll(boxes, v))
+            return; v *= .94; swRaf = requestAnimationFrame(glide); };
         glide();
     }
     addEventListener('pointerup', swEnd);
@@ -8052,6 +8551,10 @@ ${card('✨', '#39ff88', '10 More — NEW', 'First Knockout, Great Save, Final C
         }
         try {
             frame(now);
+            addonUI();
+            drawWeather();
+            powerUI();
+            if (wheelPending && !wheelOpen && over && page === 'over') openWheel();
         }
         catch (e) {
             console.error(e);
@@ -10587,6 +11090,7 @@ ${apps.map((a, i) => `<a data-i="${i}" href="${a[2]}" target="_blank" rel="noope
             c.bko = Math.max(c.bko, run.ko | 0);
             c.s += sc0(win) >= 7 ? 1 : 0;
             tdStore.setItem('tdc_career', JSON.stringify(c));
+            hubEnd(win);
             run.winStreak = streak;
             run.bestStreak = best;
             const sc = (win ? 3 : 0) + Math.min(3, me.kills | 0) + Math.min(2, ((TM.stats() || {}).score || 0) / 1000 | 0) + (me.out ? 0 : 1);
@@ -10728,6 +11232,245 @@ ${apps.map((a, i) => `<a data-i="${i}" href="${a[2]}" target="_blank" rel="noope
         if (page === 'menu') render();
         return 100;
     };
+    // ===== HUB: Season Pass, Power Cores, Chaos Challenge, Rewards =====
+    var hubS, chaosNext = -1, chaos = -1, coreSaved = false;
+    function hubData() { if (!hubS) { try { hubS = JSON.parse(tdStore.getItem('tdc_hub')); } catch (e) { } hubS = Object.assign({ xp: 0, got: 0, core: '', day: '', done: [], last: 0 }, hubS || {}); } if (hubS.day !== today()) { hubS.day = today(); hubS.done = []; } return hubS; }
+    function hubSave() { tdStore.setItem('tdc_hub', JSON.stringify(hubS)); }
+    function seasonLv() { return Math.min(30, Math.floor(hubData().xp / 200)); }
+    function seasonPrize(l) { return l % 5 ? 80 + l * 10 : 500 + l * 30; }
+    function coreOn(id) { return !party && !cup && !gym && hubData().core === id; }
+    function cores() {
+        return [['ram', '🐂', 1, P2('الصدّام الحديدي', 'Iron Ram'), P2('ضرباتك أقوى ٢٠٪', 'Your hits are 20% stronger'), '#ff5a3d'],
+            ['turbo', '⚡', 3, P2('قلب التيربو', 'Turbo Heart'), P2('النيترو بيشحن أسرع', 'Nitro recharges faster'), '#ffb400'],
+            ['shield', '🛡', 6, P2('درع البداية', 'Start Shield'), P2('درع ٦ ثواني أول الجولة', '6 second shield at round start'), '#22b8ff'],
+            ['magnet', '🧲', 9, P2('مغناطيس العملات', 'Coin Magnet'), P2('عملات أكتر ٣٠٪', '30% more coins'), '#22c58b'],
+            ['pulse', '💥', 13, P2('نبضة الصدمة', 'Shock Pulse'), P2('موجة الصدمة بتشحن أسرع مرتين', 'Shockwave recharges twice as fast'), '#a66bff'],
+            ['saver', '🪂', 18, P2('طوق النجاة', 'Last Chance'), P2('بينقذك من الوقوع مرة في الجولة', 'Saves you from falling once per round'), '#ff4fa3']];
+    }
+    function chaosList() {
+        return [['🏎', P2('منافسين بسرعة جنونية', 'Hyper Rivals'), P2('أسرع وأشرس', 'Faster and fiercer'), 500, '#ff3d71'],
+            ['🎯', P2('حلبة ضيقة', 'Tiny Arena'), P2('الحلبة أصغر بكتير', 'A much smaller arena'), 700, '#ff9f1a'],
+            ['☄️', P2('ضربات نووية', 'Mega Impact'), P2('كل خبطة بتطير', 'Every hit sends cars flying'), 900, '#8b5cf6']];
+    }
+    function hubStart() {
+        chaos = (!cup && !gym && !party) ? chaosNext : -1;
+        chaosNext = -1;
+        coreSaved = false;
+        if (chaos === 0) for (const c of cars) if (c.bot) { c.pace += 40; c.aggr = 1; c.sharp *= .8; }
+        if (chaos === 1) edge *= .74;
+        if (coreOn('shield') && me) me.shield = 6;
+        if (chaos >= 0) shout('🌀 ' + chaosList()[chaos][1], 1);
+    }
+    function hubHit() { return chaos === 2 ? 1.6 : 1; }
+    function hubCd(i) { return i === 0 && coreOn('turbo') ? 1.5 : i === 1 && coreOn('pulse') ? 2 : 1; }
+    function hubGuard() {
+        if (coreSaved || !coreOn('saver') || !me || me.dead || me.out) return;
+        const d = Math.hypot(me.x, me.y);
+        if (d <= edge * .94) return;
+        const nx = me.x / d, ny = me.y / d, out = me.vx * nx + me.vy * ny;
+        if (out <= 0) return;
+        coreSaved = true;
+        me.x = nx * edge * .88; me.y = ny * edge * .88;
+        me.vx -= nx * (out * 1.5 + 90); me.vy -= ny * (out * 1.5 + 90);
+        burst(me.x, me.y, '#ff4fa3', 30);
+        shout('🪂 ' + cores()[5][3], 1);
+    }
+    function hubEnd(win) {
+        const s = hubData(), xp = 60 + 35 * (me.kills | 0) + (win ? 140 : 0) + (chaos >= 0 ? 60 : 0);
+        s.xp += xp;
+        s.last = xp;
+        let bonus = coreOn('magnet') ? Math.round((run.coins || 0) * .3) : 0;
+        if (chaos >= 0 && win && !s.done.includes(chaos)) { s.done.push(chaos); bonus += chaosList()[chaos][3]; }
+        if (bonus) { coins += bonus; run.coins += bonus; run.hub = bonus; save(); }
+        hubSave();
+    }
+    function hubReady() { return seasonLv() > hubData().got; }
+    function hubHead(icon, title, sub, col) { return `<div class="hub-head" style="--c:${col}"><i>${icon}</i><div><b>${title}</b><small>${sub}</small></div></div>`; }
+    function hubPage(p, back) {
+        const s = hubData(), lv = seasonLv();
+        if (p === 'season') {
+            const from = Math.max(1, Math.min(25, s.got + 1));
+            let cells = '';
+            for (let l = from; l < from + 6; l++)
+                cells += `<div class="hub-card ${l <= s.got ? 'done' : l <= lv ? 'ready' : 'locked'}" style="--c:${l % 5 ? '#3b82f6' : '#ffb400'}"><i>${l <= s.got ? '✅' : l <= lv ? '🎁' : '🔒'}</i><b>${P2('مستوى {n}', 'Level {n}', { n: l })}</b><small>${money(seasonPrize(l))}</small></div>`;
+            const pct = lv >= 30 ? 100 : (s.xp % 200) / 2;
+            return hubHead('🏁', P2('طريق المجد', 'Road to Glory'), P2('العب واكسب خبرة وافتح الجوايز', 'Play, earn XP and unlock prizes'), '#ffb400') +
+                `<div class="hub-bar"><span style="width:${pct}%"></span><em>${P2('مستوى {n}', 'Level {n}', { n: lv })} / 30 • ${lv >= 30 ? 'MAX' : (s.xp % 200) + ' / 200 XP'}</em></div><div class="hub-grid g6">${cells}</div>` +
+                `<div class="row">${btn('hub_claim', '🎁 ' + P2('استلم الجوايز', 'Claim prizes'), hubReady() ? 'big' : '', !hubReady())}${back}</div>`;
+        }
+        if (p === 'cores') {
+            const cells = cores().map(([id, ic, need, name, desc, col]) => `<button data-a="core_${id}" class="hub-card ${s.core === id ? 'on' : lv < need ? 'locked' : ''}" style="--c:${col}" ${lv < need ? 'disabled' : ''}><i>${lv < need ? '🔒' : ic}</i><b>${name}</b><small>${lv < need ? P2('يفتح في مستوى {n}', 'Unlocks at level {n}', { n: need }) : desc}</small>${s.core === id ? '<u>✔</u>' : ''}</button>`).join('');
+            return hubHead('🔮', P2('قلوب القوة', 'Power Cores'), P2('اختار قدرة واحدة لعربيتك (أوفلاين بس)', 'Equip one ability for your car (solo only)'), '#a66bff') + `<div class="hub-grid g3">${cells}</div>${back}`;
+        }
+        if (p === 'chaos') {
+            const cells = chaosList().map(([ic, name, desc, prize, col], i) => `<button data-a="chaos_${i}" class="hub-card tall" style="--c:${col}"><i>${ic}</i><b>${name}</b><small>${desc}</small><span>${s.done.includes(i) ? '✅ ' + P2('اتكسبت النهاردة', 'Won today') : '🏆 +' + money(prize)}</span></button>`).join('');
+            return hubHead('🌀', P2('تحدي الفوضى', 'Chaos Challenge'), P2('اكسب الجولة وخد الجايزة مرة كل يوم', 'Win the round to take each prize once a day'), '#ff3d71') + `<div class="hub-grid g3">${cells}</div>${back}`;
+        }
+        if (p === 'rewards') {
+            const lg = league();
+            return hubHead('🎁', P2('الجوايز', 'Rewards'), P2('هداياك في مكان واحد', 'All your gifts in one place'), '#22c58b') + `<div class="hub-list">` +
+                btn('daily', '🎁 ' + t('daily') + ' +' + money(100), '', daily === today()) +
+                (weekClaimed() ? '' : btn('week_reward', lg[1] + ' ' + P2('جايزة الأسبوع', 'Weekly prize') + ' +' + money(lg[4]))) +
+                btn('invite_side', '📨 ' + P2('ادعي صاحبك', 'Invite a friend') + ' +' + money(INVITE)) +
+                (cgAds() && !party ? btn('ad_power', powerNext ? '⚡ ✔ ' + (powerNext === 'big' ? P2('عربية أكبر', 'Bigger car') : P2('نيترو بلا حدود', 'Endless nitro')) : '🎬 ' + P2('صندوق القوة', 'Mystery power-up'), '', !!powerNext) + (daily === today() ? '' : btn('ad_daily', '🎬 ' + P2('اجمع +{m}', 'Get +{m}', { m: money(300) }))) : '') + `</div>${back}`;
+        }
+        return '';
+    }
+    function hubMenu() {
+        const s = hubData(), lv = seasonLv(), left = 3 - s.done.length, gift = daily !== today() || !weekClaimed();
+        const core = cores().find(c => c[0] === s.core);
+        const tile = (a, ic, name, sub, dot) => `<button data-a="${a}" class="hub-tile"><i>${ic}</i><b>${name}</b><small>${sub}</small>${dot ? '<u></u>' : ''}</button>`;
+        return `<div class="hub-tiles">${tile('season', '🏁', P2('طريق المجد', 'Road to Glory'), P2('مستوى {n}', 'Level {n}', { n: lv }), hubReady())}${tile('cores', core ? core[1] : '🔮', P2('قلوب القوة', 'Power Cores'), core ? core[3] : P2('اختار قدرة', 'Pick an ability'), false)}${tile('chaos', '🌀', P2('تحدي الفوضى', 'Chaos Challenge'), left + ' / 3', left > 0)}</div>` +
+            `<div class="row hub-row">${btn('events', '🏆 ' + P2('البطولات والتحديات', 'Events'))}${btn('frank', '🤝 ' + P2('ترتيب الأصحاب', 'Friends Rank'))}${btn('rewards', '🎁 ' + P2('الجوايز', 'Rewards') + (gift ? ' <u></u>' : ''))}</div>`;
+    }
+    function hubAct(a) {
+        const s = hubData();
+        if (a === 'season' || a === 'cores' || a === 'chaos' || a === 'rewards') { go(a); return true; }
+        if (a === 'hub_claim') {
+            let sum = 0;
+            while (s.got < seasonLv()) sum += seasonPrize(++s.got);
+            if (sum) { coins += sum; save(); hubSave(); sfxChime([523, 784, 1046], 60, .2, .07); }
+            render(); return true;
+        }
+        if (a.startsWith('core_')) { const id = a.slice(5); s.core = s.core === id ? '' : id; hubSave(); render(); return true; }
+        if (a.startsWith('chaos_')) { chaosNext = +a.slice(6); act('play'); return true; }
+        return false;
+    }
+    (() => {
+        const add = {
+            "Iron Ram": "铁甲冲角|Ariete de hierro|Aríete de ferro|Bélier d'acier|Demir Koçbaşı|Железный таран",
+            "Your hits are 20% stronger": "撞击力提高20%|Tus golpes son 20% más fuertes|Seus golpes ficam 20% mais fortes|Vos chocs sont 20% plus forts|Vuruşların %20 daha güçlü|Удары на 20% сильнее",
+            "Turbo Heart": "涡轮之心|Corazón turbo|Coração turbo|Cœur turbo|Turbo Kalp|Турбосердце",
+            "Nitro recharges faster": "氮气充能更快|El nitro recarga más rápido|O nitro recarrega mais rápido|Le nitro se recharge plus vite|Nitro daha hızlı dolar|Нитро заряжается быстрее",
+            "Start Shield": "开局护盾|Escudo inicial|Escudo inicial|Bouclier de départ|Başlangıç Kalkanı|Стартовый щит",
+            "6 second shield at round start": "开局获得6秒护盾|Escudo de 6 segundos al empezar|Escudo de 6 segundos no início|Bouclier de 6 secondes au départ|Tur başında 6 sn kalkan|Щит на 6 секунд в начале",
+            "Coin Magnet": "金币磁铁|Imán de monedas|Ímã de moedas|Aimant à pièces|Para Mıknatısı|Магнит монет",
+            "30% more coins": "金币增加30%|30% más monedas|30% mais moedas|30% de pièces en plus|%30 fazla para|На 30% больше монет",
+            "Shock Pulse": "冲击脉冲|Pulso de choque|Pulso de choque|Onde de choc|Şok Darbesi|Ударный импульс",
+            "Shockwave recharges twice as fast": "冲击波充能快一倍|La onda recarga el doble de rápido|A onda recarrega 2x mais rápido|L'onde se recharge 2x plus vite|Şok dalgası 2 kat hızlı dolar|Волна заряжается вдвое быстрее",
+            "Last Chance": "最后机会|Última oportunidad|Última chance|Dernière chance|Son Şans|Последний шанс",
+            "Saves you from falling once per round": "每回合救你一次，避免坠落|Te salva de caer una vez por ronda|Salva você de cair uma vez por rodada|Évite une chute par manche|Turda bir kez düşmekten kurtarır|Спасает от падения раз за раунд",
+            "Hyper Rivals": "疯狂对手|Rivales veloces|Rivais velozes|Rivaux déchaînés|Çılgın Rakipler|Бешеные соперники",
+            "Faster and fiercer": "更快更猛|Más rápidos y feroces|Mais rápidos e ferozes|Plus rapides et féroces|Daha hızlı ve sert|Быстрее и злее",
+            "Tiny Arena": "迷你赛场|Arena diminuta|Arena minúscula|Arène minuscule|Minik Arena|Крошечная арена",
+            "A much smaller arena": "赛场小得多|Una arena mucho más pequeña|Uma arena bem menor|Une arène bien plus petite|Çok daha küçük arena|Арена намного меньше",
+            "Mega Impact": "超级撞击|Megaimpacto|Megaimpacto|Méga impact|Mega Darbe|Мегаудар",
+            "Every hit sends cars flying": "每次碰撞都把车撞飞|Cada golpe lanza los autos|Cada batida faz voar|Chaque choc fait voler|Her vuruş uçurur|Каждый удар отправляет в полёт",
+            "Road to Glory": "荣耀之路|Camino a la gloria|Caminho da glória|Route de la gloire|Zafer Yolu|Путь к славе",
+            "Play, earn XP and unlock prizes": "比赛赚经验，解锁奖励|Juega, gana XP y desbloquea premios|Jogue, ganhe XP e libere prêmios|Jouez, gagnez de l'XP et des prix|Oyna, XP kazan, ödül aç|Играй, получай опыт и призы",
+            "Level {n}": "第{n}级|Nivel {n}|Nível {n}|Niveau {n}|Seviye {n}|Уровень {n}",
+            "Claim prizes": "领取奖励|Reclamar premios|Resgatar prêmios|Récupérer|Ödülleri al|Забрать призы",
+            "Power Cores": "能量核心|Núcleos de poder|Núcleos de poder|Noyaux de force|Güç Çekirdekleri|Ядра силы",
+            "Pick an ability": "选择能力|Elige una habilidad|Escolha um poder|Choisir un pouvoir|Yetenek seç|Выбери умение",
+            "Equip one ability for your car (solo only)": "给赛车装备一个能力（仅单人）|Equipa una habilidad (solo un jugador)|Equipe um poder (só no solo)|Équipez un pouvoir (solo)|Bir yetenek tak (tek oyuncu)|Одно умение (только соло)",
+            "Unlocks at level {n}": "{n}级解锁|Se abre en nivel {n}|Libera no nível {n}|Débloqué au niveau {n}|Seviye {n}'de açılır|С уровня {n}",
+            "Chaos Challenge": "混乱挑战|Reto del caos|Desafio do caos|Défi du chaos|Kaos Görevi|Вызов хаоса",
+            "Win the round to take each prize once a day": "赢下回合，每项奖励每天一次|Gana la ronda: un premio por día|Vença a rodada: um prêmio por dia|Gagnez : un prix par jour|Turu kazan, günde bir ödül|Победи: приз раз в день",
+            "Won today": "今日已赢|Ganado hoy|Ganho hoje|Gagné aujourd'hui|Bugün kazanıldı|Получено сегодня",
+            "Rewards": "奖励|Premios|Prêmios|Cadeaux|Ödüller|Награды",
+            "All your gifts in one place": "所有礼物都在这里|Todos tus regalos aquí|Todos os presentes aqui|Tous vos cadeaux ici|Tüm hediyelerin burada|Все подарки здесь",
+            "Invite a friend": "邀请好友|Invita a un amigo|Convide um amigo|Inviter un ami|Arkadaşını davet et|Пригласи друга"
+        };
+        for (const [en, v] of Object.entries(add)) { const p = v.split('|'); ZH[en] = ZH[en] || p[0]; XT[en] = XT[en] || p.slice(1); }
+        const css = document.createElement('style');
+        css.textContent = `
+#ui .hub-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#ui .home button.hub-tile,#ui button.hub-card,#ui .hub-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;text-align:center;line-height:1.15;color:#fff}
+#ui .home button.hub-tile{padding:min(9px,calc(2 * var(--vh,1vh))) 3px!important;background:linear-gradient(180deg,#37277a,#17123f)!important;box-shadow:0 5px 0 #0b0828,0 9px 14px #0008!important;font-size:min(11.5px,calc(4.6 * var(--vh,1vh)))!important}
+#ui .home button[data-a="season"]{border:2px solid #ffc229!important}#ui .home button[data-a="cores"]{border:2px solid #b57bff!important}#ui .home button[data-a="chaos"]{border:2px solid #ff4d7d!important}
+#ui .hub-tile i{font-style:normal;font-size:min(24px,calc(8 * var(--vh,1vh)))}
+#ui .hub-tile small{font-size:.86em;opacity:.8}
+#ui .hub-row button{font-size:min(11.5px,calc(4.6 * var(--vh,1vh)))!important;padding-inline:4px!important;min-width:0}
+#ui .home button[data-a="rewards"]{background:linear-gradient(180deg,#5ee6a8,#0f9d6c)!important;box-shadow:0 5px 0 #075f41,0 9px 14px #0009!important}
+#ui .hub-tile u,#ui button[data-a="rewards"] u{position:absolute;top:4px;right:5px;width:9px;height:9px;border-radius:50%;background:#ff2e4d;border:2px solid #fff}
+#ui .home .menu-grid.six{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+#ui .home .chips{position:absolute;top:max(6px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));display:flex;gap:6px;z-index:2}
+#ui .home .chips button{width:auto!important;min-height:0!important;margin:0!important;padding:4px 10px!important;font-size:11px!important;border-radius:999px!important}
+#ui .hub-head{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:16px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 45%,#10163a),#10163a);border:1px solid var(--c)}
+#ui .hub-head i{font-style:normal;font-size:28px}#ui .hub-head b{display:block;font-size:17px}#ui .hub-head small{display:block;opacity:.8;font-size:11px}
+#ui .hub-grid{display:grid;gap:8px}#ui .hub-grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}#ui .hub-grid.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+#ui .screen .hub-card{margin:0;width:100%;padding:min(9px,calc(2 * var(--vh,1vh))) 5px!important;border-radius:16px!important;border:2px solid var(--c)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 38%,#141b42),#0d1230)!important;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 55%,#000),0 8px 12px #0007!important;font-size:min(12px,calc(5 * var(--vh,1vh)))!important}
+#ui .hub-card i{font-style:normal;font-size:min(26px,calc(8.5 * var(--vh,1vh)))}
+#ui .hub-card small{font-size:.84em;opacity:.85}
+#ui .hub-card span{margin-top:3px;padding:2px 9px;border-radius:999px;background:#0008;color:#ffd23f;font-weight:900;font-size:.9em}
+#ui .hub-card u{position:absolute;top:3px;right:7px;text-decoration:none;color:#7dffb0;font-size:16px}
+#ui .screen .hub-card.on{border-color:#7dffb0!important;box-shadow:0 0 14px #7dffb088!important}
+#ui .screen .hub-card.locked{filter:grayscale(.65);opacity:.65}#ui .screen .hub-card.done{opacity:.55}#ui .screen .hub-card.ready{box-shadow:0 0 14px #ffd23f99!important}
+#ui .hub-bar{position:relative;height:20px;border-radius:999px;background:#0009;border:1px solid #ffffff40;overflow:hidden}
+#ui .hub-bar span{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ff7a00,#ffd23f)}
+#ui .hub-bar em{position:relative;display:block;text-align:center;font:800 11px/20px system-ui,sans-serif;text-shadow:0 1px 2px #000}
+#ui .hub-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+/* tidy cards on every other screen */
+#ui .screen:not(.home) .card{border-radius:16px!important;border:1px solid #8fa6ff55!important;background:linear-gradient(180deg,#232c66ee,#0e1334f2)!important;box-shadow:inset 0 1px 0 #ffffff26,0 4px 0 #070a1f,0 8px 14px #0007!important}`;
+        css.textContent += '\n/* colourful buttons and cards */\n#ui .screen:not(.home):not(.garage) button[data-a]:not(.big):not(.hub-card):not([style]):not(:disabled):nth-of-type(8n+1),#ui .screen.garage button[data-a^="tab"]:nth-of-type(8n+1){background:linear-gradient(180deg,#3b82f6,#1e3a8a)!important;border:1px solid #ffffff66!important;box-shadow:0 4px 0 #0007,inset 0 2px 0 #ffffff40!important;color:#fff!important;text-shadow:0 1px 2px #0009}\n#ui .screen:not(.home):not(.garage) button[data-a]:not(.big):not(.hub-card):not([style]):not(:disabled):nth-of-type(8n+2),#ui .screen.garage button[data-a^="tab"]:nth-of-type(8n+2){background:linear-gradient(180deg,#a855f7,#581c87)!important;border:1px solid #ffffff66!important;box-shadow:0 4px 0 #0007,inset 0 2px 0 #ffffff40!important;color:#fff!important;text-shadow:0 1px 2px #0009}\n#ui .screen:not(.home):not(.garage) button[data-a]:not(.big):not(.hub-card):not([style]):not(:disabled):nth-of-type(8n+3),#ui .screen.garage button[data-a^="tab"]:nth-of-type(8n+3){background:linear-gradient(180deg,#ec4899,#831843)!important;border:1px solid #ffffff66!important;box-shadow:0 4px 0 #0007,inset 0 2px 0 #ffffff40!important;color:#fff!important;text-shadow:0 1px 2px #0009}\n#ui .screen:not(.home):not(.garage) button[data-a]:not(.big):not(.hub-card):not([style]):not(:disabled):nth-of-type(8n+4),#ui .screen.garage button[data-a^="tab"]:nth-of-type(8n+4){background:linear-gradient(180deg,#14b8a6,#134e4a)!important;border:1px solid #ffffff66!important;box-shadow:0 4px 0 #0007,inset 0 2px 0 #ffffff40!important;color:#fff!important;text-shadow:0 1px 2px #0009}\n#ui .screen:not(.home):not(.garage) button[data-a]:not(.big):not(.hub-card):not([style]):not(:disabled):nth-of-type(8n+5),#ui .screen.garage button[data-a^="tab"]:nth-of-type(8n+5){background:linear-gradient(180deg,#f97316,#7c2d12)!important;border:1px solid #ffffff66!important;box-shadow:0 4px 0 #0007,inset 0 2px 0 #ffffff40!important;color:#fff!important;text-shadow:0 1px 2px #0009}\n#ui .screen:not(.home):not(.garage) button[data-a]:not(.big):not(.hub-card):not([style]):not(:disabled):nth-of-type(8n+6),#ui .screen.garage button[data-a^="tab"]:nth-of-type(8n+6){background:linear-gradient(180deg,#22c55e,#14532d)!important;border:1px solid #ffffff66!important;box-shadow:0 4px 0 #0007,inset 0 2px 0 #ffffff40!important;color:#fff!important;text-shadow:0 1px 2px #0009}\n#ui .screen:not(.home):not(.garage) button[data-a]:not(.big):not(.hub-card):not([style]):not(:disabled):nth-of-type(8n+7),#ui .screen.garage button[data-a^="tab"]:nth-of-type(8n+7){background:linear-gradient(180deg,#06b6d4,#164e63)!important;border:1px solid #ffffff66!important;box-shadow:0 4px 0 #0007,inset 0 2px 0 #ffffff40!important;color:#fff!important;text-shadow:0 1px 2px #0009}\n#ui .screen:not(.home):not(.garage) button[data-a]:not(.big):not(.hub-card):not([style]):not(:disabled):nth-of-type(8n+8),#ui .screen.garage button[data-a^="tab"]:nth-of-type(8n+8){background:linear-gradient(180deg,#ef4444,#7f1d1d)!important;border:1px solid #ffffff66!important;box-shadow:0 4px 0 #0007,inset 0 2px 0 #ffffff40!important;color:#fff!important;text-shadow:0 1px 2px #0009}\n#ui .screen:not(.home):not(.garage)>.row:nth-of-type(5n+1) button:not(.big):not(.hub-card):not([style]):not(:disabled){filter:hue-rotate(0deg)}\n#ui .screen:not(.home):not(.garage)>.row:nth-of-type(5n+2) button:not(.big):not(.hub-card):not([style]):not(:disabled){filter:hue-rotate(70deg)}\n#ui .screen:not(.home):not(.garage)>.row:nth-of-type(5n+3) button:not(.big):not(.hub-card):not([style]):not(:disabled){filter:hue-rotate(140deg)}\n#ui .screen:not(.home):not(.garage)>.row:nth-of-type(5n+4) button:not(.big):not(.hub-card):not([style]):not(:disabled){filter:hue-rotate(220deg)}\n#ui .screen:not(.home):not(.garage)>.row:nth-of-type(5n+5) button:not(.big):not(.hub-card):not([style]):not(:disabled){filter:hue-rotate(290deg)}\n#ui .screen:not(.home):not(.garage) .lang-card.sel{outline:3px solid #ffe259;outline-offset:2px}\n#ui .screen:not(.home):not(.garage) button[data-a="menu"]{background:linear-gradient(180deg,#64748b,#334155)!important;filter:none}\n#ui .screen:not(.home):not(.garage) .card:nth-of-type(4n+1){border-inline-start:5px solid #3b82f6!important;background:linear-gradient(100deg,color-mix(in srgb,#3b82f6 30%,#121838),#0e1334 75%)!important}\n#ui .screen:not(.home):not(.garage) .card:nth-of-type(4n+2){border-inline-start:5px solid #a855f7!important;background:linear-gradient(100deg,color-mix(in srgb,#a855f7 30%,#121838),#0e1334 75%)!important}\n#ui .screen:not(.home):not(.garage) .card:nth-of-type(4n+3){border-inline-start:5px solid #ec4899!important;background:linear-gradient(100deg,color-mix(in srgb,#ec4899 30%,#121838),#0e1334 75%)!important}\n#ui .screen:not(.home):not(.garage) .card:nth-of-type(4n+4){border-inline-start:5px solid #14b8a6!important;background:linear-gradient(100deg,color-mix(in srgb,#14b8a6 30%,#121838),#0e1334 75%)!important}\n#ui .screen h2{filter:drop-shadow(0 0 10px #29e7ff99)}\n';
+        css.textContent += '.toast{top:max(4px,env(safe-area-inset-top))!important;bottom:auto!important;pointer-events:none;font-size:12px!important;padding:5px 12px!important}';
+        css.textContent += '#ui .screen.garage .gtabs button[data-a="gtab_loot"]{background:linear-gradient(180deg,#ef4444,#7f1d1d)!important;border:1px solid #ffffff66!important;color:#fff!important;box-shadow:0 3px 0 #0007,inset 0 2px 0 #ffffff40!important}#ui .screen.garage .gtabs button[data-a="gtab_cars"]{background:linear-gradient(180deg,#3b82f6,#1e3a8a)!important;border:1px solid #ffffff66!important;color:#fff!important;box-shadow:0 3px 0 #0007,inset 0 2px 0 #ffffff40!important}#ui .screen.garage .gtabs button[data-a="gtab_tune"]{background:linear-gradient(180deg,#22c55e,#14532d)!important;border:1px solid #ffffff66!important;color:#fff!important;box-shadow:0 3px 0 #0007,inset 0 2px 0 #ffffff40!important}#ui .screen.garage .gtabs button[data-a="gtab_vip"]{background:linear-gradient(180deg,#f59e0b,#78350f)!important;border:1px solid #ffffff66!important;color:#fff!important;box-shadow:0 3px 0 #0007,inset 0 2px 0 #ffffff40!important}#ui .screen.garage .gtabs button.sel{outline:2px solid #ffe259;outline-offset:1px}#ui .screen.garage .card:nth-of-type(4n+1){border:1.5px solid #3b82f6!important;background:linear-gradient(110deg,color-mix(in srgb,#3b82f6 38%,#141b42),#0d1230 80%)!important}#ui .screen.garage .card:nth-of-type(4n+2){border:1.5px solid #a855f7!important;background:linear-gradient(110deg,color-mix(in srgb,#a855f7 38%,#141b42),#0d1230 80%)!important}#ui .screen.garage .card:nth-of-type(4n+3){border:1.5px solid #ec4899!important;background:linear-gradient(110deg,color-mix(in srgb,#ec4899 38%,#141b42),#0d1230 80%)!important}#ui .screen.garage .card:nth-of-type(4n+4){border:1.5px solid #14b8a6!important;background:linear-gradient(110deg,color-mix(in srgb,#14b8a6 38%,#141b42),#0d1230 80%)!important}#ui .screen.garage button[data-a^="style_"]{background-image:linear-gradient(180deg,#3b4a9a,#141a45)!important;box-shadow:0 3px 0 #0007,inset 0 2px 0 #ffffff30!important}';
+        document.head.appendChild(css);
+    })();
+    // ===== translations for What's New, Career and leftovers =====
+    var TWD;
+    function TW(en) {
+        if (!TWD) TWD = Object.fromEntries(`
+What's New~إيه الجديد~更新内容~Novedades~Novidades~Nouveautés~Yenilikler~Что нового
+100 Cities, 10 Worlds~١٠٠ مدينة و١٠ عوالم~100座城市，10个世界~100 ciudades, 10 mundos~100 cidades, 10 mundos~100 villes, 10 mondes~100 şehir, 10 dünya~100 городов, 10 миров
+Unlock city icons and climb the leagues.~افتح رموز المدن واطلع في الدوريات.~解锁城市图标，晋级联赛。~Desbloquea íconos y sube de liga.~Libere ícones e suba de liga.~Débloquez des icônes et montez de ligue.~Şehir simgeleri aç, liglerde yüksel.~Открывай значки и поднимайся в лигах.
+New Difficulty Curve~صعوبة جديدة~全新难度曲线~Nueva dificultad~Nova dificuldade~Nouvelle difficulté~Yeni zorluk~Новая сложность
+Cities 1–3 teach you the game. From City 4, rivals fight back and every city has its own zones.~أول ٣ مدن بتعلمك. من المدينة ٤ المنافسين بيقاوموا وكل مدينة ليها أقسامها.~前3座城市教你玩法。从第4座起对手会反击，每座城市都有独特区域。~Las ciudades 1–3 enseñan. Desde la 4 los rivales luchan y cada ciudad tiene zonas.~As cidades 1–3 ensinam. A partir da 4 os rivais reagem e cada cidade tem zonas.~Les villes 1 à 3 vous forment. Dès la 4, les rivaux ripostent et chaque ville a ses zones.~1–3. şehir öğretir. 4. şehirden sonra rakipler karşı koyar, her şehrin bölgeleri var.~Города 1–3 учат игре. С 4-го соперники дают отпор, у каждого города свои зоны.
+KO Streak — NEW~سلسلة الإقصاء~连续淘汰~Racha de KO~Sequência de KO~Série de KO~KO serisi~Серия нокаутов
+Knock out rivals one after another for DOUBLE, TRIPLE and MEGA KO.~اقصي المنافسين ورا بعض علشان دبل وتربل وميجا.~连续淘汰对手，触发双杀、三杀和超级击杀。~Elimina seguidos para DOBLE, TRIPLE y MEGA KO.~Elimine em sequência para DUPLO, TRIPLO e MEGA KO.~Enchaînez pour un DOUBLE, TRIPLE et MÉGA KO.~Art arda eleyin: İKİLİ, ÜÇLÜ, MEGA KO.~Выбивай подряд: ДАБЛ, ТРИПЛ и МЕГА.
+Final 3 — NEW~آخر ٣~最后三强~Los 3 finales~Os 3 finais~Les 3 derniers~Son 3~Финал трёх
+When only three cars are left, the showdown is announced.~لما يفضل ٣ عربيات بتبدأ المواجهة الأخيرة.~只剩三辆车时宣布决战。~Con tres autos se anuncia el duelo final.~Com três carros começa o duelo final.~À trois voitures, le duel final est annoncé.~Üç araba kalınca final duyurulur.~Когда остаётся три машины, объявляется финал.
+Evolution & Collapse — NEW~تطور وانهيار~进化与崩塌~Evolución y colapso~Evolução e colapso~Évolution et effondrement~Evrim ve çöküş~Эволюция и обвал
+Your car evolves during the match, the arena closes in, and your rival returns for payback.~عربيتك بتتطور، الحلبة بتضيق، ومنافسك بيرجع للانتقام.~赛车在比赛中进化，赛场收缩，宿敌回来复仇。~Tu auto evoluciona, la arena se cierra y tu rival vuelve.~Seu carro evolui, a arena fecha e o rival volta.~Votre voiture évolue, l'arène se resserre, le rival revient.~Araban evrilir, arena daralır, rakibin geri döner.~Машина растёт, арена сжимается, соперник мстит.
+RAMPAGE MODE — NEW~وضع الهياج~狂暴模式~Modo furia~Modo fúria~Mode furie~Öfke modu~Режим ярости
+Every 2 knockouts unlock 7 seconds of monster hits and full nitro.~كل إقصاءين يفتحوا ٧ ثواني ضربات وحشية ونيترو.~每淘汰2辆，获得7秒猛击和满氮气。~Cada 2 KO: 7 s de golpes brutales y nitro.~A cada 2 KOs: 7 s de batidas brutais e nitro.~Tous les 2 KO : 7 s de chocs monstres et nitro.~Her 2 KO'da 7 sn canavar vuruş ve nitro.~Каждые 2 нокаута: 7 с мощных ударов и нитро.
+Revenge — NEW~الانتقام~复仇~Venganza~Vingança~Revanche~İntikam~Месть
+Knock out the rival who rammed you.~اقصي اللي خبطك.~淘汰撞过你的对手。~Elimina al que te chocó.~Elimine quem bateu em você.~Éliminez celui qui vous a percuté.~Sana çarpan rakibi ele.~Выбей того, кто тебя таранил.
+Match Grade & Win Streak — NEW~تقييم وسلسلة فوز~评级与连胜~Nota y racha~Nota e sequência~Note et série~Maç notu ve seri~Оценка и серия
+Earn S, A, B or C each match and keep your top-3 streak alive.~خد S أو A أو B أو C وحافظ على سلسلتك.~每局获得S、A、B或C评级，保持前三连胜。~Gana S, A, B o C y mantén tu racha top 3.~Ganhe S, A, B ou C e mantenha o top 3.~Obtenez S, A, B ou C et gardez la série top 3.~Her maç S, A, B, C al, ilk 3 serini koru.~Получай S, A, B, C и держи серию топ-3.
+Events & Rewards~البطولات والجوايز~活动与奖励~Eventos y premios~Eventos e prêmios~Événements et prix~Etkinlik ve ödül~События и награды
+Hourly Championships, Pro Cup, Daily Gifts, Missions and Friends Leaderboard.~بطولات وكأس المحترفين وهدايا ومهمات وترتيب الأصحاب.~整点锦标赛、职业杯、每日礼物、任务和好友榜。~Campeonatos, copa pro, regalos, misiones y ranking.~Campeonatos, copa pro, presentes, missões e ranking.~Championnats, coupe pro, cadeaux, missions et classement.~Şampiyonalar, pro kupa, hediyeler, görevler, sıralama.~Чемпионаты, кубок, подарки, задания и рейтинг.
+Play Together~العبوا سوا~一起玩~Jueguen juntos~Joguem juntos~Jouez ensemble~Birlikte oyna~Играйте вместе
+Online matchmaking and private rooms with shareable codes.~لعب أونلاين وغرف خاصة بكود.~在线匹配和带房间码的私人房间。~Partidas en línea y salas con código.~Partidas online e salas com código.~Parties en ligne et salons à code.~Online eşleşme ve kodlu özel odalar.~Онлайн и закрытые комнаты по коду.
+4 Camera Views~٤ زوايا كاميرا~4种视角~4 cámaras~4 câmeras~4 caméras~4 kamera~4 камеры
+High, Low, Right Behind and Inside Car.~عالية وواطية وورا العربية ومن جوه.~高位、低位、车尾和车内。~Alta, baja, detrás e interior.~Alta, baixa, atrás e interna.~Haute, basse, derrière et intérieur.~Yüksek, alçak, arkadan ve içeriden.~Сверху, снизу, сзади и из салона.
+Deep Garage~جراج كبير~超级车库~Garaje completo~Garagem completa~Grand garage~Dev garaj~Большой гараж
+Dozens of cars, 360° preview, upgrades, trails, paint, tints, kits and rims.~عشرات العربيات ومعاينة ٣٦٠ وترقيات ودهانات وجنوط.~数十辆车、360°预览、升级、尾迹、喷漆和轮毂。~Decenas de autos, vista 360°, mejoras, pintura y llantas.~Dezenas de carros, 360°, melhorias, pintura e rodas.~Des dizaines de voitures, vue 360°, options et jantes.~Onlarca araba, 360°, yükseltme, boya ve jant.~Десятки машин, обзор 360°, тюнинг, краска, диски.
+10 More — NEW~١٠ إضافات تانية~又有10项新内容~10 más~Mais 10~10 de plus~10 yenilik daha~Ещё 10
+First Knockout, Great Save, Final Countdown, Survivor, SMASH hits, KO counter, Highlights, Career, Ranks and Trophies.~أول إقصاء وإنقاذ وعد تنازلي وعداد وإنجازات ورتب وكؤوس.~首杀、惊险自救、倒计时、幸存者、重击、击杀数、集锦、生涯、段位和奖杯。~Primer KO, salvada, cuenta final, contador, resumen, carrera y trofeos.~Primeiro KO, salvamento, contagem, contador, destaques, carreira e troféus.~Premier KO, sauvetage, compte à rebours, compteur, carrière et trophées.~İlk KO, kurtuluş, geri sayım, sayaç, kariyer ve kupalar.~Первый нокаут, спасение, отсчёт, счётчик, карьера и трофеи.
+First Race~أول سباق~首场比赛~Primera carrera~Primeira corrida~Première course~İlk yarış~Первая гонка
+First Win~أول فوز~首胜~Primera victoria~Primeira vitória~Première victoire~İlk zafer~Первая победа
+10 Wins~١٠ انتصارات~10胜~10 victorias~10 vitórias~10 victoires~10 zafer~10 побед
+50 Wins~٥٠ فوز~50胜~50 victorias~50 vitórias~50 victoires~50 zafer~50 побед
+10 KOs~١٠ إقصاءات~淘汰10辆~10 KO~10 KOs~10 KO~10 KO~10 нокаутов
+100 KOs~١٠٠ إقصاء~淘汰100辆~100 KO~100 KOs~100 KO~100 KO~100 нокаутов
+2 KOs in a race~إقصاءين في سباق~单局淘汰2辆~2 KO en una carrera~2 KOs numa corrida~2 KO en une course~Bir yarışta 2 KO~2 нокаута за гонку
+5 KOs in a race~٥ إقصاءات في سباق~单局淘汰5辆~5 KO en una carrera~5 KOs numa corrida~5 KO en une course~Bir yarışta 5 KO~5 нокаутов за гонку
+S Grade~تقييم S~S评级~Nota S~Nota S~Note S~S notu~Оценка S
+10 S Grades~١٠ تقييمات S~10次S评级~10 notas S~10 notas S~10 notes S~10 S notu~10 оценок S
+Monster Hit~خبطة وحشية~猛烈一击~Golpe brutal~Batida brutal~Choc monstre~Canavar vuruş~Мощный удар
+Veteran: 100 races~خبرة ١٠٠ سباق~老将：100场~Veterano: 100 carreras~Veterano: 100 corridas~Vétéran : 100 courses~Kıdemli: 100 yarış~Ветеран: 100 гонок
+ROOKIE~مبتدئ~新手~NOVATO~NOVATO~DÉBUTANT~ÇAYLAK~НОВИЧОК
+RACER~متسابق~车手~PILOTO~PILOTO~PILOTE~YARIŞÇI~ГОНЩИК
+PRO~محترف~职业~PRO~PRO~PRO~PRO~ПРОФИ
+MASTER~أستاذ~大师~MAESTRO~MESTRE~MAÎTRE~USTA~МАСТЕР
+LEGEND~أسطورة~传奇~LEYENDA~LENDA~LÉGENDE~EFSANE~ЛЕГЕНДА
+Top rank reached!~وصلت لأعلى رتبة!~已达最高段位！~¡Rango máximo!~Posto máximo!~Rang maximal !~En yüksek rütbe!~Высший ранг!
+KOs to~إقصاء لرتبة~次淘汰后升为~KO para~KOs para~KO avant~KO kaldı:~нокаутов до
+Races~السباقات~场次~Carreras~Corridas~Courses~Yarış~Гонки
+Wins~الفوز~胜场~Victorias~Vitórias~Victoires~Zafer~Победы
+Win rate~نسبة الفوز~胜率~% victorias~% vitórias~% victoires~Kazanma~% побед
+Total KOs~كل الإقصاءات~总淘汰~KO totales~KOs totais~KO total~Toplam KO~Всего нокаутов
+Best KOs~أحسن إقصاء~最佳淘汰~Mejor KO~Melhor KO~Record KO~En iyi KO~Рекорд
+S Grades~تقييمات S~S次数~Notas S~Notas S~Notes S~S notları~Оценки S
+Trophies~الكؤوس~奖杯~Trofeos~Troféus~Trophées~Kupalar~Трофеи
+Let's Drive!~يلا نسوق!~出发！~¡A conducir!~Bora correr!~En route !~Hadi sür!~Поехали!
+Close~إغلاق~关闭~Cerrar~Fechar~Fermer~Kapat~Закрыть
+`.trim().split('\n').map(l => { const p = l.split('~'); return [p[0], p]; }));
+        const p = TWD[en], o = { ar: 1, zh: 2, es: 3, pt: 4, fr: 5, tr: 6, ru: 7 }[lang];
+        return p && o ? p[o] : en;
+    }
+    Object.assign(ZH, { "BLACK HOLE!": "黑洞！", "Beat a City Boss": "击败城市首领", "CITY BOSS": "城市首领", "COLLECT": "领取", "Color": "颜色", "Drone": "无人机", "Drone Buddy": "无人机伙伴", "Drone upgraded!": "无人机已升级！", "FIRE START": "烈焰开局", "Firefly Night": "萤火之夜", "Thunder Rain": "雷雨", "Sandstorm": "沙尘暴", "Snowfall": "降雪", "Petal Breeze": "花瓣微风", "His car is yours!": "他的车归你了！", "Knock out rivals to find it": "淘汰对手来寻找", "LUCKY WHEEL": "幸运转盘", "Loot": "战利品", "Loot Parts": "战利品零件", "METEOR STORM! Avoid red circles": "流星雨！避开红圈", "Monster Core! Grab it": "怪兽核心！快抢", "RAGE READY! Press R": "怒气已满！按R", "Rare Boss Colors": "稀有首领配色", "Rare color: ": "稀有颜色：", "SPIN!": "转动！", "Upgrade: faster, stronger zaps": "升级：电击更快更强", "equip in Garage": "在车库装备" });
     window.__tdReady = 1;
     requestAnimationFrame(loop);
 });

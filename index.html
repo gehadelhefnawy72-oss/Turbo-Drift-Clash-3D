@@ -181,7 +181,7 @@ small{display:block;font-weight:600;color:#cbd5f5;font-size:12px}
 .ko-flag svg{width:19px;height:19px;display:block}
 .ko-txt{display:flex;flex-direction:column;min-width:0;line-height:1.15}
 .ko-killer{font:900 12.5px system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif;color:#ffd23f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.85)}
-.ko-victim{font:800 10px system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif;color:#fde68a;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ko-victim{font:800 11px system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif;color:#fde68a;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @keyframes koPop{from{opacity:0;transform:translateX(18px) scale(.86)}to{opacity:1;transform:none}}
 @keyframes koGlow{from{box-shadow:0 6px 20px rgba(0,0,0,.62),0 0 10px rgba(255,210,63,.3)}to{box-shadow:0 6px 24px rgba(0,0,0,.7),0 0 22px rgba(255,46,136,.55)}}
 @keyframes flagWave{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
@@ -251,7 +251,7 @@ body.cockpit-clean #alive-list{display:none!important}
 #sp-bar{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:3px}
 #sp-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#10d99f,#29e7ff,#ff2e88)}
 #sp-val{font:900 22px/1 system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
-#sp-unit{font:800 9.5px system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif;color:#7dd3fc;letter-spacing:.8px}
+#sp-unit{font:800 11px system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif;color:#7dd3fc;letter-spacing:.8px}
 
 /* Bottom-left circular steering buttons matching screenshot */
 #steer{
@@ -284,7 +284,7 @@ body.cockpit-clean #alive-list{display:none!important}
   box-shadow:0 4px 18px rgba(0,0,0,.5);
 }
 #ui #skills button svg{width:24px;height:24px;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-#ui #skills button span{font:900 10px system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif;letter-spacing:.6px;color:#fff;position:relative;z-index:3;text-shadow:0 1px 4px #000}
+#ui #skills button span{font:900 11px system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif;letter-spacing:.6px;color:#fff;position:relative;z-index:3;text-shadow:0 1px 4px #000}
 #ui #skills button[data-s="2"]{border:3px solid #29e7ff;box-shadow:0 0 16px rgba(41,231,255,.55)}
 #ui #skills button[data-s="2"] svg{stroke:#29e7ff}
 #ui #skills button[data-s="1"]{border:3px solid #ffd23f;box-shadow:0 0 16px rgba(255,210,63,.55)}
@@ -370,7 +370,7 @@ body.portrait-lock #rotate-lock{display:flex}
   position:absolute;
   top:max(60px,calc(env(safe-area-inset-top) + 56px));
   left:50%;transform:translateX(-50%);
-  font:800 10.5px/1 system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif;color:#a5f3fc;letter-spacing:.5px;
+  font:800 11px/1 system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif;color:#a5f3fc;letter-spacing:.5px;
   background:rgba(7,12,26,.72);border:1px solid rgba(41,231,255,.35);
   border-radius:999px;padding:3px 10px;pointer-events:none;white-space:nowrap;
 }
@@ -556,7 +556,13 @@ html[lang=zh-CN] body,html[lang=zh-CN] body *{font-family:system-ui,PingFang SC,
 <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 </head>
 <body data-state="title">
+<style>html.rot body{position:fixed!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:var(--app-w)!important;height:var(--app-h)!important;transform-origin:0 0;transform:translateX(var(--app-h)) rotate(90deg)}</style>
+<script>/* landscape from the very first frame, before the intro is drawn */(function(){var r=document.documentElement,w=innerWidth,h=innerHeight;if(matchMedia('(pointer:coarse)').matches&&h>w){r.classList.add('rot');[['--app-w',h],['--app-h',w],['--vw',h/100],['--vh',w/100]].forEach(function(v){r.style.setProperty(v[0],v[1]+'px')})}})();</script>
 <style id="td-intro-style">
+#td-intro .tdi-streak{position:absolute;left:-30%;width:26%;height:2px;background:linear-gradient(90deg,transparent,currentColor);box-shadow:0 0 10px currentColor;opacity:.7;animation:tdiStreak linear infinite;pointer-events:none;z-index:1}
+@keyframes tdiStreak{from{transform:translateX(0)}to{transform:translateX(620%)}}
+#td-intro .tdi-go{font:900 18px system-ui;letter-spacing:1.5px;color:#2a1400;background:linear-gradient(180deg,#fff27a,#ff8a00);border:2px solid #fff6c2;border-radius:30px;padding:11px 44px;box-shadow:0 5px 0 #8a3800,0 0 26px #ffb000;animation:tdiPulse .7s ease-in-out infinite alternate;cursor:pointer}
+@keyframes tdiPulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 #td-intro {
   position: fixed; inset: 0; z-index: 99990;
   width: 100%; height: 100%;
@@ -744,118 +750,94 @@ html.rot #td-intro .tdi-skip, html.rot #td-intro .tdi-rev { padding: 5px 14px; f
 
   // ---- Realistic 3D Spatial V12 Supercar Engine + Doppler Pass-by ----
   var activeCtx = null;
-  function play3DEngine(force) {
-    if (muted) return;
-    if (activeCtx && !force) return;
-    try {
-      if (activeCtx) { try { activeCtx.close(); } catch (e) {} activeCtx = null; }
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      var ctx = new AC();
-      if (ctx.state === 'suspended') ctx.resume().catch(function () {});
-      activeCtx = ctx;
-      revBtn.classList.add('on');
-      var now = ctx.currentTime;
-      var len = 3.85;
-
-      // Stereo 3D panner sweeping LEFT -> CENTER -> RIGHT synced to car driving past!
-      var master = ctx.createGain();
-      master.gain.setValueAtTime(0.0001, now);
-      master.gain.exponentialRampToValueAtTime(0.22, now + 0.16);
-      master.gain.exponentialRampToValueAtTime(0.32, now + 1.55); // loudest at camera pass
-      master.gain.exponentialRampToValueAtTime(0.24, now + 2.85);
-      master.gain.exponentialRampToValueAtTime(0.0001, now + len);
-
-      var dest = master;
-      if (ctx.createStereoPanner) {
-        var pan = ctx.createStereoPanner();
-        pan.pan.setValueAtTime(-0.88, now);
-        pan.pan.linearRampToValueAtTime(-0.18, now + 1.35);
-        pan.pan.linearRampToValueAtTime(0.0, now + 1.9);
-        pan.pan.linearRampToValueAtTime(0.86, now + len);
-        master.connect(pan);
-        pan.connect(ctx.destination);
-      } else {
-        master.connect(ctx.destination);
+  var RISE = 5.2, stopEngine = function () {};
+  function exhaustLoop(ctx) { // uneven V8 firing pulses, one loop = 16 bangs
+    var sr = ctx.sampleRate, f0 = 42, N = 16, len = Math.round(sr * N / f0), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    var amp = [1, .78, .94, .72, 1.06, .75, .9, .69], jit = [0, .03, -.02, .04, 0, -.025, .018, .035], seed = 13, mx = 0, i, p, n, t;
+    for (p = 0; p < N; p++) {
+      var at = Math.round((p + jit[p % 8]) * sr / f0);
+      for (n = 0, i = 0; i < sr * .055; i++) {
+        t = i / sr; seed = (seed * 16807) % 2147483647; n += (seed / 2147483647 * 2 - 1 - n) * .16;
+        d[((at + i) % len + len) % len] += amp[p % 8] * Math.min(1, i / 26) * Math.exp(-t * 48) * (.92 * Math.sin(528 * t) + .52 * Math.sin(1056 * t + .35) + .26 * Math.sin(1854 * t + .8) + .16 * Math.sin(3267 * t) + n * .68 * Math.exp(-t * 75));
       }
-
-      // Warm exhaust resonant lowpass + slight saturation waveshaper
-      var lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.Q.value = 3.4;
-      lp.frequency.setValueAtTime(280, now);
-      lp.frequency.exponentialRampToValueAtTime(1650, now + 1.15); // 1st gear pull
-      lp.frequency.exponentialRampToValueAtTime(620, now + 1.28);  // upshift dip
-      lp.frequency.exponentialRampToValueAtTime(2400, now + 2.45); // 2nd gear redline pass
-      lp.frequency.exponentialRampToValueAtTime(480, now + len);   // receding Doppler muffled
-      lp.connect(dest);
-
-      // Layered V12 engine bank (1st gear -> crisp shift -> Doppler pass -> recede)
-      var freqs = [
-        [68, 240, 128, 318, 215, 'sawtooth', 0.48],  // main exhaust bark
-        [136, 480, 256, 636, 430, 'sawtooth', 0.24], // upper V12 harmonic
-        [102, 360, 192, 477, 322, 'sawtooth', 0.16], // exotic 5th/V12 howl
-        [34, 120, 64, 159, 108, 'triangle', 0.42]    // deep sub rumble
-      ];
-      freqs.forEach(function (f) {
-        var o = ctx.createOscillator(), og = ctx.createGain();
-        o.type = f[5];
-        o.frequency.setValueAtTime(f[0], now);
-        o.frequency.exponentialRampToValueAtTime(f[1], now + 1.12);
-        o.frequency.exponentialRampToValueAtTime(f[2], now + 1.26);
-        o.frequency.exponentialRampToValueAtTime(f[3], now + 2.4);
-        o.frequency.exponentialRampToValueAtTime(f[4], now + len);
-        og.gain.value = f[6];
-        o.connect(og); og.connect(lp);
-        o.start(now); o.stop(now + len + 0.05);
+    }
+    for (i = 0; i < len; i++) mx = Math.max(mx, Math.abs(d[i]));
+    for (i = 0; i < len; i++) d[i] = Math.tanh(d[i] / (mx || 1) * 1.7) * .9;
+    return buf;
+  }
+  var ctx = null;
+  function play3DEngine() { // returns true when sound is really playing
+    if (muted) return false;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      stopEngine();
+      ctx = ctx && ctx.state !== 'closed' ? ctx : new AC();
+      if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+      var now = ctx.currentTime + .02;
+      var src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), g = ctx.createGain(), tw = ctx.createOscillator(), twg = ctx.createGain();
+      src.buffer = exhaustLoop(ctx); src.loop = true;
+      lp.type = 'lowpass'; lp.Q.value = 1.2; tw.type = 'sine';
+      // [time, revs, turbo Hz] : idle, then four pulls with a drop at every gear change
+      var pts = [[0, .8, 300], [.6, .95, 420], [1.6, 2.1, 1500], [1.75, 1.4, 800], [2.7, 2.45, 2100], [2.85, 1.75, 1200], [3.8, 2.75, 2700], [3.95, 2.1, 1700], [RISE, 3.15, 3600], [RISE + 3, 3.3, 3800]];
+      pts.forEach(function (k, i) {
+        var m = i ? 'linearRampToValueAtTime' : 'setValueAtTime';
+        src.playbackRate[m](k[1], now + k[0]);
+        tw.frequency[m](k[2], now + k[0]);
+        lp.frequency[m](240 + k[1] * k[1] * 300, now + k[0]);
       });
-
-      // Twin-turbo spool whine + blow-off flutter
-      var tw = ctx.createOscillator(), twg = ctx.createGain();
-      tw.type = 'sine';
-      tw.frequency.setValueAtTime(980, now + 0.15);
-      tw.frequency.exponentialRampToValueAtTime(3900, now + 2.4);
-      tw.frequency.exponentialRampToValueAtTime(1650, now + len);
-      twg.gain.setValueAtTime(0.0001, now);
-      twg.gain.exponentialRampToValueAtTime(0.036, now + 1.1);
-      twg.gain.exponentialRampToValueAtTime(0.012, now + 1.3);
-      twg.gain.exponentialRampToValueAtTime(0.048, now + 2.45);
-      twg.gain.exponentialRampToValueAtTime(0.0001, now + len);
-      tw.connect(twg); twg.connect(dest);
-      tw.start(now); tw.stop(now + len + 0.05);
-
-      // Filtered noise buffer for upshift exhaust crackle + Doppler air whoosh
-      var sr = ctx.sampleRate, nBuf = ctx.createBuffer(1, Math.floor(sr * len), sr);
-      var nd = nBuf.getChannelData(0);
-      for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-      var ns = ctx.createBufferSource();
-      ns.buffer = nBuf;
-      var nbp = ctx.createBiquadFilter();
-      nbp.type = 'bandpass';
-      nbp.Q.value = 1.6;
-      nbp.frequency.setValueAtTime(340, now);
-      nbp.frequency.exponentialRampToValueAtTime(2200, now + 1.85);
-      nbp.frequency.exponentialRampToValueAtTime(420, now + len);
-      var ng = ctx.createGain();
-      ng.gain.setValueAtTime(0.01, now);
-      ng.gain.linearRampToValueAtTime(0.18, now + 1.24); // upshift crackle pop
-      ng.gain.exponentialRampToValueAtTime(0.04, now + 1.4);
-      ng.gain.linearRampToValueAtTime(0.22, now + 1.92); // high-speed pass-by whoosh
-      ng.gain.exponentialRampToValueAtTime(0.0001, now + len);
-      ns.connect(nbp); nbp.connect(ng); ng.connect(dest);
-      ns.start(now); ns.stop(now + len + 0.05);
-
-      setTimeout(function () {
-        if (activeCtx === ctx) { try { ctx.close(); } catch (e) {} activeCtx = null; }
-      }, (len + 0.35) * 1000);
-    } catch (e) {}
+      g.gain.setValueAtTime(.03, now);
+      g.gain.linearRampToValueAtTime(.22, now + 1.2);
+      g.gain.linearRampToValueAtTime(.75, now + RISE);
+      twg.gain.setValueAtTime(0, now);
+      twg.gain.linearRampToValueAtTime(.035, now + RISE);
+      src.connect(lp); lp.connect(g); g.connect(ctx.destination);
+      tw.connect(twg); twg.connect(ctx.destination);
+      src.start(now); tw.start(now);
+      revBtn.classList.add('on');
+      stopEngine = function () {
+        stopEngine = function () {};
+        var t = ctx.currentTime;
+        [g, twg].forEach(function (x) { x.gain.cancelScheduledValues(t); x.gain.setValueAtTime(x.gain.value, t); x.gain.linearRampToValueAtTime(0, t + .05); });
+        try { src.stop(t + .06); tw.stop(t + .06); } catch (e) {}
+      };
+      return ctx.state === 'running';
+    } catch (e) { return false; }
   }
 
-  el.addEventListener('pointerdown', function () { play3DEngine(false); }, { passive: true });
-  revBtn.addEventListener('click', function (ev) { ev.stopPropagation(); play3DEngine(true); });
-  setTimeout(function () {
-    try { if (navigator.userActivation && navigator.userActivation.hasBeenActive) play3DEngine(false); } catch (e) {}
-  }, 60);
+  var go = document.createElement('button');
+  go.type = 'button'; go.className = 'tdi-go';
+  go.textContent = muted ? (lang === 'ar' ? 'اضغط للدخول' : 'TAP TO ENTER') : (lang === 'ar' ? '🔊 اضغط وشغّل الموتور' : '🔊 TAP TO START ENGINE');
+  el.querySelector('.tdi-bottom').appendChild(go);
+  for (var s_ = 0; s_ < 14; s_++) { var ln = document.createElement('i'); ln.className = 'tdi-streak'; ln.style.cssText = 'top:' + (6 + s_ * 67 % 88) + '%;animation-delay:-' + (s_ * .23).toFixed(2) + 's;animation-duration:' + (.7 + s_ % 4 * .18) + 's;color:' + ['#29e7ff', '#ff2e88', '#ffd23f'][s_ % 3]; el.insertBefore(ln, el.querySelector('.tdi-top')); }
+  var startedAt = 0;
+  function rise() { // sound and loading bar start together from 0%
+    startedAt = Date.now();
+    play3DEngine();
+    t0 = prev = performance.now(); pct = 0; launchStarted = false;
+    MIN_SHOW = RISE * 1000 - 480; MAX_CAP = RISE * 1000 + 700;
+    go.textContent = lang === 'ar' ? 'اضغط تاني للدخول' : 'TAP AGAIN TO ENTER';
+    clearTimeout(guard); guard = setTimeout(finish, MAX_CAP + 1500); // never stuck
+  }
+  function enter(ev) { // touchend/click are real user gestures on iPhone too
+    if (done || (ev && (ev.target === revBtn || ev.target === skipBtn))) return;
+    if (!startedAt && !muted) rise();
+    else if (Date.now() - startedAt > 600) finish();
+  }
+  el.addEventListener('touchend', enter, { passive: true });
+  el.addEventListener('click', enter);
+  var guard = setTimeout(function () { finish(); }, 7500);
+  revBtn.addEventListener('click', function (ev) { ev.stopPropagation(); rise(); });
+  setTimeout(function () { // browsers that allow autoplay: sound from 0% without any tap
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (muted || startedAt || !AC) return;
+      ctx = new AC();
+      var chk = function () { if (ctx.state === 'running' && !startedAt && !done) rise(); };
+      ctx.resume().then(chk).catch(function () {});
+      chk();
+    } catch (e) {}
+  }, 0);
 
   // ---- Real-Time Raw WebGL 3D Luxury Hypercar Showcase ----
   var canvas = document.getElementById('tdi-gl');
@@ -1282,8 +1264,8 @@ html.rot #td-intro .tdi-skip, html.rot #td-intro .tdi-rev { padding: 5px 14px; f
 
   // ---- Progress Synced to Actual Game Ready (window.__tdReady === 1), Hard Cap 5.0s ----
   var t0 = performance.now();
-  var MIN_SHOW = 3200; // showcase driving hypercar smoothly
-  var MAX_CAP = 5000;  // never wait longer than 5 seconds!
+  var MIN_SHOW = 3800; // showcase driving hypercar smoothly
+  var MAX_CAP = 5500;  // never wait longer than 5 seconds!
   var pct = 0, done = false, launchStarted = false, launchAt = 0;
 
   function setProgress(v) {
@@ -1314,14 +1296,15 @@ html.rot #td-intro .tdi-skip, html.rot #td-intro .tdi-rev { padding: 5px 14px; f
     if (done) return;
     done = true;
     setProgress(100);
+    stopEngine();
     el.classList.add('td-flash');
+    setTimeout(function () { try { if (ctx) ctx.close(); } catch (e) {} }, 300);
     setTimeout(function () { el.classList.add('td-launch'); }, 90);
     setTimeout(cleanup, 600);
   }
 
   skipBtn.addEventListener('click', function (ev) {
     ev.stopPropagation();
-    play3DEngine(false);
     finish();
   });
 
@@ -1401,12 +1384,15 @@ html.rot #td-intro .tdi-skip, html.rot #td-intro .tdi-rev { padding: 5px 14px; f
   var prev = t0, launchFrom = 0;
   function tick(now) {
     if (done) return;
-    var elapsed = now - t0;
+    var elapsed = Math.max(0, now - t0);
     var dt = Math.min(50, now - prev); prev = now;
     var gameReady = window.__tdReady === 1 && document.readyState !== 'loading';
     var nextP;
 
-    if (elapsed >= MAX_CAP) {
+    if (startedAt) {
+      nextP = Math.min(100, elapsed / (RISE * 10));
+      if (!gameReady && elapsed < MAX_CAP) nextP = Math.min(nextP, 96);
+    } else if (elapsed >= MAX_CAP) {
       nextP = 100;
     } else if (gameReady && elapsed >= MIN_SHOW) {
       if (!launchStarted) { launchStarted = true; launchAt = now; launchFrom = pct; }
@@ -1772,8 +1758,8 @@ window.tdBoot.then(() => {
     const cityIdxNow = () => (cup || gym) ? theme : (arena < 0 ? city : arena);
     function cityDiff(idx) {
         const c = Math.max(0, Math.floor(idx || 0));
-        if (c === 0) return { minSkill: .16, maxSkill: .30, maxAggr: .24, proBots: 0, hit: .32, shield: 8.5, calm: 8, arena: 1.18 };
-        if (c === 1) return { minSkill: .20, maxSkill: .36, maxAggr: .30, proBots: 0, hit: .38, shield: 8.0, calm: 8, arena: 1.16 };
+        if (c === 0) return { minSkill: .22, maxSkill: .38, maxAggr: .32, proBots: 0, hit: .36, shield: 8.5, calm: 8, arena: 1.18 };
+        if (c === 1) return { minSkill: .25, maxSkill: .42, maxAggr: .36, proBots: 0, hit: .42, shield: 8.0, calm: 8, arena: 1.16 };
         if (c < 5) {
             const k = (c - 1) / 3;
             return { minSkill: .24 + k * .08, maxSkill: .40 + k * .10, maxAggr: .34 + k * .10, proBots: c >= 3 ? 1 : 0, hit: .44 + k * .12, shield: 7.5, calm: 7, arena: 1.14 };
@@ -1781,6 +1767,140 @@ window.tdBoot.then(() => {
         const late = Math.min(1, (c - 4) / 60);
         return { minSkill: .32 + late * .22, maxSkill: .52 + late * .26, maxAggr: .46 + late * .24, proBots: c < 10 ? 1 : c < 30 ? 2 : 3, hit: .58 + late * .26, shield: 6.5, calm: 6, arena: 1.0 };
     }
+    // ===== Play with Friends: private rooms, gradual difficulty per session =====
+    const friendRoom = () => !!party && !party.public && !party.champ && !party.duel;
+    const friendLvl = () => party && party.lvl || 0; // 0..4, grows when a friend survives or wins
+    const gentle = () => friendRoom() && friendLvl() === 0;
+    const friendK = () => friendRoom() ? .6 + .12 * friendLvl() : 1;
+    // ===== Progressive Difficulty: 100 cities, 10 worlds (solo city rounds only) =====
+    const cityRun = () => solo() && mode !== 1;
+    const cityNo = () => theme + 1; // C = 1..100
+    const tierOf = C => C <= 10 ? 1 : C <= 30 ? 2 : C <= 60 ? 3 : C <= 90 ? 4 : 5;
+    const onboarding = () => cityRun() && theme < 1; // cities 1-10: no intentional ramming
+    const topPlace = () => !cityRun() || theme < 30 ? 3 : theme < 60 ? 2 : 1;
+    // Mercy rule: 3 straight losses on one city -> bots are 15% softer until you win it
+    let fail = { c: -1, n: 0 };
+    try { fail = JSON.parse(tdStore.getItem('tdc_fail')) || fail; } catch (e) { }
+    const mercy = () => cityRun() && fail.c === theme && fail.n >= 2 ? .85 : 1;
+    function noteResult(win) {
+        fail = win ? { c: -1, n: 0 } : { c: theme, n: fail.c === theme ? fail.n + 1 : 1 };
+        try { tdStore.setItem('tdc_fail', JSON.stringify(fail)); } catch (e) { }
+    }
+    const knockK = () => (1 + Math.floor((cityNo() - 1) / 10) * .06) * mercy() * (theme < 20 ? .85 : 1);
+    // bots with Power Cores: 2 at city 20, linear to 11 at city 90; capped at 9 (80%) before that
+    const coreCount = C => C < 20 ? 0 : C >= 90 ? 11 : Math.min(9, Math.round(2 + (C - 20) * 9 / 70));
+    function careerSetup() {
+        if (!cityRun())
+            return;
+        const C = cityNo(), T = tierOf(C), bots = cars.filter(c => c.bot && !c.boss);
+        const put = (type, k, n, dist, r, orbit) => {
+            const a = theme * 2.4 + k * 6.2832 / n;
+            zones.push({ type, x: Math.cos(a) * edge * dist, y: Math.sin(a) * edge * dist, r, a, dist, orbit });
+        };
+        zones = [];
+        if (T === 1)
+            mines = [];
+        if (T === 2)
+            for (let k = 0; k < 2; k++) put(0, k, 2, .45, 60); // light slippery patches (speed pads are already there)
+        if (T === 3)
+            for (let k = 0; k < 3; k++) put(3, k, 3, .5, 30, .35); // moving obstacles
+        if (T >= 4) {
+            zones.push({ type: 5, x: 0, y: 0, r: 60 }); // center pit
+            for (let k = 0; k < 2; k++) put(3, k, 2, .55, 28, .45);
+        }
+        bots.slice().sort(() => Math.random() - .5).forEach((c, i) => {
+            c.core = i < coreCount(C);
+            c.coreT = 5 + Math.random() * 4;
+            if (T === 1) {
+                c.aggr *= .6;
+                c.skill = Math.min(.68, c.skill + .16); // sharper and quicker than before
+                c.pace = 14;
+                if (i % 2)
+                    delete c.doomAt; // half of them no longer drop out on their own
+            }
+            if (T >= 3)
+                c.aggr = Math.min(1, Math.max(c.aggr, T === 3 ? .75 : .85));
+            if (T === 5) {
+                c.skill = .98;
+                c.aggr = 1;
+                c.pace = 25;
+            }
+            c.aggr *= mercy();
+            if (T > 1)
+                delete c.doomAt;
+        });
+        if (T === 5)
+            bossT = 0; // the giant Boss is there from the start
+    }
+    // arena radius: static/slow in cities 1-30, stepped ring collapse from city 31
+    function careerEdge() {
+        const C = cityNo(), base = R * cityDiff(theme).arena * (C > 60 ? .9 : 1), t = Math.max(0, total() - timeLeft);
+        const close = base * (1 - .5 * Math.max(0, Math.min(1, (t - 10) / Math.max(1, total() - 20))));
+        if (C <= 30)
+            return Math.max(230, close);
+        const every = C > 90 ? 10 : 15, cut = C > 90 ? .13 : .1;
+        return Math.max(C > 60 ? 200 : 230, Math.min(close, base * (1 - cut * Math.floor(t / every))));
+    }
+    function careerTick(dt) {
+        if (!cityRun() || startCD > 0 || over)
+            return;
+        const T = tierOf(cityNo());
+        for (const z of zones) {
+            if (!z.dist)
+                continue;
+            if (z.orbit)
+                z.a += z.orbit * dt;
+            z.x = Math.cos(z.a) * edge * z.dist;
+            z.y = Math.sin(z.a) * edge * z.dist;
+        }
+        for (const c of cars) {
+            if (c.dead || c.out || c.air > 0)
+                continue;
+            const d = Math.hypot(c.x, c.y) || 1;
+            if (T >= 4) {
+                if (d > edge * .72 && c.shield <= 0) { // edge pull
+                    const f = (c === me ? 70 : 40) * mercy() * dt;
+                    c.vx += c.x / d * f;
+                    c.vy += c.y / d * f;
+                }
+                if (d < 140 && c.bot) { // bots steer around the pit
+                    c.vx += c.x / d * 520 * dt;
+                    c.vy += c.y / d * 520 * dt;
+                }
+                if (d < 55 && c.shield <= 0 && !c.boss) { // fell into the pit: finish the fall outside the rim
+                    const a = Math.atan2(c.y, c.x);
+                    c.x = Math.cos(a) * edge * 1.1;
+                    c.y = Math.sin(a) * edge * 1.1;
+                    c.vx = c.vy = 0;
+                }
+            }
+            if (!c.core || c.boss)
+                continue;
+            c.coreT -= dt;
+            if (c.coreT > 0)
+                continue;
+            const near = cars.filter(o => o !== c && !o.dead && Math.hypot(o.x - c.x, o.y - c.y) < 150);
+            if (d > edge * .78) { // shield core
+                c.shield = Math.max(c.shield, 2);
+                c.coreT = 11;
+                burst(c.x, c.y, '#29e7ff', 18);
+            }
+            else if (near.length >= (T >= 4 ? 1 : 2)) { // shockwave core
+                for (const o of near) {
+                    if (o.shield > 0)
+                        continue;
+                    const dx = o.x - c.x, dy = o.y - c.y, k = Math.hypot(dx, dy) || 1, f = 380 * knockK() / mass(o);
+                    o.vx += dx / k * f;
+                    o.vy += dy / k * f;
+                    o.hitBy = c;
+                    o.hitT = 3;
+                }
+                waves.push({ x: c.x, y: c.y, t: 0, p: 1, col: '#ffd23f' });
+                c.coreT = 10 / mercy();
+            }
+        }
+    }
+
     // ---------- 5-minute cup ----------
     let cup = false, cupNext = false, savedMode = null;
     let cupTries = 0, cupEasy = false, cupStep = 0, gymResult = null;
@@ -2004,6 +2124,25 @@ window.tdBoot.then(() => {
         const off = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, 1, 44100);
         off.decodeAudioData(musicBytes(), b => { musicBuf = b; if (ac) startMusic(); }, () => { });
     } catch (e) { }
+    function menuLoop(ready) { // one beat per task so the screen never freezes; 8 bars, 124 bpm: kick, clap, hats, bass, bright arpeggio
+        const sr = 22050, beat = 60 / 124, len = Math.round(sr * beat * 32), buf = ac.createBuffer(1, len, sr), d = buf.getChannelData(0);
+        const add = (t, dur, f) => { for (let i = 0, a = Math.round(t * sr), n = Math.round(dur * sr); i < n; i++) d[(a + i) % len] += f(i / sr, i / n); };
+        const hz = m => 440 * Math.pow(2, (m - 69) / 12), roots = [45, 41, 48, 43], chord = [[0, 3, 7, 12], [0, 4, 7, 12], [0, 4, 7, 12], [0, 4, 7, 12]];
+        let seed = 7; const noise = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+        let b = 0;
+        const step = () => {
+            const t = b * beat, bar = (b >> 2) % 4, r = roots[bar];
+            add(t, .22, (x, u) => .55 * Math.sin(6.2832 * (52 * x + 5 * (1 - Math.exp(-x * 30)))) * (1 - u) * (1 - u));
+            if (b % 2) add(t, .12, (x, u) => .16 * noise() * Math.pow(1 - u, 3));
+            add(t + beat / 2, .04, (x, u) => .09 * noise() * (1 - u));
+            for (let e = 0; e < 2; e++) add(t + e * beat / 2 + .02, beat * .42, (x, u) => { const p = (hz(r - (e ? 0 : 12)) * x) % 1; return .17 * (2 * p - 1) * Math.min(1, x * 200) * (1 - u); });
+            for (let q = 0; q < 4; q++) { const f = hz(r + 24 + chord[bar][(q + b) % 4]); add(t + q * beat / 4, beat * .6, (x, u) => .075 * (Math.sin(6.2832 * f * x) + .4 * Math.sin(12.5664 * f * x)) * Math.min(1, x * 300) * Math.exp(-x * 9)); }
+            if (++b < 32) return setTimeout(step, 12);
+            for (let i = 0; i < len; i++) d[i] = Math.tanh(d[i] * 1.15) * .85;
+            ready(buf);
+        };
+        step();
+    }
     function startMusic() {
         if (musicGain || musicBusy || !ac)
             return;
@@ -2022,10 +2161,8 @@ window.tdBoot.then(() => {
             src.start(0, MUSIC.start);
             musicTick();
         };
-        if (musicBuf)
-            play(musicBuf);
-        else
-            ac.decodeAudioData(musicBytes(), play, () => { musicBusy = false; });
+        MUSIC.start = 0;
+        menuLoop(fresh => { MUSIC.len = fresh.duration; play(fresh); });
     }
     function sfxFrenzySiren() {
         if (!ac || muted || cgAdPlaying || cgSiteMute) return;
@@ -2045,17 +2182,33 @@ window.tdBoot.then(() => {
             o.start(st); o.stop(st + .26);
         }
     }
+    // Final showdown: last 15s with at least 2 cars still in it (all modes except the gym)
+    let fin = { on: false };
+    // 2 pulses per second: intense but below the 3-per-second photosensitivity limit
+    function finHot() { return Math.sin(clock * 12.566) > 0; }
+    function finale() { return state === 'play' && !over && !gym && timeLeft > 0 && timeLeft <= 15 && cars.filter(c => !c.boss && !c.out && !c.spec).length >= 2; }
     function musicTick() {
         if (!musicGain)
             return;
-        const intro = document.getElementById('intro'), frenzyMus = state === 'play' && !over && !party && !gym && timeLeft > 0 && timeLeft <= 15;
-        const on = (!intro || intro.classList.contains('flash')) && !muted && !cgAdPlaying && !cgSiteMute && ((state !== 'play' && state !== 'pause') || frenzyMus);
-        musicGain.gain.setTargetAtTime(on ? (frenzyMus ? MUSIC.vol * .42 : MUSIC.vol) : 0, ac.currentTime, on ? .06 : .02);
+        const intro = document.getElementById('td-intro'), frenzyMus = finale();
+        const on = (!intro || intro.classList.contains('td-flash')) && !muted && !cgAdPlaying && !cgSiteMute && ((state !== 'play' && state !== 'pause') || frenzyMus);
+        musicGain.gain.setTargetAtTime(on ? (frenzyMus ? MUSIC.vol * .7 : MUSIC.vol) : 0, ac.currentTime, on ? .06 : .02);
         if (musicSrc && musicSrc.playbackRate) {
-            try { musicSrc.playbackRate.setTargetAtTime(frenzyMus ? 1.13 : 1, ac.currentTime, .18); } catch (e) { }
+            try { musicSrc.playbackRate.setTargetAtTime(frenzyMus ? 1.25 : 1, ac.currentTime, .18); } catch (e) { }
         }
     }
-    setInterval(musicTick, 30);
+    let revState = '';
+    function startVroom() {
+        if (!ac || muted || cgAdPlaying || cgSiteMute) return;
+        ensureAudioGraph();
+        const t = ac.currentTime, src = ac.createBufferSource(), lp = ac.createBiquadFilter(), g_ = ac.createGain();
+        src.buffer = engineLoop(); src.loop = true; lp.type = 'lowpass';
+        src.playbackRate.setValueAtTime(.9, t); src.playbackRate.linearRampToValueAtTime(2.6, t + .45); src.playbackRate.linearRampToValueAtTime(1, t + 1.1);
+        lp.frequency.setValueAtTime(500, t); lp.frequency.linearRampToValueAtTime(2200, t + .45); lp.frequency.linearRampToValueAtTime(500, t + 1.1);
+        g_.gain.setValueAtTime(.5, t); g_.gain.setValueAtTime(.5, t + .6); g_.gain.linearRampToValueAtTime(0, t + 1.2);
+        src.connect(lp).connect(g_).connect(masterBus); src.start(t); src.stop(t + 1.25);
+    }
+    setInterval(() => { if (state === 'play' && revState !== 'play' && revState !== 'pause') startVroom(); revState = state; musicTick(); }, 30);
     // browsers only allow sound after a tap or key press (some allow it at once)
     const wakeMusic = () => { audio(); startMusic(); };
     for (const ev of ['pointerdown', 'pointerup', 'touchend', 'keydown'])
@@ -2144,7 +2297,7 @@ window.tdBoot.then(() => {
     function sfxClick() { tone(520, 660, .045, 'sine', .028); }
     let boss = null, bossT = 90, barrels = [], mines = [], zones = [];
     let monsterT = 0;
-    const ZONE = [['❄ ICE', '#bfefff'], ['🏜 SAND', '#d9a441'], ['⏩ BOOST', '#39ff88'], ['⛔ BUMPER', '#ff5d8f'], ['🛢 OIL', '#8b5cf6']];
+    const ZONE = [['❄ ICE', '#bfefff'], ['🏜 SAND', '#d9a441'], ['⏩ BOOST', '#39ff88'], ['⛔ BUMPER', '#ff5d8f'], ['🛢 OIL', '#8b5cf6'], ['🕳 PIT', '#111018']];
     const PADS = [[260, -40], [-280, 20], [180, 260], [-140, -270]];
     const MINE_POS = [[165, 155], [-210, -135], [225, -190], [-185, 220], [95, -215]];
     const LN = ['en', 'ar', 'es', 'pt', 'fr', 'tr', 'ru', 'zh'];
@@ -2538,7 +2691,7 @@ window.tdBoot.then(() => {
     addEventListener('orientationchange', () => setTimeout(syncOrientation, 120));
     function enterLandscape() {
         try {
-            if (window.tdCG && window.tdCG.environment === 'crazygames')
+            if ((window.tdCG && window.tdCG.environment !== 'disabled') || /crazygames/i.test(location.hostname + document.referrer))
                 return;
             const de = document.documentElement;
             const isFS = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
@@ -2946,7 +3099,7 @@ window.tdBoot.then(() => {
         daily8Next = false;
         gym = cup ? 0 : gymNext;
         gymNext = 0;
-        BOTS = cup ? (daily8 ? DAY_CARS : CUP_CARS) - 1 : gym || 14;
+        BOTS = cup ? (daily8 ? DAY_CARS : CUP_CARS) - 1 : gym || (!party && mode !== 2 && mode !== 1 && roomTheme === null ? 11 : 14);
         if (cup || gym) {
             savedMode = mode;
             mode = 0;
@@ -3009,7 +3162,9 @@ window.tdBoot.then(() => {
         const RIM_COLS = ['#dfe6f2', '#ffd23f', '#38bdf8', '#f43f5e', '#34d399', '#c084fc', '#f59e0b', '#1e293b'];
         // rival names follow the game language
         const nameDeck = rivalNames(BOTS);
-        const botPool = STYLES.filter(s => s !== carStyle);
+        const oldCars = ['sedan', 'beetle', 'hatch', 'wagon', 'pickup', 'van', 'vintage', 'brass', 'roadster', 'rusty', 'clunker', 'scrap'];
+        const cityCars = solo() && theme === 0 ? oldCars : solo() && theme === 1 ? oldCars.concat(['muscle', 'wedge', 'suv', 'police', 'ev']) : STYLES;
+        const botPool = cityCars.filter(s => s !== carStyle);
         const styleDeck = shuf(botPool).concat(shuf(botPool)).slice(0, BOTS + 2);
         const myStartCol = myCol();
         const colPool = COL.filter(c => c !== myStartCol);
@@ -3050,10 +3205,10 @@ window.tdBoot.then(() => {
         }
         if (easy) { // bots fight fiercely during the opening 30s before thinning out
             const at = [6, 9, 13, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68];
-            cars.filter(c => c.bot).sort(() => Math.random() - .5).forEach((c, i) => c.doomAt = at[i % at.length] + theme * .8);
+            cars.filter(c => c.bot).sort(() => Math.random() - .5).forEach((c, i) => c.doomAt = i % 2 ? 0 : at[i % at.length] + 10 + theme * .8);
         }
         zones = [];
-        if (solo() && theme >= 3) {
+        if (solo() && mode === 1 && theme >= 3) {
             const n = 3 + theme % 3, step = 1 + (theme >> 2) % 3;
             for (let k = 0; k < n; k++) {
                 const type = (theme + k * step) % 4, a = theme * 2.4 + k * 6.2832 / n, r = edge * (.36 + .08 * ((theme + k) % 4));
@@ -3111,7 +3266,8 @@ window.tdBoot.then(() => {
         heldId.l = heldId.r = null;
         msgT = 0;
         picks = [{ x: -Math.min(edge * .3, 195), y: 0, k: 0 }, { x: Math.min(edge * .3, 195), y: 0, k: 0 }];
-        barrels.push({ x: 240, y: -150 }, { x: -260, y: 160 });
+        if (!(solo() && mode !== 1 && theme < 30))
+            barrels.push({ x: 240, y: -150 }, { x: -260, y: 160 });
         barrels.forEach(turn);
         rushDone = false;
         boxNote = 0;
@@ -3148,6 +3304,7 @@ window.tdBoot.then(() => {
                     c.aggr = Math.min(.88, Math.max(.3, psM * .9 + (Math.random() - .5) * .16));
                 }
         }
+        careerSetup();
     }
     let rookieOn = false, roundsPlayed = 0, newbie = false, botEase = 1;
     const levelToSkill = lv => Math.max(.26, Math.min(.84, .34 + Math.min(12, Math.max(0, (lv | 0) - 1)) * .045));
@@ -3430,10 +3587,11 @@ window.tdBoot.then(() => {
     }
     const jumpPads = () => [0, 1, 2, 3].map(i => [Math.cos(i * 1.5708 + .78) * edge * .5, Math.sin(i * 1.5708 + .78) * edge * .5]);
     function eventTick(dt) {
-        if (!evDone && startCD <= 0 && plainRound() && run.time >= 45) {
+        if (!evDone && startCD <= 0 && plainRound() && !(cityRun() && theme < 10) && run.time >= 45) {
             evDone = true;
             startEvent();
         }
+        for (const c of cars) if (c.fly > 0) c.fly = Math.max(0, c.fly - dt);
         for (const c of cars) {
             if (!(c.air > 0))
                 continue;
@@ -3616,7 +3774,7 @@ window.tdBoot.then(() => {
     let huntT = 0, huntN = 0;
     // exactly one rival sticks to each player until one of the two is out; then a new one takes over
     function pickHunters(dt) {
-        if (startCD > 0 || (party && party.duel) || run.time < (beastCity() ? 5 : 1.4))
+        if (startCD > 0 || onboarding() || (friendRoom() && friendLvl() < 2) || (party && party.duel) || run.time < (beastCity() ? 5 : 1.4))
             return;
         const alive = c => c.bot && !c.boss && !c.dead && !c.out;
         const humans = party ? cars.filter(c => !c.bot && !c.spec) : [me];
@@ -3717,6 +3875,8 @@ window.tdBoot.then(() => {
             c.target = c.foe = me;
             c.chasePick = c.box = null;
         }
+        if (onboarding() && !c.boss)
+            c.target = null;
         const t = c.target, pk = c.chasePick, fx = c.x + c.vx * .5, fy = c.y + c.vy * .5;
         let want = c.a, danger = Math.hypot(fx, fy) > edge * .78 || Math.hypot(c.x + c.vx * .35, c.y + c.vy * .35) > edge * .84;
         if (run.time < 3 && !gym && !danger) { const a0 = Math.atan2(c.y, c.x) + .9; c.spread = Math.atan2(Math.sin(a0) * edge * .5 - c.y, Math.cos(a0) * edge * .5 - c.x); }
@@ -3747,7 +3907,7 @@ window.tdBoot.then(() => {
         const easy = isEasyCity(), cDiff = cityDiff(cityIdxNow()), hotStart = run.time < 30;
         const rushPick = pk && picks.includes(pk) && Math.abs(d) < .28 && Math.hypot(pk.x - c.x, pk.y - c.y) < 360;
         const rushCar = t && !t.dead && Math.abs(d) < .22 && Math.hypot(t.x - c.x, t.y - c.y) < 290;
-        if (run.time >= cDiff.calm && !danger && (rushPick || rushCar) && !(rookie() && t === me) && c.charge > (hotStart ? .42 : easy ? .46 : .34) && Math.random() < c.skill * dt * (hotStart ? 2.0 : easy ? 1.6 : 3.2))
+        if (!gentle() && run.time >= cDiff.calm && !danger && (rushPick || (rushCar && !onboarding())) && (!cityRun() || theme >= 10 || Math.random() < .3 + theme * .05) && (mercy() === 1 || Math.random() < mercy()) && !(rookie() && t === me) && c.charge > (hotStart ? .42 : easy ? .46 : .34) && Math.random() < c.skill * dt * (hotStart ? 2.0 : easy ? 1.6 : 3.2))
             release(c);
         c.charge = Math.min(1, c.charge + dt * (run.time < cDiff.calm ? .08 : easy ? .14 : .20) * c.skill);
     }
@@ -3761,7 +3921,7 @@ window.tdBoot.then(() => {
         const proCap = cupPro() ? 5 : gym ? 2 : cDiff.proBots;
         let pros = bots.filter(c => c.pro).length;
         for (const c of bots.filter(c => c.safeUntil === undefined).sort(() => Math.random() - .5)) {
-            c.pro = pros < proCap;
+            c.pro = !(friendRoom() && friendLvl() < 2) && pros < proCap;
             if (c.pro) {
                 pros++;
                 c.skill = Math.min(Math.max(c.skill, cDiff.maxSkill + .06), cupPro() ? .94 : .78);
@@ -3775,11 +3935,15 @@ window.tdBoot.then(() => {
     const doomed = c => c.doomAt && !c.pro && mode !== 1 && (isEasyCity() || cupEasy) && run.time >= Math.max(c.doomAt, c.safeUntil || 0);
     // one rival each: bots fight in separate pairs, and only the closest bot goes for each box
     function pairBots() {
+        if (cityRun() && theme >= 10 && theme < 30) // warm-up: go after smaller cars
+            for (const c of cars)
+                if (c.bot && c.foe && c.foe.grow > c.grow)
+                    c.foe = null;
         const free = cars.filter(c => c.bot && !c.boss && !c.dead && !c.out && !c.hunter && !(c.foe && !c.foe.dead && !c.foe.out && cars.includes(c.foe)));
         while (free.length > 1) {
             const a = free.shift();
             let k = -1, bd = 1e9;
-            free.forEach((o, i) => { const d = Math.hypot(o.x - a.x, o.y - a.y); if (!mates(a, o) && d < bd) { bd = d; k = i; } });
+            free.forEach((o, i) => { const d = Math.hypot(o.x - a.x, o.y - a.y) + (cityRun() && theme >= 10 && theme < 30 && o.grow > a.grow ? 2000 : 0); if (!mates(a, o) && d < bd) { bd = d; k = i; } });
             if (k < 0)
                 continue;
             const b = free.splice(k, 1)[0];
@@ -3798,7 +3962,7 @@ window.tdBoot.then(() => {
     }
     function challengerRam(c) {
         const p = c.prey;
-        if (!c.hunter || !p || p.dead || c.stun > 0 || run.time < c.ramAt || Math.hypot(c.x, c.y) > edge * EDGE_WARN)
+        if ((cityRun() && theme < 10) || !c.hunter || !p || p.dead || c.stun > 0 || run.time < c.ramAt || Math.hypot(c.x, c.y) > edge * EDGE_WARN)
             return;
         const dx = p.x - c.x, dy = p.y - c.y;
         const gap = Math.hypot(dx, dy) || 1;
@@ -3817,7 +3981,7 @@ window.tdBoot.then(() => {
         }
         if (Math.hypot(dx, dy) > 440 || Math.abs(Math.atan2(Math.sin(Math.atan2(dy, dx) - c.a), Math.cos(Math.atan2(dy, dx) - c.a))) > .45)
             return;
-        c.ramAt = run.time + 1.6;
+        c.ramAt = run.time + 1.6 / mercy();
         c.vx += Math.cos(c.a) * 520;
         c.vy += Math.sin(c.a) * 520;
         c.dash = .5;
@@ -3876,7 +4040,7 @@ window.tdBoot.then(() => {
                     c.dash = .35;
                 }
             }
-            else if (run.time < CALM_T) { // each bot keeps to its own slice of the arena
+            else if (run.time < CALM_T || gentle() || onboarding()) { // each bot keeps to its own slice of the arena
                 const a = c.id / cars.length * 6.2832 + run.time * .25, r = edge * .5;
                 steerTo(c, Math.atan2(Math.sin(a) * r - c.y, Math.cos(a) * r - c.x));
             }
@@ -3892,6 +4056,8 @@ window.tdBoot.then(() => {
             c.meT -= dt;
             return;
         }
+        if (solo() && c.hitBy === me && c.hitT > 0)
+            return;
         if (gym || !c.bot || c.boss || c.dead || c.out || run.time >= c.safeUntil)
             return;
         const d = Math.hypot(c.x, c.y);
@@ -3993,7 +4159,7 @@ window.tdBoot.then(() => {
             const shrinkP = (!party && !gym && timeLeft <= 30) ? Math.max(0, Math.min(1, (30 - timeLeft) / 30)) : 0;
             const targetR = Math.max(155, (gym ? 470 : R) * ((theme < 3 && !cup && !gym && !party && mode !== 2) ? 1.14 : 1) * (theme === 2 ? .88 : 1) * (.22 + .78 * Math.pow(frac, 1.1))) * (chaos === 1 ? .74 : 1);
             const closing = 1 - .48 * shrinkP;
-            edge += (Math.max(150, targetR * closing) - edge) * Math.min(1, dt * 1.9);
+            edge += ((cityRun() ? careerEdge() : Math.max(150, targetR * closing)) - edge) * Math.min(1, dt * 1.9);
             const step = Math.floor((total() - timeLeft) / 15);
             if (step > shrinkWarnStep && timeLeft > 8) {
                 shrinkWarnStep = step;
@@ -4018,14 +4184,14 @@ window.tdBoot.then(() => {
                 cars.push(boss);
                 spawn(boss);
                 boss.shield = 2;
-                boss.grow = 0;
+                boss.grow = cityRun() && theme >= 90 ? 6 : 0;
                 msg = L[lang].boss + ' ' + P2('وقّعه عشان تعدي المدينة!', 'Knock out the beast to pass the city!');
                 msgT = 3.5;
                 shake = 18;
                 tone(110, 42, .85, 'triangle', .16);
                 sfxWhoosh(340, 120, .65, .13);
             }
-            if (barrels.length < 4 && Math.random() < dt * .35) {
+            if (barrels.length < (cityRun() && theme < 30 ? 0 : 4) && Math.random() < dt * .35) {
                 const a = Math.random() * 7, r = Math.random() * edge * .7, x = Math.cos(a) * r, y = Math.sin(a) * r;
                 if (cars.every(c => c.dead || Math.hypot(c.x - x, c.y - y) > 140))
                     barrels.push({ x, y });
@@ -4085,6 +4251,8 @@ window.tdBoot.then(() => {
             }
         }
         eventTick(dt);
+        if (friendRoom() && startCD > 0) // full 5s spawn protection counts from GO
+            for (const c of cars) c.shield = Math.max(c.shield, 5);
         botRoles();
         pairBots();
         pickHunters(dt);
@@ -4110,7 +4278,7 @@ window.tdBoot.then(() => {
                 continue;
             if (c.bot) {
                 think(c, dt);
-                if (party && party.inRound && c.cd)
+                if (party && party.inRound && c.cd && !gentle())
                     botSmart(c, dt);
                 botGuard(c, dt);
             }
@@ -4231,13 +4399,32 @@ window.tdBoot.then(() => {
                 const newA = rookie() ? (a === me ? .45 : b === me ? 1.5 : 1) : 1, newB = rookie() ? (b === me ? .45 : a === me ? 1.5 : 1) : 1;
                 const power = Math.min(1, .6 + .04 * up.reduce((t, v) => t + v, 0)), heavy = solo() && theme >= 3;
                 const rage = party ? 1 : (run.rage > 0 ? 1.8 : 1) * (1 + .15 * (run.tier || 0)) * (coreOn('ram') ? 1.2 : 1) * (typeof odForceFactor === 'function' ? odForceFactor() : 1); // RAMPAGE: the player's hits land much harder
-                const hvA = (heavy && a.bot && b === me ? power : 1) * (b === me ? rage : 1), hvB = (heavy && b.bot && a === me ? power : 1) * (a === me ? rage : 1);
+                // cities 1-2 you bully them; from city 3 rivals get heavier city by city (down to 60% push)
+                const brute = !solo() ? 1 : theme === 0 ? 1.8 : theme === 1 ? 1.35 : theme < 20 ? 1.15 - (theme - 2) * .012 : Math.max(.68, .94 - (theme - 19) * .0037);
+                const hvA = (heavy && a.bot && b === me ? power : 1) * (b === me ? rage * brute : 1), hvB = (heavy && b.bot && a === me ? power : 1) * (a === me ? rage * brute : 1);
                 const nearEdge = c => !party && c === me && rel < 320 && Math.hypot(c.x, c.y) > edge * .75 ? .65 : 1;
                 const sfA = nearEdge(a), sfB = nearEdge(b);
-                a.vx -= dx * pa * soft * newA * ramB * hvA * sfA;
-                a.vy -= dy * pa * soft * newA * ramB * hvA * sfA;
-                b.vx += dx * pb * soft * newB * ramA * hvB * sfB;
-                b.vy += dy * pb * soft * newB * ramA * hvB * sfB;
+                const kA = b.bot ? (cityRun() ? knockK() : friendK()) : 1, kB = a.bot ? (cityRun() ? knockK() : friendK()) : 1; // bots hit harder city by city
+                if (cityRun() && theme >= 30 && rel > 260) // revenge: a hard hit bot turns on whoever did it
+                    for (const [v, w] of [[a, b], [b, a]])
+                        if (v.bot && !v.boss && !v.hunter) {
+                            v.foe = v.target = w;
+                            v.box = v.chasePick = null;
+                        }
+                // rivals' hits throw you much less in the early cities, reaching full strength only at city 20
+                // smooth climb to city 89; from city 90 only an expensive, armoured car stands a fair chance
+                const gear = .6 * Math.min(1, (CAR_PRICE[carStyle] || 0) / 40000) + .4 * Math.min(1, eqLv('armor') / 5);
+                const elite = solo() && theme >= 89;
+                const meSoft = !solo() ? 1 : elite ? 1.8 - .8 * gear : theme < 2 ? .75 : .5 + (theme - 2) * .0057;
+                const myPunch = elite ? .65 + .45 * gear : 1;
+                const msA = a === me ? meSoft : b === me ? myPunch : 1, msB = b === me ? meSoft : a === me ? myPunch : 1;
+                if (solo() && theme < 2 && rel > 70)
+                    for (const [v, w] of [[a, b], [b, a]])
+                        if (w === me && v.bot && !v.boss && !(v.fly > 0)) { v.fly = .7; burst(v.x, v.y, '#ffd23f', 14); shake = Math.max(shake, 7); }
+                a.vx -= dx * pa * soft * newA * ramB * hvA * sfA * kA * msA;
+                a.vy -= dy * pa * soft * newA * ramB * hvA * sfA * kA * msA;
+                b.vx += dx * pb * soft * newB * ramA * hvB * sfB * kB * msB;
+                b.vy += dy * pb * soft * newB * ramA * hvB * sfB * kB * msB;
                 if (!mates(a, b)) {
                     a.hitBy = b;
                     b.hitBy = a;
@@ -4285,6 +4472,8 @@ window.tdBoot.then(() => {
             }
         }
         addonTick(dt);
+        goldTick(dt);
+        doomTick(dt);
         if (startCD <= 0) { buddyTick(dt); powerTick(dt); }
         for (const c of cars) botRail(c, dt);
         if (msgT > 1) msgT = 1;
@@ -4340,12 +4529,13 @@ window.tdBoot.then(() => {
             shake = Math.max(shake, 8);
             [392, 523, 659].forEach((f, i) => tone(f, f * 1.5, .18 + i * .08, 'triangle', .08));
         }
+        careerTick(dt);
         hubGuard();
-        if (solo() && theme >= 3) for (const c of cars) { // from city 4 a rival saves itself from the first push (twice from city 20)
+        if (solo() && theme >= 19) for (const c of cars) { // from city 20 a rival saves itself from the first push
             if (!c.bot || c.boss || c.dead || c.out) continue;
             const d = Math.hypot(c.x, c.y);
             if (d <= edge * .93) continue;
-            if (c.guard === undefined) c.guard = theme >= 19 ? 2 : 1;
+            if (c.guard === undefined) c.guard = 1;
             const nx = c.x / d, ny = c.y / d, out = c.vx * nx + c.vy * ny;
             if (out > 0 && c.guard > 0) {
                 c.guard--;
@@ -4527,10 +4717,15 @@ window.tdBoot.then(() => {
                     msgT = 3;
                 }
             }
+            if (friendRoom() && party.host && !over) {
+                const friends_ = cars.filter(o => !o.isBot && !o.spec);
+                if (friends_.length && friends_.every(o => o.out))
+                    finish();
+            }
             // In Classic/Hard modes: as soon as 3 or fewer cars remain alive, close the round & qualify Top 3!
             if ((mode !== 1 || (party && party.duel)) && !over) {
                 const left = cars.filter(o => !o.boss && !o.out).length;
-                if (left <= (party || cup || gym ? 1 : 3) && !(beastCity() && !bossBeaten && !me.out) && !cityBoss())
+                if (left <= (party || cup || gym ? 1 : topPlace()) && !(beastCity() && !bossBeaten && !me.out) && !cityBoss())
                     finish();
             }
         }
@@ -4593,7 +4788,9 @@ window.tdBoot.then(() => {
         const rk = rankedCars();
         roundPodium = rk.slice(0, 3);
         myPlace = Math.max(1, rk.indexOf(me) + 1);
-        qualified = !cup && !gym && mode !== 1 && myPlace <= 3 && !(beastCity() && !bossBeaten);
+        qualified = !cup && !gym && mode !== 1 && myPlace <= topPlace() && !me.out && !(beastCity() && !bossBeaten);
+        if (cityRun())
+            noteResult(qualified);
         const gymWin = !!gym && !me.out && cars.every(c => c === me || c.out);
         if (gymWin) { gymUntil = Date.now() + 3e5; try { tdStore.setItem('tdc_gym_until', gymUntil); } catch (e) { } }
         lostStreak = 0;
@@ -4606,7 +4803,7 @@ window.tdBoot.then(() => {
             else { lostStreak = streak >= 2 ? streak : 0; streak = 0; }
             tdStore.setItem('tdc_streak', streak);
         }
-        endRound(gym ? gymWin : cup ? myPlace === 1 : (!me.out && myPlace <= 3 && !(beastCity() && !bossBeaten)), rk.slice(0, 3).map(c => c.name));
+        endRound(gym ? gymWin : cup ? myPlace === 1 : (!me.out && myPlace <= topPlace() && !(beastCity() && !bossBeaten)), rk.slice(0, 3).map(c => c.name));
         if (gym) {
             const prize = gymWin ? GYM[gym][0] : 0;
             coins += prize;
@@ -4764,21 +4961,8 @@ window.tdBoot.then(() => {
             startAirdrop();
         }
         airdropTick(dt);
-        if (!over && !party && !gym && !frenzyOn && timeLeft <= 15 && timeLeft > 0) {
-            frenzyOn = true;
-            frenzyBeatT = 0;
-            msg = '🚨 ' + P2('آخر 15 ثانية! جنون السرعة!', 'FINAL 15 SECONDS! FRENZY!');
-            msgT = 2.6;
-            shake = Math.max(shake, 12);
-            sfxFrenzySiren();
-        }
-        if (frenzyOn && !over && !party && !gym && timeLeft > 0) {
-            frenzyBeatT -= dt;
-            if (frenzyBeatT <= 0) {
-                frenzyBeatT = Math.max(.28, .44 - (15 - timeLeft) * .01);
-                tone(timeLeft <= 5 ? 165 : 132, 68, .085, 'triangle', .048);
-            }
-        }
+        if (!frenzyOn && finale())
+            frenzyOn = true; // solo speed boost (see movement)
         {
             const alive = cars.filter(o => !o.boss && !o.out).length;
             if (alive === 2 && lastAlive > 2 && !me.out) {
@@ -5134,13 +5318,14 @@ window.tdBoot.then(() => {
     const RY = a => { const c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; };
     const RZ = a => { const c = Math.cos(a), s = Math.sin(a); return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; };
     const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+    let floorDim = 1; // below 1 while the floor artwork is drawn
     function put(mesh, m, col, al, glow, spec) {
         const c = rgb(col);
         gl.bindBuffer(gl.ARRAY_BUFFER, mesh.b);
         gl.vertexAttribPointer(loc.p, 3, gl.FLOAT, false, 24, 0);
         gl.vertexAttribPointer(loc.n, 3, gl.FLOAT, false, 24, 12);
         gl.uniformMatrix4fv(loc.m, false, m);
-        gl.uniform4f(loc.c, c[0], c[1], c[2], al === undefined ? 1 : al);
+        gl.uniform4f(loc.c, c[0], c[1], c[2], (al === undefined ? 1 : al) * floorDim);
         gl.uniform1f(loc.glow, glow || 0);
         gl.uniform1f(loc.spec, spec === undefined ? .42 : spec);
         gl.drawArrays(mesh.mode, 0, mesh.n);
@@ -5148,7 +5333,7 @@ window.tdBoot.then(() => {
     const box = (x, y, z, sx, sy, sz, col, al, glow, ry) => put(M.box, ry ? mm(mm(TS(x, y, z, 1, 1, 1), RY(ry)), TS(0, 0, 0, sx, sy, sz)) : TS(x, y, z, sx, sy, sz), col, al, glow);
     // friends mode: once you are out you watch a friend who is still driving
     let specPid = null, specDiedAt = 0, specManual = false;
-    const specList = () => cars.filter(c => c !== me && !c.out && !c.dead).sort((a, b) => ((a.isBot || a.bot) ? 1 : 0) - ((b.isBot || b.bot) ? 1 : 0));
+    const specList = () => cars.filter(c => c !== me && !c.out && !c.dead && !(friendRoom() && (c.isBot || c.bot))).sort((a, b) => ((a.isBot || a.bot) ? 1 : 0) - ((b.isBot || b.bot) ? 1 : 0));
     function specCar() {
         if (!party || !me || !me.out || state !== 'play' || over) { specPid = null; specDiedAt = 0; specManual = false; return null; }
         if (!specDiedAt) specDiedAt = Date.now();
@@ -5179,17 +5364,29 @@ window.tdBoot.then(() => {
     function specBar(v) {
         let bar = document.getElementById('spec-bar');
         if (!v || page !== 'hud') { if (bar) bar.remove(); return; }
-        const key = lang + camMode;
-        if (bar && bar.dataset.k === key) return;
+        const many = specList().length > 1, key = lang + camMode + many;
+        if (bar && bar.dataset.k === String(key)) return;
         if (!bar) { bar = document.createElement('div'); bar.id = 'spec-bar'; bar.style.cssText = 'position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:41;display:flex;gap:8px;direction:ltr'; document.body.appendChild(bar); }
         bar.dataset.k = key;
         bar.textContent = '';
         const add = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.style.cssText = 'pointer-events:auto;cursor:pointer;touch-action:manipulation;min-width:52px;height:52px;padding:0 12px;border-radius:14px;border:2px solid #39ff88;background:rgba(7,12,26,.85);color:#fff;font:800 13px system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif;white-space:nowrap'; b.onclick = fn; bar.appendChild(b); };
-        add('◀', () => specStep(-1));
+        if (many) add('◀', () => specStep(-1));
         add(camMode === 1 ? '🎥 ' + P2('بره', 'Outside') : '🚘 ' + P2('من جوه', 'Inside'), () => { camMode = camMode === 1 ? 2 : 1; saveX(); });
-        add('▶', () => specStep(1));
+        if (many) add('▶', () => specStep(1));
         add('🚪 ' + P2('اللوبي', 'Lobby'), () => act('pt_leave'));
-        add('🔁 ' + P2('جولة جديدة', 'New race'), () => { leaveRoom(); play(); });
+        if (!friendRoom()) add('🔁 ' + P2('جولة جديدة', 'New race'), () => { leaveRoom(); play(); });
+    }
+    function specBadge(v) {
+        let el = document.getElementById('spec-badge');
+        if (!v || page !== 'hud' || !friendRoom()) { if (el) el.remove(); return; }
+        if (!el) {
+            el = document.createElement('div');
+            el.id = 'spec-badge';
+            el.style.cssText = 'position:fixed;left:50%;top:calc(74px + env(safe-area-inset-top));transform:translateX(-50%);z-index:41;pointer-events:none;padding:8px 16px;border-radius:999px;border:2px solid #39ff88;background:rgba(7,12,26,.85);color:#fff;font:800 14px system-ui,sans-serif;white-space:nowrap';
+            document.body.appendChild(el);
+        }
+        const text_ = '👁 ' + P2('بتتفرج على: {n}', 'Spectating: {n}', { n: v.name });
+        if (el.textContent !== text_) el.textContent = text_;
     }
     function specPanel(v) {
         let box_ = document.getElementById('spec-panel');
@@ -5296,7 +5493,11 @@ window.tdBoot.then(() => {
         return [(m[0] * x + m[4] * h + m[8] * y + m[12]) / w * W / 2 + W / 2, H / 2 - (m[1] * x + m[5] * h + m[9] * y + m[13]) / w * H / 2];
     }
     function label(s, x, h, y, size, col) { const p = project(x, h, y); if (!p) return;
-        g.save(); g.globalAlpha *= .6; text(s, p[0], p[1], Math.round(size * .7), col); g.restore(); }
+        g.save(); const fs_ = Math.round(size * .78);
+        g.font = `900 ${fs_}px system-ui,PingFang SC,Microsoft YaHei,Noto Sans SC,Noto Sans CJK SC,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.lineJoin = 'round'; g.lineWidth = Math.max(3, fs_ * .28); g.strokeStyle = 'rgba(2,4,10,.85)';
+        const tb = g.textBaseline; text(s, -9999, -9999, fs_, col); g.textBaseline = tb;
+        g.strokeText(s, p[0], p[1]); g.globalAlpha *= .96; text(s, p[0], p[1], fs_, col); g.restore(); }
     const solids = {};
     function solid(key, pts, w0, w1) {
         if (solids[key])
@@ -5398,6 +5599,7 @@ window.tdBoot.then(() => {
         let h = c === me && tier === 3 ? r * .35 + Math.sin(clock * 6) * 3 : 0, roll = 0, al = 1;
         if (c.air > 0)
             h += Math.sin(Math.PI * (1 - c.air / .9)) * 120;
+        if (c.fly > 0) { h += Math.sin(Math.PI * (1 - c.fly / .7)) * 95; roll = (1 - c.fly / .7) * 6.2832; }
         if (c.dead) {
             h = -c.fall * c.fall * 420;
             roll = c.fall * 5;
@@ -6722,6 +6924,40 @@ const PA=[ // sky, floor x3, accent A, accent B, wall, shape, points
  {sky:['#03101c','#083b4a','#0e8fa0','#7ff5e6','#041a24'],f:'#063441',c:'#0a5262',m:'#04222c',a:'#2ff3e0',b:'#ffb84d',k:3,n:9},   // deep ocean
  {sky:['#050507','#111218','#3a0d14','#d11f3a','#08080a'],f:'#121318',c:'#1e2028',m:'#0a0b0e',a:'#ff2f4f',b:'#f4f6fb',k:0,n:4}    // carbon red
 ];
+// ===== Dark premium look: one palette per World (floor, core, sky top, sky low, accent, accent 2) =====
+const DARK=[
+ ['#0a1426','#0f2038','#02050f','#0b1d38','#27e0ff','#3a7bff'], // 1 midnight navy & cyan
+ ['#130a0d','#221014','#060203','#240a10','#ff2f4f','#ff7a59'], // 2 obsidian & crimson
+ ['#141416','#222126','#050506','#221c0e','#ffc83d','#fff0b8'], // 3 charcoal & gold
+ ['#130a24','#21103c','#05020e','#220d3a','#ff3df0','#9d6bff'], // 4 violet & magenta
+ ['#0b1110','#11201b','#020605','#08211a','#2dff9d','#b6ff5c'], // 5 asphalt & emerald
+ ['#0a1518','#10242a','#020709','#0a2329','#ff9d2e','#2ff3e0'], // 6 deep teal & amber
+ ['#0d1020','#171c34','#03040b','#121a3a','#8fd8ff','#e8f4ff'], // 7 ink & ice
+ ['#180a14','#2a1022','#080206','#2a0b1e','#ff5c9a','#ffd1a6'], // 8 wine & rose
+ ['#101210','#1b1f19','#040503','#17210c','#c6ff2e','#38e8ff'], // 9 graphite & lime
+ ['#0a0a0c','#17171c','#000000','#1c0808','#ff3b30','#ffc83d']];// 10 black, red & gold
+const mixHex=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+function hueShift(hex,deg){ // rotate a colour around the grey axis
+  const [r,g_,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)), a=deg*Math.PI/180, c=Math.cos(a), n=Math.sin(a)/Math.sqrt(3), q=(1-c)/3;
+  return '#'+[r*(c+q)+g_*(q-n)+b*(q+n), r*(q+n)+g_*(c+q)+b*(q-n), r*(q-n)+g_*(q+n)+b*(c+q)].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+}
+TH.forEach((t,i)=>{
+  const Q=DARK[Math.floor(i/10)%10], P=Q.slice(), k=(i%10)*.008; P[4]=hueShift(Q[4],(i%10-4.5)*7); P[5]=hueShift(Q[5],(i%10-4.5)*7);
+  const f=mixHex(P[0],P[4],k), c=mixHex(P[1],P[5],k);
+  const sky=[P[2],mixHex(P[2],P[3],.6),P[3],mixHex(P[3],P[4],.28),P[2]];
+  Object.assign(t,{f,c,l:mixHex(P[4],'#ffffff',.25),e:P[4],top1:P[4],top2:P[5],fog:P[2],rim:mixHex(P[0],P[4],.16),b1:mixHex(P[1],P[4],.1),b2:mixHex(P[1],P[5],.16)});
+  if(SHOW[i]) Object.assign(SHOW[i],{sky,rings:[f,mixHex(f,P[4],.12),c,mixHex(c,P[5],.14),mixHex(f,P[4],.22)],e:P[4],a:P[4],b:P[5]});
+  t.sky=sky;
+});
+// every city owns one deep, bold colour (golden-angle spacing keeps neighbours far apart)
+TH.forEach((t,i)=>{
+  const h=(195+i*137.508)%360, k=(a,sa,l)=>hsl2hex((h+a+360)%360,sa,l), two=[150,180,-120,45][i%4];
+  const f=k(0,85,i%2?5:6), c=k(0,85,i%2?11:10), e=k(0,100,52), b=k(two,95,46);
+  const sky=[k(0,90,2),k(0,90,8),k(25,90,18),k(two,85,9),k(0,90,2)];
+  Object.assign(t,{f,c,e,top1:e,top2:b,l:k(0,100,72),fog:k(10,85,5),rim:k(0,90,18),b1:k(0,70,22),b2:k(two,60,20),sky});
+  if(SHOW[i]) Object.assign(SHOW[i],{sky,rings:[f,k(0,80,15),c,k(two,60,16),k(0,75,22)],e,a:e,b});
+});
+PA.forEach(A=>{ A.sky=A.sky.map(col=>mixHex(col,'#000000',.62)); A.f=mixHex(A.f,'#000000',.4); A.c=mixHex(A.c,'#000000',.4); });
 const partyArena=()=>party&&party.look>=0?PA[party.look]:null;
 let lastLook=-1;
 const nextLook=()=>lastLook=(Math.max(0,lastLook)+1+(Math.random()*(PA.length-1)|0))%PA.length;
@@ -6729,6 +6965,7 @@ function arenaWorld(A){
   const flat=(r,y,c,al)=>put(M.disk,TS(0,y,0,edge*r,1,edge*r),c,al,1);
   put(M.disk,TS(0,0,0,edge,1,edge),A.f);
   gl.depthMask(false);
+  floorDim=.3;
   flat(.7,.25,A.c,1);flat(.34,.35,A.m,1);
   for(const [r,c] of [[.97,A.a],[.72,A.b],[.36,A.a],[.14,A.b]])put(M.ring,TS(0,.7,0,edge*r,1,edge*r),c,.85,1);
   for(let k=0;k<A.n;k++){ // centre emblem: a star with A.n points
@@ -6736,6 +6973,7 @@ function arenaWorld(A){
     for(const [px,pz] of [[u,w],[v,t]])box((x+px)/2,.8,(z+pz)/2,Math.hypot(px-x,pz-z),.2,9,A.a,.9,1,-Math.atan2(pz-z,px-x));
     box(Math.cos(a)*edge*.84,.6,Math.sin(a)*edge*.84,edge*.17,.2,14,k%2?A.a:A.b,.55,1,-a);
   }
+  floorDim=1;
   gl.depthMask(true);
   for(let i=0;i<16;i++){
     const a=i/16*6.2832,c_=Math.cos(a),s_=Math.sin(a),r=R+110,x=c_*r,z=s_*r,col=i%2?A.a:A.b,bob=Math.sin(clock*2+i)*8;
@@ -6749,6 +6987,113 @@ function arenaWorld(A){
   for(let i=0;i<6;i++){const a=i/6*6.2832+.3,x=Math.cos(a)*(R+330),z=Math.sin(a)*(R+330);put(M.box,mm(mm(mm(TS(x,-30,z,1,1,1),RY(-a)),RZ(Math.sin(clock*.8+i*2)*.3)),mm(TS(0,280,0,1,1,1),TS(0,0,0,18,560,18))),i%2?A.a:A.b,.18,1)}
   gl.depthMask(true);
 }
+    // ===== City identity: 10 floor patterns x 10 Worlds, 10 rim styles, 10 skylines =====
+    function cityArt() {
+        const i = theme, t = TH[i], v = i % 10, w = Math.floor(i / 10), a1 = t.top1, a2 = t.top2, E = edge, TAU = 6.2832;
+        const line = (x1, z1, x2, z2, wid, c, al) => {
+            const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2, len = Math.hypot(x2 - x1, z2 - z1), ang = -Math.atan2(z2 - z1, x2 - x1);
+            if (!lowQ) box(mx, .7, mz, len + wid, .2, wid * 3.4, c, al * .2, 1, ang); // soft glow
+            box(mx, .85, mz, len, .2, wid * 1.5, c, Math.min(1, al * 1.5), 1, ang); // bright core
+        };
+        const ring = (r, c, al, x, z) => { for (const [k_, a_] of [[1, 1.5], [.988, 1], [1.012, .45]]) put(M.ring, TS(x || 0, .8, z || 0, r * k_, 1, r * k_), c, Math.min(1, al * a_), 1); };
+        const polar = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+        const poly = (n, r, rot, c, al, wid, cx = 0, cz = 0) => { for (let k = 0; k < n; k++) { const [x1, z1] = polar(rot + k / n * TAU, r), [x2, z2] = polar(rot + (k + 1) / n * TAU, r); line(cx + x1, cz + z1, cx + x2, cz + z2, wid, c, al); } };
+        const rot = w * .37;
+        // layered depth: tinted zones and a glowing centre medallion under the pattern
+        for (const [r, c, al] of [[.94, a1, .07], [.66, a2, .07], [.4, a1, .1], [.2, a2, .18]])
+            put(M.disk, TS(0, .45 + (1 - r) * .2, 0, E * r, 1, E * r), c, al, 1);
+        const sides = 3 + (i * 7) % 6, spin = clock * (v % 2 ? .12 : -.12);
+        poly(sides, E * .19, rot + spin, '#ffffff', .45, 4);
+        poly(sides, E * .14, rot - spin, a1, .8, 5);
+        put(M.disk, TS(0, .95, 0, E * .045, 1, E * .045), a2, .9, 1);
+        for (let k = 0; k < 24; k++) { // light studs, a different rhythm in every World
+            const [x, z] = polar(k / 24 * TAU + rot, E * .93);
+            put(M.disk, TS(x, .9, z, (k % (2 + w % 3)) ? 6 : 13, 1, (k % (2 + w % 3)) ? 6 : 13), k % 2 ? a1 : '#ffffff', .85, 1);
+        }
+        if (i === 0) { // City 1: the flagship arena
+            for (const [r, c] of [[.86, a1], [.62, a2], [.34, a1]]) ring(E * r, c, .7);
+            for (let k = 0; k < 16; k++) { const [x1, z1] = polar(k / 16 * TAU, E * (k % 2 ? .4 : .58)), [x2, z2] = polar((k + 1) / 16 * TAU, E * (k % 2 ? .58 : .4)); line(x1, z1, x2, z2, 6, k % 4 < 2 ? '#ffd23f' : a1, .75); }
+            for (let k = 0; k < 8; k++) { const a = k / 8 * TAU, [x1, z1] = polar(a, E * .64), [x2, z2] = polar(a, E * .84); line(x1, z1, x2, z2, 5, k % 2 ? a2 : '#ffd23f', .6); }
+        }
+        else if (v === 0) { // hexagons
+            const h = E * (.15 + (w % 3) * .015);
+            poly(6, h, rot, a1, .7, 5);
+            for (let k = 0; k < 6; k++) { const [x, z] = polar(rot + k / 6 * TAU + TAU / 12, h * 1.74); poly(6, h * .92, rot, k % 2 ? a1 : a2, .5, 4, x, z); }
+            poly(6, E * .82, rot, a2, .4, 5);
+        }
+        else if (v === 1) { // racing grid
+            const n = 3 + w % 3, c = Math.cos(rot), s_ = Math.sin(rot);
+            for (let k = -n; k <= n; k++) { const d = k * E / (n + 1), q = Math.sqrt(E * E - d * d) * .94;
+                line(c * d - s_ * -q, s_ * d + c * -q, c * d - s_ * q, s_ * d + c * q, 3, a1, .42);
+                line(c * -q - s_ * d, s_ * -q + c * d, c * q - s_ * d, s_ * q + c * d, 3, a2, .3); }
+        }
+        else if (v === 2) { // cyber circuits
+            const n = 10 + w % 5;
+            for (let k = 0; k < n; k++) { const a = rot + k / n * TAU, [x1, z1] = polar(a, E * .2), [x2, z2] = polar(a, E * (.45 + (k % 3) * .08)), [x3, z3] = polar(a + .22, E * (.62 + (k % 3) * .09));
+                line(x1, z1, x2, z2, 5, a1, .65); line(x2, z2, x3, z3, 5, a1, .65);
+                put(M.disk, TS(x3, .85, z3, 13, 1, 13), k % 2 ? a2 : a1, .85, 1); }
+            poly(4, E * .2, rot, a2, .7, 6);
+        }
+        else if (v === 3) { // concentric rings
+            const n = 4 + w % 4;
+            for (let k = 1; k <= n; k++) ring(E * .88 * k / n, k % 2 ? a1 : a2, .6);
+            for (let k = 0; k < 4 + w % 3; k++) { const a = rot + k / (4 + w % 3) * TAU, [x, z] = polar(a, E * .88); line(0, 0, x, z, 3, a1, .25); }
+        }
+        else if (v === 4) { // star track
+            const n = 5 + w % 5;
+            for (const [r, c, al] of [[.8, a1, .7], [.5, a2, .5]]) for (let k = 0; k < n * 2; k++) { const [x1, z1] = polar(rot + k * Math.PI / n, E * (k % 2 ? r * .48 : r)), [x2, z2] = polar(rot + (k + 1) * Math.PI / n, E * (k % 2 ? r : r * .48)); line(x1, z1, x2, z2, 6, c, al); }
+        }
+        else if (v === 5) { // oval speedway
+            for (const [kx, c, al] of [[.82, a1, .65], [.64, '#ffffff', .22], [.46, a2, .55]]) for (let k = 0; k < 28; k++) { const a = k / 28 * TAU, b = (k + (kx === .64 ? .5 : 1)) / 28 * TAU, cr = Math.cos(rot), sr = Math.sin(rot), p = q => { const x = Math.cos(q) * E * kx, z = Math.sin(q) * E * kx * .62; return [x * cr - z * sr, x * sr + z * cr]; }, [x1, z1] = p(a), [x2, z2] = p(b); line(x1, z1, x2, z2, 6, c, al); }
+        }
+        else if (v === 6) { // chevron arrows
+            const n = 4 + w % 3;
+            for (let k = 0; k < n; k++) { const a = rot + k / n * TAU; for (const r of [.38, .56, .74]) { const [x, z] = polar(a, E * r), [x1, z1] = polar(a + .17, E * (r - .09)), [x2, z2] = polar(a - .17, E * (r - .09)); line(x1, z1, x, z, 7, r === .56 ? a2 : a1, .6); line(x2, z2, x, z, 7, r === .56 ? a2 : a1, .6); } }
+        }
+        else if (v === 7) { // spiral galaxy
+            const arms = 2 + w % 4;
+            for (let j = 0; j < arms; j++) for (let k = 0; k < 14; k++) { const a = rot + j / arms * TAU + k * .2, [x1, z1] = polar(a, E * (.1 + k * .055)), [x2, z2] = polar(a + .2, E * (.1 + (k + 1) * .055)); line(x1, z1, x2, z2, 5, j % 2 ? a2 : a1, .6); }
+        }
+        else if (v === 8) { // nested diamonds
+            const n = 3 + w % 3;
+            for (let k = 1; k <= n; k++) poly(4, E * .86 * k / n, rot + (k % 2) * .785, k % 2 ? a1 : a2, .55, 5);
+        }
+        else { // boss sigil
+            poly(3, E * .7, rot, a1, .75, 8); poly(3, E * .7, rot + Math.PI / 3, a2, .75, 8);
+            ring(E * .72, a1, .6); ring(E * .24, a2, .8); poly(8 + w % 4, E * .88, rot, a1, .35, 4);
+        }
+        // rim style
+        const style = (v * 3 + w) % 10, n = 28 + style * 2;
+        for (let k = 0; k < n; k++) {
+            const a = k / n * TAU, [x, z] = polar(a, E * 1.035), c = k % 2 ? a1 : a2;
+            if (style === 0) box(x, 3, z, 34, 6, 8, a1, .9, 1, -a - 1.5708);
+            else if (style === 1) box(x, 12, z, 8, 24, 8, c, 1, .9, -a);
+            else if (style === 2) put(M.ball, TS(x, 8, z, 8, 8, 8), c, 1, 1);
+            else if (style === 3) box(x, 4, z, 20, 7, 20, c, .95, 1, -a + .785);
+            else if (style === 4) box(x, 4, z, 38, 6, 6, k % 2 ? a1 : '#ffffff', .85, 1, -a - 1.0);
+            else if (style === 5) { if (k % 3) box(x, 5, z, 44, 9, 7, a1, .9, 1, -a - 1.5708); }
+            else if (style === 6) box(x, 6 + (k % 4) * 6, z, 12, 12 + (k % 4) * 12, 12, a2, .95, .8, -a);
+            else if (style === 7) { box(x, 3, z, 30, 5, 5, a1, .9, 1, -a - 1.5708); const [x2, z2] = polar(a, E * 1.075); box(x2, 3, z2, 18, 5, 5, a2, .8, 1, -a - 1.5708); }
+            else if (style === 8) put(M.disk, TS(x, 3, z, k % 2 ? 16 : 9, 1, k % 2 ? 16 : 9), c, .95, 1);
+            else box(x, 8, z, 26, 16, 5, c, .85, 1, -a - (k % 2 ? 1.25 : 1.9));
+        }
+        // skyline silhouettes
+        const kind = (v + w * 3) % 10, m = lowQ ? 10 : 18, dark = t.b1;
+        for (let k = 0; k < m; k++) {
+            const a = k / m * TAU + rot, [x, z] = polar(a, R + 430 + (k % 3) * 60), h = 130 + ((k * 73 + i * 29) % 170), c = k % 2 ? a1 : a2, y = -160;
+            const block = (dy, sx, sy, sz, col, glow, off = 0) => box(x - Math.sin(a) * off, y + dy, z + Math.cos(a) * off, sx, sy, sz, col, 1, glow, -a);
+            if (kind === 0) { block(h / 2, 60, h, 60, dark, .1); block(h + 5, 64, 8, 64, c, 1); }
+            else if (kind === 1) { block(h / 2, 30, h, 30, dark, .1); block(h + 30, 8, 60, 8, c, 1); }
+            else if (kind === 2) for (let j = 0; j < 4; j++) block(22 + j * 44, 120 - j * 30, 44, 120 - j * 30, j === 3 ? c : dark, j === 3 ? .8 : .15);
+            else if (kind === 3) { block(h / 2, 18, h, 18, dark, .1); put(M.torus, mm(mm(TS(x, y + h + 45, z, 1, 1, 1), RY(-a + 1.5708)), TS(0, 0, 0, 58, 58, 30)), c, 1, 1); }
+            else if (kind === 4) { for (const o of [-40, 40]) block(h / 2, 20, h, 20, dark, .1, o); block(h, 16, 16, 120, c, .9); }
+            else if (kind === 5) { block(h / 3, 76, h * .66, 76, dark, .1); put(M.ball, TS(x, y + h * .66, z, 48, 40, 48), dark, 1, .25); block(h * .66 + 48, 7, 30, 7, c, 1); }
+            else if (kind === 6) { block(h / 2, 12, h, 12, dark, .2); for (let j = 1; j < 4; j++) block(h * j / 3.4, 6, 6, 90 - j * 20, c, 1); }
+            else if (kind === 7) for (const [o, s2] of [[0, 1], [38, .6], [-34, .45]]) box(x - Math.sin(a) * o, y + h * s2 / 2, z + Math.cos(a) * o, 30 * s2 + 8, h * s2, 30 * s2 + 8, c, .6, .45, -a + .785);
+            else if (kind === 8) { for (const o of [-55, 55]) block(h / 2, 22, h, 22, dark, .15, o); block(h + 10, 24, 20, 140, dark, .15); block(h - 6, 10, 6, 100, c, 1); }
+            else { block(h / 2, 16, h, 16, dark, .15); for (let j = 0; j < 4; j++) { const q = clock * .7 + j * 1.5708 + k; put(M.box, mm(mm(mm(TS(x, y + h, z, 1, 1, 1), RY(-a)), RX(q)), mm(TS(0, 36, 0, 1, 1, 1), TS(0, 0, 0, 8, 70, 12))), c, .95, .8); } }
+        }
+    }
     // every city mixes its own floor, landmark, sky show and colours
     function paintSky() {
         const A_ = partyArena(), key_ = A_ ? 'p' + party.look : theme;
@@ -6757,7 +7102,7 @@ function arenaWorld(A){
         paintSky.k = key_;
         if (A_) { const c = A_.sky; document.body.style.background = `linear-gradient(${c[0]},${c[1]} 14%,${c[2]} 28%,${c[3]} 34%,${c[4]} 48%)`; return; }
         const h = (theme * 137.508) % 360, m = TH[theme].mood, M_ = MOODS[m], rel = m === 0 || m === 4;
-        const c = SHOW[theme] ? SHOW[theme].sky : theme === 0 ? ['#0b0630', '#3a1470', '#ff4f9a', '#ffb04f', '#150a35'] : (() => {
+        const c = TH[theme] && TH[theme].sky ? TH[theme].sky : SHOW[theme] ? SHOW[theme].sky : theme === 0 ? ['#0b0630', '#3a1470', '#ff4f9a', '#ffb04f', '#150a35'] : (() => {
             const [a, b, d, g_] = [M_[5], M_[6], M_[7], M_[8]].map(x => [x[0] + (rel ? h : (theme % 7) * 6), x[1], x[2]]);
             return [a, b, d, [d[0] + 20, d[1], Math.min(92, d[2] + 8)], g_].map(x => hsl2hex(...x));
         })();
@@ -7367,6 +7712,28 @@ function arenaWorld(A){
         g.restore();
         return y + h;
     }
+    // 3D crown around each arena: 10 shapes, count and height change per city
+    function cityCrown(th) {
+        const i = theme, s = i % 10, n = 12 + (i * 3) % 7, H = 70 + (i * 37) % 70, a1 = th.top1, a2 = th.top2, dk = th.rim;
+        for (let y = 1; y <= 3; y++) put(M.ring, TS(0, -y * 14, 0, edge * (1.006 + y * .004), 1, edge * (1.006 + y * .004)), y === 2 ? a1 : dk, 1, y === 2 ? 1 : .2);
+        for (let k = 0; k < n; k++) {
+            const a = k / n * 6.2832 + i, r = edge + 70, x = Math.cos(a) * r, z = Math.sin(a) * r, h = H * (k % 2 ? 1 : .65), spin = clock * .7 + k, bob = Math.sin(clock * 2 + k) * 10, col = k % 2 ? a1 : a2;
+            const Z = 1.6, box_ = (X, y, Zz, w, hh, d, c, al, g, rot) => box(x + (X - x) * Z, y * Z, z + (Zz - z) * Z, w * Z, hh * Z, d * Z, c, al, g, rot), ball_ = (y, q, c, g) => put(M.ball, TS(x, y * Z, z, q * Z, q * Z, q * Z), c, 1, g);
+            const B = (y, w, hh, d, c, g, rot) => box_(x, y, z, w, hh, d, c, 1, g || 0, rot === undefined ? -a : rot);
+            B(-70, 44, 100, 44, dk, .15);
+            if (k % 3 === 0) box(x, 260, z, 12, 460, 12, a1, .22, 1);
+            if (s === 0) { for (let j = 0; j < 4; j++) B(j * h / 3, 34 - j * 8, h / 3, 34 - j * 8, j % 2 ? col : dk, j % 2 ? .6 : .2, -a + j * .78); }                       // stepped towers
+            else if (s === 1) { B(h / 2 + bob, 26, h, 26, col, .55, spin); B(h + 16 + bob, 16, 24, 16, '#ffffff', 1, -spin); }                                                   // floating crystals
+            else if (s === 2) { for (const o of [-28, 28]) box_(x - Math.sin(a) * o, h / 2 - 20, z + Math.cos(a) * o, 12, h, 12, dk, 1, .25, -a); B(h - 14, 16, 14, 76, col, 1); }     // gates
+            else if (s === 3) { for (let j = 0; j < 4; j++) ball_(j * h / 3.4 + bob * .4, 25 - j * 5, j % 2 ? col : dk, j % 2 ? .7 : .2); }         // orb stacks
+            else if (s === 4) { for (let j = 0; j < 6; j++) B(j * h / 6, 60 - j * 10, h / 6, 60 - j * 10, j % 2 ? dk : col, j % 2 ? .15 : .45); }                                  // pyramids
+            else if (s === 5) { B(h / 3, 10, h, 10, dk, .3); put(M.torus, mm(mm(TS(x, (h + 10 + bob) * Z, z, Z, Z, Z), RY(-a + 1.5708)), TS(0, 0, 0, 36, 36, 18)), col, 1, .9); }           // portals
+            else if (s === 6) { for (const o of [-22, 0, 22]) box_(x - Math.sin(a) * o, (o ? h * .6 : h) / 2 - 20, z + Math.cos(a) * o, 13, o ? h * .6 : h, 13, o ? col : a1, 1, .5, -a + o); } // spikes
+            else if (s === 7) { for (let j = 0; j < 4; j++) B(10 + j * h / 3.2, 50, 9, 50, j % 2 ? col : dk, j % 2 ? .9 : .2, spin * (j % 2 ? 1 : -1)); }                          // spinning plates
+            else if (s === 8) { B(h / 2 - 20, 24, h, 24, dk, .2); B(h + 6, 44, 10, 44, col, 1); B(h + 24 + bob * .5, 18, 26, 18, k % 2 ? '#ff7a00' : '#ffd000', 1, spin * 3); }        // fire beacons
+            else { B(h / 2, 30, h + 30, 14, dk, .2); B(h / 2 + 8, 34, h * .7, 5, col, .9); B(h + 40 + bob, 22, 22, 22, col, 1, spin); }                                             // neon monoliths
+        }
+    }
     function scene(rc) {
         const A_ = partyArena(), th = A_ ? { fog: A_.sky[4], rim: A_.c, e: shade(A_.a, .42), top1: A_.a, top2: A_.b, f: A_.f, c: A_.c, l: A_.a } : TH[theme] || TH[0], wObj = WORLDS[Math.floor(theme / 10)] || WORLDS[0], isBoss = theme % 10 === 9;
         if (rc) {
@@ -7443,6 +7810,7 @@ function arenaWorld(A){
         // Solid iconic city landmarks drawn with proper Z-depth occlusion
         if (!lowQ && (!SHOW[theme] || SHOW[theme].art === 'gen'))
             drawLandmarks(th);
+        cityCrown(th);
         // Stars + horizon Sun / Moon / Ringed Planet
         for (let i = 0; i < ([0, 4, 7, 8].includes(th.mood) || theme >= 98 ? 72 : 0); i++) {
             const a = i * 2.399, d = 1600 + (i * 131 % 800);
@@ -7457,12 +7825,21 @@ function arenaWorld(A){
         put(M.disk, TS(0, 0, 0, edge, 1, edge), th.f);
         put(M.disk, TS(0, .2, 0, edge * .52, 1, edge * .52), th.c);
         gl.depthMask(false);
+        floorDim = .05;
         if (SHOW[theme]) (SHOW[theme].art === 'gen' ? genFloor : showFloor)(SHOW[theme]); else cityFloor();
+        floorDim = 1;
+        cityArt();
         gl.depthMask(true);
         }
         put(M.wall, TS(0, 0, 0, edge, 100, edge), th.rim || '#0f2438');
         put(M.wall, TS(0, -100, 0, edge * .62, 280, edge * .62), '#091326');
         gl.depthMask(false);
+        // glossy floor sheen + glowing neon border
+        put(M.disk, TS(-edge * .22, .5, -edge * .26, edge * .5, 1, edge * .17), '#ffffff', .035, 1);
+        put(M.disk, TS(edge * .28, .55, edge * .2, edge * .34, 1, edge * .1), th.top2, .06, 1);
+        put(M.ring, TS(0, 1.4, 0, edge * .995, 1, edge * .995), th.e, .95, 1);
+        put(M.ring, TS(0, 1.2, 0, edge * .972, 1, edge * .972), th.e, .38, 1);
+        put(M.ring, TS(0, 2.5, 0, edge * 1.012, 1, edge * 1.012), th.e, .45, 1);
         put(M.ring, TS(0, -12, 0, edge * 1.03, 1, edge * 1.03), th.e, .3, 1);
         gl.depthMask(true);
         if (theme === 0) {
@@ -7477,7 +7854,7 @@ function arenaWorld(A){
         // Outer glowing rim wall + evenly spaced glowing rim posts + city landmark beacons
         const tight = edge < R * .72, warnCol = (tight && Math.sin(clock * 8) > 0) ? '#ff2e63' : th.e;
         gl.depthMask(false);
-        put(M.band, TS(0, 1.2, 0, edge, 1, edge), warnCol, .98, 1);
+        put(M.band, TS(0, 1.2, 0, edge, 1, edge), warnCol, .2, 1);
         if (tight)
             put(M.band, TS(0, 1.6, 0, edge, 1, edge), '#ff2e63', .3 + .4 * Math.abs(Math.sin(clock * 7)), 1);
         if (theme === 0) {
@@ -7511,7 +7888,7 @@ function arenaWorld(A){
         }
         for (const z of zones) {
             const col = ZONE[z.type][1];
-            put(M.disk, TS(z.x, 1.5, z.y, z.r, 1, z.r), col, z.type === 3 ? .9 : .28, 1);
+            put(M.disk, TS(z.x, 1.5, z.y, z.r, 1, z.r), col, z.type === 3 ? .9 : z.type === 5 ? 1 : .28, 1);
             put(M.ring, TS(z.x, 1.9, z.y, z.r, 1, z.r), col, .9, 1);
             if (z.type === 3) box(z.x, 22, z.y, z.r * 1.1, 44, z.r * 1.1, col, 1, .8);
         }
@@ -7585,8 +7962,17 @@ function arenaWorld(A){
         gl.depthMask(false);
         if (state !== 'menu') { // warning line just inside the drop (intensifies during shrink & frenzy!)
             const inShrink = !party && !gym && timeLeft <= 30;
-            const inFrenzy = inShrink && timeLeft <= 15;
-            const wCol = inFrenzy ? (Math.sin(clock * 12) > 0 ? '#ffd23f' : '#ff1e56') : (inShrink ? '#ff4d2e' : '#ff2848');
+            const inFrenzy = finale();
+            if (inFrenzy) {
+                const c = finHot() ? '#ff1238' : (Math.floor(clock * 2) % 2 ? '#ffffff' : '#ffd23f');
+                put(M.band, TS(0, 3.6, 0, edge, 1, edge), c, .75, 1);
+                for (const r of [1.012, 1.04]) put(M.ring, TS(0, 4, 0, edge * r, 1, edge * r), c, .9, 1);
+                for (let k = 0; k < 6; k++) { // sweeping spotlights
+                    const a = k / 6 * 6.2832 + clock * .35;
+                    put(M.wall, TS(Math.cos(a) * edge * 1.08, 190, Math.sin(a) * edge * 1.08, 15, 190, 15), k % 2 ? '#ff1238' : '#ffe9a8', .22, 1);
+                }
+            }
+            const wCol = inFrenzy ? (finHot() ? '#ff1e56' : '#ffd23f') : (inShrink ? '#ff4d2e' : '#ff2848');
             put(M.ring, TS(0, 2.8, 0, edge * .985, 1, edge * .985), wCol, (inFrenzy ? .78 : inShrink ? .68 : .55) + .28 * Math.sin(clock * (inFrenzy ? 11 : 4)), 1);
             if (inShrink) {
                 put(M.ring, TS(0, 3.2, 0, edge * 1.03, 1, edge * 1.03), inFrenzy ? '#ff2e88' : '#ff6b00', .42 + .25 * Math.sin(clock * 8 + 1.5), 1);
@@ -7797,7 +8183,7 @@ function arenaWorld(A){
             fireBeat = .4;
             tone(130, 48, .11, 'sine', .09);
         }
-        const k = Math.max(0, 1 - Math.max(0, fireT - 13) / 2), gr = g.createRadialGradient(W / 2, H / 2, H * .4, W / 2, H / 2, Math.max(W, H) * .65);
+        const k = .3 * Math.max(0, 1 - Math.max(0, fireT - 13) / 2), gr = g.createRadialGradient(W / 2, H / 2, H * .4, W / 2, H / 2, Math.max(W, H) * .65);
         gr.addColorStop(0, 'rgba(255,120,0,0)');
         gr.addColorStop(1, 'rgba(255,80,0,' + .5 * k + ')');
         g.fillStyle = gr;
@@ -8029,7 +8415,7 @@ function arenaWorld(A){
                     if (diff <= 150) r.note = place === 1 ? P2('فوز بفارق {n} نقطة!', 'PHOTO FINISH! Won by {n} pts', { n: diff }) : P2('قريبة جداً! ناقصك {n}', 'SO CLOSE! {n} pts behind', { n: diff });
                 }
             }
-            else if (!party && !cup && !gym && place === 4) r.note = P2('قريبة جداً! المركز الرابع', 'SO CLOSE! 4th — top 3 qualify');
+            else if (!party && !cup && !gym && place === topPlace() + 1) r.note = topPlace() === 3 ? P2('قريبة جداً! المركز الرابع', 'SO CLOSE! 4th — top 3 qualify') : topPlace() === 2 ? P2('قريبة جداً! لازم أول أو تاني', 'SO CLOSE! Top 2 qualify here') : P2('قريبة جداً! لازم المركز الأول', 'SO CLOSE! Only 1st place wins here');
             r.best = { old: old.score || 0, now: rec.score || 0 };
             try { tdStore.setItem('tdc_records', JSON.stringify(rec)); } catch (e) { }
         }
@@ -8165,8 +8551,18 @@ function arenaWorld(A){
         { const v = specCar();
           document.body.classList.toggle('spec', !!v);
           specPanel(v);
-          if (v) { text('👀 ' + P2('أنت بتتفرج على {n}', 'Watching {n}', { n: v.name }), W / 2, H * .7, Math.max(15, H * .05), '#39ff88');
-            text(P2('دوس علشان تشوف لاعب تاني', 'Tap to watch another player'), W / 2, H * .77, Math.max(11, H * .032), '#ffffff'); } }
+          if (v) {
+            const line = '👀 ' + P2('أنت بتتفرج على {n}', 'Watching {n}', { n: v.name }), fs_ = Math.max(15, H * .05), many = specList().length > 1;
+            g.save();
+            g.font = `900 ${fs_}px system-ui,PingFang SC,Microsoft YaHei,sans-serif`;
+            const w_ = g.measureText(line).width + fs_ * 1.6, h_ = fs_ * 1.9;
+            g.fillStyle = 'rgba(3,6,16,.78)';
+            g.beginPath();
+            if (g.roundRect) g.roundRect(W / 2 - w_ / 2, H * .7 - h_ / 2, w_, h_, h_ / 2); else g.rect(W / 2 - w_ / 2, H * .7 - h_ / 2, w_, h_);
+            g.fill();
+            g.restore();
+            text(line, W / 2, H * .7, fs_, '#39ff88');
+            if (many) text(P2('دوس علشان تشوف لاعب تاني', 'Tap to watch another player'), W / 2, H * .7 + h_ * .85, Math.max(11, H * .032), '#ffffff'); } }
         btns = [];
         if (state === 'play' && !over && me && !me.dead && (me.giantT || 0) > 0) {
             const gtTxt = '⚡ ' + P2('حجم عملاق', 'GIANT x2') + ' • ' + Math.ceil(me.giantT) + 's';
@@ -8201,15 +8597,42 @@ function arenaWorld(A){
             g.restore();
             text(newBestTxt, W / 2, nbY + 1, nbSize, '#ffd23f');
         }
-        if (frenzyOn && state === 'play' && !over && !party && !gym && timeLeft > 0) {
-            const fp = .5 + .5 * Math.sin(clock * 11);
-            const vg = g.createRadialGradient(W / 2, H / 2, H * .36, W / 2, H / 2, Math.max(W, H) * .64);
-            vg.addColorStop(0, 'rgba(255,0,60,0)');
-            vg.addColorStop(.78, 'rgba(255,140,0,' + (.12 * fp) + ')');
-            vg.addColorStop(1, 'rgba(255,28,74,' + (.34 + .18 * fp) + ')');
+        if (finale()) {
+            if (!fin.on) {
+                fin = { on: true, sec: 16, quake: 0, beat: 0, at: clock };
+                msg = '🚨 ' + P2('آخر 15 ثانية!', 'FINAL 15 SECONDS!');
+                msgT = 2.6;
+                shake = Math.max(shake, 14);
+                sfxFrenzySiren();
+            }
+            const sec = Math.ceil(timeLeft);
+            if (sec !== fin.sec) {
+                fin.sec = sec;
+                if (sec <= 5) { tone(1320, 1320, .07, 'square', .06); tone(660, 660, .16, 'triangle', .07); }
+            }
+            if ((fin.beat -= dt) <= 0) { // heartbeat, faster toward zero
+                fin.beat = Math.max(.42, timeLeft / 15 * .8);
+                tone(96, 52, .11, 'sine', .11);
+                setTimeout(() => { if (finale()) tone(82, 46, .1, 'sine', .08); }, 130);
+            }
+            shake = Math.max(shake, 2.6); // constant rumble
+            if ((fin.quake -= dt) <= 0) { // collapse jolt
+                fin.quake = 3;
+                shake = Math.max(shake, 13);
+                for (let k = 0; k < 6; k++) { const a = Math.random() * 6.2832; burst(Math.cos(a) * edge * .97, Math.sin(a) * edge * .97, k % 2 ? '#ffd23f' : '#ff1e3c', 7); }
+                tone(70, 34, .4, 'triangle', .1);
+            }
+            const hot = finHot(), vg = g.createRadialGradient(W / 2, H / 2, H * .34, W / 2, H / 2, Math.max(W, H) * .66);
+            vg.addColorStop(0, 'rgba(0,0,0,0)');
+            vg.addColorStop(.7, 'rgba(20,0,8,.22)');
+            vg.addColorStop(1, hot ? 'rgba(255,24,56,.6)' : 'rgba(255,214,120,.42)');
             g.fillStyle = vg;
             g.fillRect(0, 0, W, H);
+            const fs_ = Math.max(16, H * .06);
+            if (clock - fin.at > 2.6) text('🚨 ' + P2('المواجهة الأخيرة', 'SHOWDOWN'), W / 2, H * .2, fs_, hot ? '#ff3355' : '#ffe9a8');
         }
+        else if (timeLeft > 15 || state === 'menu')
+            fin.on = false;
         const ended = !!(over && fx && state === 'play');
         const hudEl = document.getElementById('hud');
         if (hudEl)
@@ -8615,7 +9038,7 @@ function arenaWorld(A){
             ui.innerHTML = `<div id="hud">
       <div id="right-rail">
         <div id="alive-box">
-          <div id="alive-head"><span>${P2('الباقيين:', 'Alive:')}</span><span><span id="alive-cnt">15/15</span><span id="alive-top3">${P2('أول 3', 'TOP 3')}</span></span></div>
+          <div id="alive-head"><span>${P2('الباقيين:', 'Alive:')}</span><span><span id="alive-cnt">15/15</span><span id="alive-top3">${topPlace() === 3 ? P2('أول 3', 'TOP 3') : topPlace() === 2 ? P2('أول 2', 'TOP 2') : P2('الأول بس', '1ST ONLY')}</span></span></div>
           <div id="alive-list"></div>
         </div>
         <div id="ko-banner" aria-live="polite"></div>
@@ -8670,7 +9093,7 @@ function arenaWorld(A){
             };
             const dlLabel = dlLabels[lang] || dlLabels.en;
             const dlBtn = `<a href="/turbo-drift-code.txt" download="turbo-drift-code.txt" data-a="downloadHtml" class="dl-btn" role="button" aria-label="${dlLabel}" title="${dlLabel}" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px;touch-action:manipulation!important"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>${dlLabel}</span></a>`;
-            h = `<div class="chips">${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound'))}${btn('langsMenu', '🌐 ' + curLangMeta.name)}${dlBtn}</div><div class="col"><h1 dir="ltr">TURBO DRIFT<br>ONLINE</h1><small style="text-align:center">${lg[1]} ${P2(lg[2], lg[3])}${lg[5] ? ' • ' + lg[5] : ''}</small>${wallet}
+            h = `<div class="chips">${btn('mute', (muted ? '🔇 ' : '🔊 ') + t('sound'))}${btn('langsMenu', '🌐 ' + curLangMeta.name)}</div><div class="col"><h1 dir="ltr">TURBO DRIFT<br>ONLINE</h1><small style="text-align:center">${lg[1]} ${P2(lg[2], lg[3])}${lg[5] ? ' • ' + lg[5] : ''}</small>${wallet}
     ${hubMenu()}</div>
     <div class="col">${btn('mode' + (mode + 1) % 3, '🎮 ' + t('m' + mode) + ' ▾')}
     ${btn('cities', `${WORLDS[Math.floor((arena < 0 ? city : arena) / 10)].i} ${t('cityWord')} ${(arena < 0 ? city : arena) + 1}/100 • ${cityName(arena < 0 ? city : arena)}<small>${worldLabel(Math.floor((arena < 0 ? city : arena) / 10))} • ${t('unlocked')} ${maxCity + 1}/100</small>`)}
@@ -8830,7 +9253,7 @@ function arenaWorld(A){
             const med = ['🥇', '🥈', '🥉'];
             const nextIdx = Math.min(maxCity, (theme + 1) % TH.length);
             const headTxt = qualified ? P2('🎉 تأهلت! المركز #{p}', '🎉 QUALIFIED! #{p}', { p: myPlace }) : (timeLeft <= 0 ? '🏆 ' + t('win') : `${L[lang].out} (#${myPlace})`);
-            const podHtml = roundPodium.length && !cup ? `<div class="card" style="text-align:center;font-size:13px"><b style="color:#ffd23f">${P2('أفضل 3 اتأهلوا للمدينة اللي بعدها', 'TOP 3 QUALIFIED')}</b><div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">${roundPodium.map((c, i) => `<div style="display:flex;justify-content:space-between;padding:4px 8px;border-radius:8px;background:${c === me ? 'rgba(41,231,255,.22)' : 'rgba(255,255,255,.06)'}"><span>${med[i]} ${nm(c.name)}</span><span style="color:#ffd23f">★${c.kills}</span></div>`).join('')}</div></div>` : '';
+            const podHtml = roundPodium.length && !cup ? `<div class="card" style="text-align:center;font-size:13px"><b style="color:#ffd23f">${topPlace() === 3 ? P2('أفضل 3 اتأهلوا للمدينة اللي بعدها', 'TOP 3 QUALIFIED') : topPlace() === 2 ? P2('أول اتنين بس بيتأهلوا', 'TOP 2 QUALIFY') : P2('المركز الأول بس بيتأهل', '1ST PLACE ONLY QUALIFIES')}</b><div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">${roundPodium.slice(0, topPlace()).map((c, i) => `<div style="display:flex;justify-content:space-between;padding:4px 8px;border-radius:8px;background:${c === me ? 'rgba(41,231,255,.22)' : 'rgba(255,255,255,.06)'}"><span>${med[i]} ${nm(c.name)}</span><span style="color:#ffd23f">★${c.kills}</span></div>`).join('')}</div></div>` : '';
             const cupHead = cup ? (myPlace === 1 ? P2('🏆 كسبت البطولة! +{m}', '🏆 CUP WINNER! +{m}', { m: money(CUP_PRIZE) }) : P2('المركز #{p} من {n} • مفيش جايزة', '#{p} of {n} • no prize', { p: myPlace, n: daily8 ? DAY_CARS : CUP_CARS })) : null;
             const extra = (qualified ? `<div style="text-align:center;font-size:40px;color:#ffd23f;letter-spacing:6px">${starStr(newStars)}</div>` : '') + (newPrize ? `<div class="card" style="text-align:center;color:#ffd23f">${P2('🏆 كسبت عربية جديدة! شوفها في الجراج', '🏆 New car unlocked! Check the garage')}</div>` : '') + (beastCity() && !bossBeaten ? `<div class="card" style="text-align:center">👹 ${P2('وقّعه عشان تعدي المدينة!', 'Knock out the beast to pass the city!')}</div>` : '');
             const loseBonusBtn = cgAds() && !cgRewardClaimed && lastCash <= 0 ? btn('ad_lose_bonus', '🎬 ' + P2('إعلان: +150 كوينز هدية', 'Watch Ad: +150 Bonus Coins')) : '';
@@ -9047,9 +9470,9 @@ ${card('✨', '#39ff88', '10 More — NEW', 'First Knockout, Great Save, Final C
     }
     // returns true while the round must stay open for the city boss
     function cityBoss() {
-        if (party || cup || gym || mode === 1 || beastCity() || !me || me.out || me.dead) return false;
+        if (party || cup || gym || mode === 1 || (cityRun() && theme < 10) || beastCity() || !me || me.out || me.dead) return false;
         if (cb) return !cb.done;
-        const NM = [['Rhino', 'الخرتيت'], ['Sandstorm', 'العاصفة'], ['King Cobra', 'الكوبرا'], ['Iron Jaw', 'أبو فك حديد'], ['Nightmare', 'الكابوس'], ['The Butcher', 'الجزار'], ['Thunder', 'الرعد'], ['Scorpion', 'العقرب']];
+        const NM = [['Rhino', 'الخرتيت'], ['Sandstorm', 'العاصفة'], ['King Cobra', 'الكوبرا'], ['Iron Jaw', 'أبو فك حديد'], ['Nightmare', 'الكابوس'], ['Steamroller', 'المدحلة'], ['Thunder', 'الرعد'], ['Scorpion', 'العقرب']];
         const TA = [['You think this city is yours?', 'فاكر المدينة دي بتاعتك؟'], ['I will send you flying!', 'هطيّرك من هنا!'], ['Nice toy. I break toys.', 'لعبة حلوة.. وأنا بكسّر اللعب'], ['Nobody leaves my arena!', 'محدش بيخرج من حلبتي!'], ['Say goodbye to your paint!', 'ودّع الدوكو بتاعك!']];
         const STY = ['muscle', 'suv', 'gclass', 'pickup', 'wedge', 'police', 'roadster', 'hatch'], k = theme % NM.length;
         cars = cars.filter(o => !o.boss);
@@ -9089,6 +9512,103 @@ ${card('✨', '#39ff88', '10 More — NEW', 'First Knockout, Great Save, Final C
         const d = Math.hypot(c.x, c.y) || 1, r = Math.min(d, edge * .74), q = Math.random();
         drops.push({ x: c.x / d * r, y: c.y / d * r, k: Object.keys(LOOT)[Math.random() * 4 | 0], lv: q < .68 ? 1 : q < .93 ? 2 : 3, age: 0 });
         if (drops.length > 6) drops.shift();
+    }
+    // ===== last 15 seconds: the city quakes, turns scary red, drums and siren =====
+    const doomCss = document.createElement('style');
+    doomCss.textContent = `#doom{position:fixed;inset:0;z-index:1;pointer-events:none;display:none;background:radial-gradient(transparent 38%,#5a0000bb 75%,#000e);animation:doomP .8s infinite}
+#doom.hot{animation-duration:.4s}@keyframes doomP{0%,100%{opacity:.55}12%{opacity:1;background-color:#ff000033}30%{opacity:.7}42%{opacity:1}}`;
+    document.head.appendChild(doomCss);
+    const doomEl = document.createElement('div');
+    doomEl.id = 'doom'; document.body.appendChild(doomEl);
+    let doomBeat = 0, doomSiren = 0, doomOn = false, doomSec = 0, doomShown = '';
+    const doomNow = () => state === 'play' && !over && !party && !gym && startCD <= 0 && timeLeft > 0 && timeLeft <= 15;
+    function doomTick(dt) {
+        if (!doomNow()) { doomOn = false; return; }
+        if (!doomOn) { doomOn = true; doomBeat = doomSiren = 0; tone(160, 30, 1.4, 'sawtooth', .22); tone(900, 80, 1.1, 'square', .14); }
+        const hot = timeLeft <= 5, sec = Math.ceil(timeLeft);
+        shake = Math.max(shake, hot ? 15 : 8);
+        if ((doomBeat -= dt) <= 0) { // war drum, two thumps, faster near the end
+            doomBeat = hot ? .38 : .62;
+            tone(120, 35, .22, 'sine', .22); tone(240, 60, .09, 'square', .12);
+            setTimeout(() => { if (doomNow()) tone(95, 30, .2, 'sine', .2); }, doomBeat * 380);
+        }
+        if ((doomSiren -= dt) <= 0) { doomSiren = hot ? 1 : 2; tone(420, 980, doomSiren * .5, 'sawtooth', .1); setTimeout(() => { if (doomNow()) tone(980, 420, .5, 'sawtooth', .1); }, doomSiren * 500); }
+        if (sec !== doomSec) { doomSec = sec; tone(hot ? 1320 : 880, hot ? 1320 : 880, .09, 'square', .14); if (hot) shake = 22; }
+    }
+    function doomUI() {
+        const v = doomNow() ? 'block' : 'none';
+        if (v !== doomShown) doomEl.style.display = doomShown = v;
+        if (v === 'block') doomEl.classList.toggle('hot', timeLeft <= 5);
+    }
+
+    // ===== three extras: Golden Car, Mega Box, Freeze Box =====
+    function goldTick(dt) {
+        if (gym || party || startCD > 0 || over || !me || me.dead) return;
+        const g = run.gold || (run.gold = { car: null, done: false, box: null, mega: 15, rain: 40, coins: [], kills: 0, ring: 0 });
+        const bots = cars.filter(c => c.bot && !c.boss && !c.dead && !c.out);
+        if (!g.car && !g.done && run.time >= 20 && bots.length > 2) {
+            g.car = bots[Math.random() * bots.length | 0];
+            g.car.col = '#ffd700';
+            shout('💰 ' + P2('العربية الدهبية ظهرت! وقّعها', 'Golden car! Knock it out'), 2);
+        }
+        g.ring -= dt;
+        const pulse = g.ring <= 0;
+        if (pulse) g.ring = .45;
+        if (g.car && !g.done) {
+            const c = g.car;
+            if (c.dead || c.out) {
+                g.done = true;
+                if (c.hitBy === me) {
+                    coins += 150; run.coins += 150; save();
+                    burst(c.x, c.y, '#ffd700', 30);
+                    shout('💰 +150', 1.6);
+                }
+            }
+            else if (pulse) waves.push({ x: c.x, y: c.y, t: 0, p: .6, col: '#ffd700' });
+        }
+        const kind = run.time >= g.mega ? 'mega' : null;
+        if (kind && !g.box) {
+            const a = Math.random() * 6.2832, r = edge * .4;
+            g.box = { kind, x: Math.cos(a) * r, y: Math.sin(a) * r, life: 10 };
+            g.mega += 30;
+            shout('🎁 ' + P2('صندوق العملاق ظهر', 'Mega box!'), 1.4);
+        }
+        if (g.box) {
+            const b = g.box, col = '#ffd23f';
+            b.life -= dt;
+            if (pulse) { waves.push({ x: b.x, y: b.y, t: 0, p: .9, col }); burst(b.x, b.y, col, 5); }
+            if (Math.hypot(me.x - b.x, me.y - b.y) < 60) {
+                me.giantT = 6; shout('🦍 ' + P2('إنت عملاق!', 'You are a GIANT!'), 1.6);
+                burst(b.x, b.y, col, 24);
+                g.box = null;
+            }
+            else if (b.life <= 0) g.box = null;
+        }
+        // coin rain: five coin spots, +20 each, gone after 8 seconds
+        if (run.time >= g.rain) {
+            g.rain += 35;
+            for (let k = 0; k < 5; k++) { const a = Math.random() * 6.2832, r = edge * (.2 + Math.random() * .5); g.coins.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, life: 8 }); }
+            shout('🪙 ' + P2('مطر عملات! الحق لمّها', 'Coin rain!'), 1.6);
+        }
+        g.coins = g.coins.filter(o => {
+            o.life -= dt;
+            if (pulse) { waves.push({ x: o.x, y: o.y, t: 0, p: .45, col: '#fff27a' }); burst(o.x, o.y, '#ffd700', 2); }
+            if (Math.hypot(me.x - o.x, me.y - o.y) < 55) { coins += 20; run.coins += 20; save(); burst(o.x, o.y, '#ffd700', 16); shout('🪙 +20', .8); return false; }
+            return o.life > 0;
+        });
+        // knockout reward: full nitro and a short shield
+        if ((me.kills | 0) > g.kills) { g.kills = me.kills | 0; me.charge = 1; me.shield = Math.max(me.shield, 1.5); shout('⚡ ' + P2('نيترو مليان + درع!', 'Full nitro + shield!'), 1.2); }
+        // rivals react with an emoji after a hit, or when they are close to the edge
+        for (const c of cars) {
+            if (!c.bot || c.boss) continue;
+            if (c.emoT > 0) { c.emoT -= dt; if (c.emoT <= 0) c.name = c.baseName; continue; }
+            if (c.dead || c.out) continue;
+            const hit = c.hitBy === me && c.hitT > 2.5, scared = Math.hypot(c.x, c.y) > edge * .86;
+            if ((hit || scared) && Math.random() < (hit ? .06 : .01)) {
+                const set = hit ? ['😡', '😤', '🤬', '👊'] : ['😱', '😅', '🫣'];
+                c.baseName = c.baseName || c.name; c.name = c.baseName + ' ' + set[Math.random() * set.length | 0]; c.emoT = 2;
+            }
+        }
     }
     function addonTick(dt) {
         if (startCD > 0) return;
@@ -10203,6 +10723,7 @@ html.rot #ui .home button[data-a="mute"],html.rot #ui .home button[data-a="langs
         try {
             frame(now);
             addonUI();
+            doomUI();
             drawWeather();
             powerUI();
             if (typeof odTickAndUI === 'function') odTickAndUI(now);
@@ -10813,6 +11334,39 @@ html.rot #ui .home button[data-a="mute"],html.rot #ui .home button[data-a="langs
         catch (_) { }
         return '';
     }
+    // tell CrazyGames which room the player is in, so invites only point at joinable rooms
+    let cgRoomSent = '', cgRoomListening = false;
+    function cgRoomSync() {
+        try {
+            const g = cgReady && cgSDK && cgSDK.game;
+            if (!g) return;
+            if (!cgRoomListening && g.addJoinRoomListener) { // invite accepted while the game is already open
+                cgRoomListening = true;
+                g.addJoinRoomListener(params => {
+                    const c = cleanRoomCode(params && (params.roomId || params.room));
+                    if (c.length !== 6 || (party && party.code === c)) return;
+                    if (party) leaveRoom();
+                    joinCode = c;
+                    loadPeer().catch(() => { });
+                    go('party');
+                    openRoom(false);
+                });
+            }
+            const online = party && party.code && !(party.rt && party.rt.offline);
+            if (!online) {
+                if (cgRoomSent) { cgRoomSent = ''; if (g.leftRoom) g.leftRoom(); }
+                return;
+            }
+            const joinable = (party.players || []).length < MAX_P && state !== 'play';
+            const key = party.code + joinable;
+            if (key !== cgRoomSent && g.updateRoom) {
+                cgRoomSent = key;
+                g.updateRoom({ roomId: party.code, isJoinable: joinable, inviteParams: { roomId: party.code } });
+            }
+        }
+        catch (_) { }
+    }
+    setInterval(cgRoomSync, 1000);
     async function getInviteUrl(code) {
         try {
             if (!cgReady && cgInitP) {
@@ -11693,6 +12247,16 @@ html.rot #ui .home button[data-a="mute"],html.rot #ui .home button[data-a="langs
         party.snap = null;
         party.koN = 0;
         for (const c of cars) c.shield = 5;
+        if (friendRoom() && party.host) {
+            const f = friendLvl() / 4;
+            botEase = .82 + .18 * f; // slower bots at first
+            for (const c of cars)
+                if (c.bot) {
+                    c.skill = .3 + .55 * f;
+                    c.aggr = .2 + .7 * f;
+                    c.lv = f < .25 ? 0 : f < .75 ? 1 : 2;
+                }
+        }
         cgApplyBoosts();
         startCD = 3.0;
         startCDPrev = 3;
@@ -11876,6 +12440,8 @@ html.rot #ui .home button[data-a="mute"],html.rot #ui .home button[data-a="langs
             if (line.includes(win))
                 party.queue = [win, ...line.filter(id => id !== win && id !== lose), ...(line.includes(lose) ? [lose] : [])];
         }
+        if (friendRoom() && list.some(r => !r.bot && r.alive)) // friends made it: next round is a bit harder
+            party.lvl = Math.min(4, friendLvl() + 1);
         party.results = list;
         party.inRound = false;
         partyEnd(list);
@@ -13480,6 +14046,8 @@ html.rot #code-dl-modal { position: fixed !important; inset: 0 !important; width
 #ui .dl-btn { cursor: pointer; }
 </style>
 <style id="cg-qa-polish">
+/* very small phones (320px): shrink the home screen so nothing is cut off */
+@media (max-width:340px),(max-height:340px){#ui .screen.home{zoom:.88}}
 #ui, #ui button, canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 #ui input, #code-dl-modal .cdm-pre { -webkit-user-select: text !important; user-select: text !important; }
 html body #ui .screen:not(._a):not(._b):not(._c):not(._d):not(._e):not(._f) button[data-a^="ad_"],
@@ -13671,5 +14239,34 @@ html.rot body #rg b,
 html.rot body #od-btn b { font-size: 14px !important; }
 html.rot body #rg i,
 html.rot body #od-btn i { font-size: 11px !important; }
+</style>
+<style id="td-neon-menu">
+html body #ui .screen:not(.home):not(#_):not(#__):not(#___):not(.clear){background:#060a18f2!important;backdrop-filter:none!important}
+html body #ui .screen:not(.home):not(#_):not(#__):not(#___) button{background:#121a36!important;color:#eaf6ff!important;border:1.5px solid #29e7ff!important;border-radius:10px!important;box-shadow:0 3px 0 #04060f!important;text-shadow:none!important}
+html body #ui .screen:not(.home):not(#_):not(#__):not(#___) button::before,html body #ui .screen:not(.home):not(#_):not(#__):not(#___) button::after{opacity:.12!important}
+html body #ui .screen:not(.home):not(#_):not(#__):not(#___) button.sel{background:#0e6f8f!important;border-color:#fff!important}
+html body #ui .screen:not(.home):not(#_):not(#__):not(#___) button.big{background:linear-gradient(180deg,#ff3d6a,#b00d55)!important;border:2px solid #ffd23f!important;color:#fff!important}
+html body #ui .screen:not(.home):not(#_):not(#__):not(#___) button[data-a="back"],html body #ui .screen:not(.home):not(#_):not(#__):not(#___) button[data-a="menu"]{border-color:#ff2e88!important;box-shadow:inset 0 -3px 0 #ff2e88!important}
+html body #ui .screen:not(.home):not(#_):not(#__):not(#___) .card{background:#0b1128!important;border:1.5px solid #29e7ff66!important;border-radius:10px!important;box-shadow:none!important;text-shadow:none!important}
+html body #ui .screen:not(.home):not(#_):not(#__):not(#___) input{background:#04060f!important;color:#fff!important;border:1.5px solid #29e7ff!important}
+/* arena look: dark carbon glass with neon edges, one hot PLAY button */
+html body #ui .screen.home button{background:linear-gradient(160deg,#1a2244f2,#090d1ff5 70%)!important;color:#eaf6ff!important;border:1.5px solid #29e7ff!important;border-radius:10px!important;box-shadow:inset 0 0 14px #29e7ff26,0 0 9px #29e7ff55,0 4px 0 #04060f!important;text-shadow:0 1px 2px #000!important}
+html body #ui .screen.home button:active{transform:translateY(3px);box-shadow:inset 0 0 20px #29e7ff66,0 1px 0 #04060f!important}
+html body #ui .screen.home button small{color:#8fd8ee!important}
+html body #ui .screen.home button::before,html body #ui .screen.home button::after{opacity:.16!important}
+html body #ui .screen.home button .dot::after,html body #ui .screen.home button.dot::after{opacity:1!important}
+html body #ui .screen.home .hub-tiles button,html body #ui .screen.home .hub-row button{border-color:#ff2e88!important;box-shadow:inset 0 -3px 0 #ff2e88,inset 0 0 16px #ff2e8826,0 0 9px #ff2e8855,0 4px 0 #04060f!important}
+html body #ui .screen.home .menu-grid button{border-color:#29e7ff88!important;box-shadow:inset 0 3px 0 #29e7ff,0 4px 0 #04060f!important}
+html body #ui .screen.home button.mode1{border-color:#b26bff!important;box-shadow:inset 0 0 16px #b26bff40,0 0 9px #b26bff66,0 4px 0 #04060f!important}
+html body #ui .screen.home button.big{background:linear-gradient(180deg,#ff4d6d,#e0115f 55%,#8c0a4a)!important;color:#fff!important;border:2px solid #ffd23f!important;box-shadow:inset 0 2px 0 #ffffff66,0 0 22px #ff2e88cc,0 5px 0 #4a0526!important;text-shadow:0 2px 0 #5a0030!important}
+html body #ui .screen.home .card{background:#070b1ae6!important;border:1.5px solid #ffd23f!important;border-radius:10px!important;box-shadow:0 0 9px #ffd23f44!important;color:#fff!important}
+html body #ui .screen.home,html body #ui .screen.home *{backdrop-filter:none!important}
+html body #ui .screen.home button{text-shadow:none!important}
+html body #ui .screen.home button:not(.big){box-shadow:0 3px 0 #04060f!important}
+html body #ui .screen.home .hub-tiles button,html body #ui .screen.home .hub-row button{box-shadow:inset 0 -3px 0 #ff2e88!important}
+html body #ui .screen.home button.big{box-shadow:0 4px 0 #4a0526!important}
+html body #ui .screen.home .card{box-shadow:none!important}
+html body #ui .screen.home h1{filter:none!important}
+html body #ui .screen.home{background:#060a18d9!important}
 </style>
 </body></html>
